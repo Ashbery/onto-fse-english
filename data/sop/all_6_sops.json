@@ -1,0 +1,104 @@
+{
+  "disclaimer": "以下 6 份英文 Procedure 為半導體設備業通用教學模擬文件（非任何單一原廠內部機密文件）；例示扭力與電壓數值僅供口說演練，現場作業一律依核准原廠文件為準。",
+  "methodTip": "「英文 SOP 四框速讀法」：面試考現場讀英文 Procedure 時，別從頭逐字翻譯！直接掃這 4 個框：① Purpose（做什麼）→ ② Safety（先確認什麼安全）→ ③ Tools & Spec（工具與規格數值）→ ④ Stop Condition（何時必須停手），30 秒就能精準回答！",
+  "procedures": [
+    {
+      "id": "sop_a",
+      "shortTitle": "A · 保護蓋扭力",
+      "title": "Mock Procedure A — Protective Cover Reinstallation",
+      "titleZh": "模擬程序 A：保護蓋重新安裝（含扭力與停手紅線）",
+      "boxes": [
+        { "boxNo": "1", "tag": "Purpose 做什麼", "kind": "info", "en": "Reinstall the protective cover after an approved inspection.", "zh": "在完成核准檢查後，重新安裝保護蓋。" },
+        { "boxNo": "2", "tag": "Safety & Pre-check 動工前安全", "kind": "warn", "en": "Confirm the machine is in the required safe state. Follow the site lockout/tagout (LOTO) and ESD procedures where applicable.", "zh": "確認機台處於規定安全狀態；依廠區規定遵守斷電上鎖掛牌（LOTO）與靜電防護（ESD）程序。" },
+        { "boxNo": "3", "tag": "Tools & Steps 工具與步驟", "kind": "spec", "en": "Tools: Approved torque screwdriver and specified fasteners. Steps: (1) Check cover and fasteners for visible damage. (2) Position cover and start all screws by hand. (3) Tighten screws in the drawing sequence. (4) Practice example torque: 0.8 N·m. (5) Verify cover is seated and complete the checklist.", "zh": "工具：核准扭力起子與指定螺絲。步驟：(1) 檢查蓋板與螺絲有無目視損傷；(2) 對位並先用手帶上所有螺絲；(3) 依圖面順序鎖緊；(4) 本練習例示扭力 0.8 N·m；(5) 確認蓋板貼合並完成檢查表。" },
+        { "boxNo": "4", "tag": "Stop Condition 何時停手", "kind": "danger", "en": "Stop if a thread is damaged, the torque cannot be achieved, or the drawing does not match the installed part.", "zh": "若螺牙受損、無法達到規定扭力，或圖面與實際零件不符，立刻停手！" }
+      ],
+      "followUps": [
+        { "id": "P01", "qEn": "What is this procedure about?", "qZh": "這份文件是在講什麼？", "qAudio": "sop_p01_q", "aEn": "This procedure explains how to reinstall a protective cover and verify that it is correctly installed.", "aZh": "這份文件說明如何重新安裝保護蓋，並驗證有正確裝好。", "aAudio": "sop_p01_a" },
+        { "id": "P02", "qEn": "What must you check before starting?", "qZh": "動工之前你必須先確認什麼？", "qAudio": "sop_p02_q", "aEn": "I must confirm the safe machine condition, follow LOTO and ESD rules, and prepare the approved tools and fasteners.", "aZh": "我必須先確認機台安全狀態、遵守 LOTO 與 ESD 規範，並備妥核准的工具與螺絲。", "aAudio": "sop_p02_a" },
+        { "id": "P03", "qEn": "What is the torque value?", "qZh": "裡面的扭力值是多少？", "qAudio": "sop_p03_q", "aEn": "In this practice document, the example value is zero point eight newton-meters. During real work, I would follow the official approved procedure.", "aZh": "這份練習文件的例示值是 0.8 牛頓米；實際工作我會以正式核准文件為準。", "aAudio": "sop_p03_a" },
+        { "id": "P04", "qEn": "When would you stop the job?", "qZh": "什麼情況下你會停手不做？", "qAudio": "sop_p04_q", "aEn": "I would stop if a thread is damaged, the torque cannot be achieved, or the drawing does not match the installed part.", "aZh": "如果螺牙受損、扭力達不到，或圖面與實物不符，我就會停手。", "aAudio": "sop_p04_a" }
+      ]
+    },
+    {
+      "id": "sop_b",
+      "shortTitle": "B · 光學影像驗證",
+      "title": "Mock Procedure B — Optical Image Stability Check",
+      "titleZh": "模擬程序 B：維修後光學影像穩定性驗證",
+      "boxes": [
+        { "boxNo": "1", "tag": "Purpose 做什麼", "kind": "info", "en": "Verify inspection-image stability after maintenance.", "zh": "在保養維修之後，驗證檢測影像是否穩定。" },
+        { "boxNo": "2", "tag": "Pre-check 動工前確認", "kind": "warn", "en": "Confirm the approved reference sample, recipe, and camera calibration status.", "zh": "確認使用核准的標準樣品、正確 Recipe，以及相機校正狀態。" },
+        { "boxNo": "3", "tag": "Steps 執行步驟", "kind": "spec", "en": "Capture five consecutive images of the reference sample. Review edge detection, contrast, and measured values. Record the results.", "zh": "對標準樣品連續拍攝 5 張影像，檢查邊緣偵測、對比度與量測數值，並記錄結果。" },
+        { "boxNo": "4", "tag": "Stop / Decision 放行紅線", "kind": "danger", "en": "If any required criterion is not met, do not release the tool; report the deviation and follow the troubleshooting procedure.", "zh": "只要有任何一項標準沒達到，絕不放行機台；必須回報偏差並進入故障排除流程。" }
+      ],
+      "followUps": [
+        { "id": "P05", "qEn": "Please summarize this document in English.", "qZh": "請用簡單英文口頭摘要這份文件。", "qAudio": "sop_p05_q", "aEn": "This procedure verifies image stability after maintenance. First, I check the reference sample, recipe, and calibration status. Then I capture five images and check contrast, edge detection, and measurements. If any criterion fails, I do not release the tool and I report the issue.", "aZh": "這份流程用來在維修後驗證影像穩定性。我先確認標準樣品、Recipe 和校正狀態，再連拍 5 張圖檢查對比、邊緣和量測值。只要有任何一項不符，就不放行機台並立刻回報。", "aAudio": "sop_p05_a" },
+        { "id": "P06", "qEn": "What if four images pass and only one fails?", "qZh": "如果 5 張裡面有 4 張過關、只有 1 張沒過，可以放行嗎？", "qAudio": "sop_p06_q", "aEn": "No. The procedure states that if any required criterion is not met, I must not release the tool and must report the deviation.", "aZh": "不行。程序明定只要有任何一項標準未達標，就絕不能放行機台，必須回報偏差並排查。", "aAudio": "sop_p06_a" }
+      ]
+    },
+    {
+      "id": "sop_c",
+      "shortTitle": "C · 電路板更換",
+      "title": "Mock Procedure C — Control Circuit Board Replacement",
+      "titleZh": "模擬程序 C：控制電路板更換（LOTO ＋ ESD 安全鎖）",
+      "boxes": [
+        { "boxNo": "1", "tag": "Purpose 做什麼", "kind": "info", "en": "Safely replace a faulty control circuit board and restore system operation.", "zh": "安全更換故障的控制電路板並恢復系統運作。" },
+        { "boxNo": "2", "tag": "Safety 動工前安全", "kind": "warn", "en": "Apply site LOTO, confirm power-off and zero residual voltage, and wear a tested ESD wrist strap connected to ground.", "zh": "執行廠區 LOTO、確認斷電且零殘壓，並配戴經測試有效的接地防靜電手環。" },
+        { "boxNo": "3", "tag": "Tools & Steps 工具與步驟", "kind": "spec", "en": "(1) Verify the replacement part number and firmware label. (2) Photograph and label all cables before disconnecting. (3) Handle the board by its edges only and install securely. (4) Reconnect all cables and verify each lock clip. (5) Remove LOTO safely and run power-on self-test.", "zh": "(1) 核對備品料號與韌體標籤；(2) 拆線前先拍照貼標籤；(3) 僅握持板卡邊緣並裝穩；(4) 插回所有線材並確認扣鎖；(5) 安全解鎖送電執行開機自檢。" },
+        { "boxNo": "4", "tag": "Stop Condition 何時停手", "kind": "danger", "en": "Stop if the part number does not match, a connector pin is bent, or an unexpected voltage is detected.", "zh": "若料號不符、接頭針腳彎曲，或測到異常殘壓，立刻停手！" }
+      ],
+      "followUps": [
+        { "id": "P07", "qEn": "What are the two critical safety rules before touching the board?", "qZh": "碰觸電路板前最重要的兩項安全規定是什麼？", "qAudio": "sop_p07_q", "aEn": "First, apply LOTO and confirm zero voltage. Second, wear a tested grounded ESD wrist strap and handle the board by its edges only.", "aZh": "第一是做 LOTO 並確認零電壓；第二是戴上檢驗過的接地防靜電手環，且只握板卡邊緣。", "aAudio": "sop_p07_a" },
+        { "id": "P08", "qEn": "What would you do if you notice a bent connector pin?", "qZh": "如果你發現接頭有一根針腳歪了怎麼辦？", "qAudio": "sop_p08_q", "aEn": "That is a stop condition. I would stop immediately, do not force the connector, document it with a photo, and report it for replacement.", "aZh": "那是停手條件。我會立刻停手絕不硬插，拍照記錄並回報更換料件。", "aAudio": "sop_p08_a" }
+      ]
+    },
+    {
+      "id": "sop_d",
+      "shortTitle": "D · 氣動電磁閥",
+      "title": "Mock Procedure D — Pneumatic Line & Solenoid Valve Check",
+      "titleZh": "模擬程序 D：氣壓供氣與電磁閥動作檢查",
+      "boxes": [
+        { "boxNo": "1", "tag": "Purpose 做什麼", "kind": "info", "en": "Inspect the main air supply and solenoid valve response after intermittent motion alarms.", "zh": "發生間歇性動作警報後，檢查主供氣與電磁閥響應。" },
+        { "boxNo": "2", "tag": "Safety 動工前安全", "kind": "warn", "en": "Place the tool in maintenance mode, keep hands clear of moving actuators, and depressurize air lines before disconnecting any tubing.", "zh": "將機台切至維護模式、雙手遠離可動機構；拔除任何氣管前務必先洩壓。" },
+        { "boxNo": "3", "tag": "Tools & Steps 工具與步驟", "kind": "spec", "en": "(1) Verify main CDA pressure gauge is within 0.5 to 0.6 MPa. (2) Trigger PLC test output and observe valve LED and actuator motion. (3) Listen for air leaks around fittings. (4) If sluggish or leaking, bleed air, replace valve with matching P/N, and verify 20 consecutive clean cycles.", "zh": "(1) 確認主 CDA 氣壓表落在 0.5 至 0.6 MPa；(2) 觸發 PLC 測試輸出觀察閥燈與機構動作；(3) 聽接頭有無漏氣；(4) 若反應遲緩或漏氣，先洩壓更換同料號電磁閥並連續驗證 20 次正常循環。" },
+        { "boxNo": "4", "tag": "Stop Condition 何時停手", "kind": "danger", "en": "Stop if air pressure cannot be isolated, an actuator moves unexpectedly, or leaks persist after replacing fittings.", "zh": "若無法隔離洩除氣壓、機構出現非預期動作，或換完接頭仍持續漏氣，立刻停手！" }
+      ],
+      "followUps": [
+        { "id": "P09", "qEn": "What must you do before disconnecting any pneumatic tubing?", "qZh": "拔除任何氣動管線之前必須先做什麼？", "qAudio": "sop_p09_q", "aEn": "I must isolate and depressurize the air line first, and keep hands clear of moving parts.", "aZh": "我必須先隔離並洩除氣壓管線內的壓力，並保持雙手遠離可動部件。", "aAudio": "sop_p09_a" },
+        { "id": "P10", "qEn": "How do you confirm the replacement valve is working reliably?", "qZh": "換完電磁閥後怎麼確認它運作穩定？", "qAudio": "sop_p10_q", "aEn": "After confirming air pressure is within zero point five to zero point six megapascals and no leaks exist, I verify twenty consecutive clean cycles.", "aZh": "確認氣壓落在 0.5 至 0.6 MPa 且無漏氣後，連續驗證 20 次完整無警報循環。", "aAudio": "sop_p10_a" }
+      ]
+    },
+    {
+      "id": "sop_e",
+      "shortTitle": "E · 電表量測安全",
+      "title": "Mock Procedure E — DVM Electrical Pre-Check",
+      "titleZh": "模擬程序 E：三用電表（DVM）電氣安全前檢與量測",
+      "boxes": [
+        { "boxNo": "1", "tag": "Purpose 做什麼", "kind": "info", "en": "Verify power rail voltage and cable continuity safely using a calibrated DVM.", "zh": "使用已校正的三用電表安全量測電源匯流排電壓與線材導通。" },
+        { "boxNo": "2", "tag": "Safety 動工前安全", "kind": "warn", "en": "Inspect meter calibration label, lead insulation, and probe jack slots. Never test continuity or resistance on a live circuit.", "zh": "檢查電表校正標籤、錶線絕緣與插孔位置；絕不可在帶電電路上量測導通或電阻。" },
+        { "boxNo": "3", "tag": "Tools & Steps 工具與步驟", "kind": "spec", "en": "(1) For DC power rail check: set DVM to DC volts, confirm 24V rail is within 23.5V to 24.5V. (2) For cable continuity: apply LOTO, verify 0V first, switch to continuity mode, confirm beep and resistance below 1 ohm. (3) Record all readings on the service log.", "zh": "(1) 直流電源檢查：切直流電壓檔，確認 24V 落在 23.5V–24.5V 內；(2) 線材導通：先 LOTO 並確認 0V，切導通檔確認蜂鳴且電阻低於 1 歐姆；(3) 記錄數值至維修日誌。" },
+        { "boxNo": "4", "tag": "Stop Condition 何時停手", "kind": "danger", "en": "Stop if the meter calibration is expired, probe tips are damaged, or voltage exceeds the expected safe range.", "zh": "若電表校正已過期、錶筆受損，或量測電壓超出預期安全範圍，立刻停手！" }
+      ],
+      "followUps": [
+        { "id": "P11", "qEn": "What is the acceptable range for the 24-volt rail in this procedure?", "qZh": "這份文件裡 24V 電源的合格範圍是多少？", "qAudio": "sop_p11_q", "aEn": "The acceptable range is twenty-three point five volts to twenty-four point five volts DC.", "aZh": "合格範圍是直流 23.5 伏特到 24.5 伏特。", "aAudio": "sop_p11_a" },
+        { "id": "P12", "qEn": "When would you stop before even taking a measurement?", "qZh": "還沒開始量之前，什麼情況下你就會先停手？", "qAudio": "sop_p12_q", "aEn": "I would stop if the DVM calibration label is expired, the probe insulation is damaged, or a circuit is still live when testing continuity.", "aZh": "若電表校正過期、錶筆絕緣受損，或要量導通時電路仍帶電，我就會先停手。", "aAudio": "sop_p12_a" }
+      ]
+    },
+    {
+      "id": "sop_f",
+      "shortTitle": "F · 新機裝機驗收",
+      "title": "Mock Procedure F — New Tool Site Readiness & Sign-Off",
+      "titleZh": "模擬程序 F：新機進廠前廠務確認與最終交機驗收",
+      "boxes": [
+        { "boxNo": "1", "tag": "Purpose 做什麼", "kind": "info", "en": "Verify facility readiness before tool power-up and complete formal customer acceptance sign-off.", "zh": "於機台送電前確認廠務就緒，並完成正式客戶驗收簽核。" },
+        { "boxNo": "2", "tag": "Safety 動工前安全", "kind": "warn", "en": "Confirm emergency stop buttons, door interlocks, grounding wire, and cleanroom gowning rules before energizing the system.", "zh": "系統送電前，先確認緊急停止按鈕、安全門連鎖、接地線與無塵室著裝規範。" },
+        { "boxNo": "3", "tag": "Tools & Steps 工具與步驟", "kind": "spec", "en": "(1) Confirm floor leveling, power voltage, CDA pressure, and exhaust. (2) Execute controlled power-up and subsystem initialization. (3) Run calibration and repeatability check on the reference wafer. (4) Review data against acceptance spec with customer engineer and complete sign-off.", "zh": "(1) 確認地面水平、電壓、CDA 氣壓與排氣；(2) 受控送電與子系統初始化；(3) 用標準片執行校正與重複性驗證；(4) 與客戶工程師核對數據符合驗收規格並簽收。" },
+        { "boxNo": "4", "tag": "Stop Condition 何時停手", "kind": "danger", "en": "Do not power up if grounding or safety interlocks fail. Do not sign off acceptance if any repeatability item is out of specification.", "zh": "若接地或安全連鎖未通過，絕不可送電；只要有任何一項重複性超規，絕不可簽收驗收！" }
+      ],
+      "followUps": [
+        { "id": "P13", "qEn": "What must be verified before you energize a newly installed tool?", "qZh": "全新機台送電之前，必須先驗證哪些項目？", "qAudio": "sop_p13_q", "aEn": "Before power-up, I confirm facility power, air, exhaust, floor leveling, proper grounding, emergency stop buttons, and safety door interlocks.", "aZh": "送電前必須確認廠務電源、氣源、排氣、機台水平、接地良好、緊急停止鈕與安全門連鎖都正常。", "aAudio": "sop_p13_a" },
+        { "id": "P14", "qEn": "Can you sign off acceptance if one repeatability test is slightly out of spec?", "qZh": "如果有一項重複性測試只稍微超出規格一點點，可以先簽收嗎？", "qAudio": "sop_p14_q", "aEn": "No. The procedure prohibits acceptance sign-off if any repeatability item is out of specification. We must isolate the deviation and re-verify first.", "aZh": "不行。程序明禁任何重複性項目超規時簽收，必須先找出偏差原因並重新驗證達標。", "aAudio": "sop_p14_a" }
+      ]
+    }
+  ]
+}

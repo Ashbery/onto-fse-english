@@ -1,0 +1,99 @@
+{
+  "id": "w08",
+  "week": 8,
+  "phase": "階段三｜SOP、協作與出差",
+  "title": "換電路板、預防保養（PM）與跨部門 R&D 協作",
+  "level": "A1+ 進階",
+  "estimatedMinutes": 18,
+  "oneLine": "從換一塊電路板的標準五步驟，到預防保養（PM）、改機升級與帶著證據找二線／R&D 協作，讓你用專業英文講清楚分工與進度。",
+  "diagram": "esd",
+  "vocab": [
+    { "id": "v01", "en": "circuit board", "syllables": "SER-kit bord", "mouthTip": "circuit 重音在 SER，唸「瑟-基特」，廠內也常簡稱 PCB 或 board。", "zh": "電路板、控制板卡", "analogy": "設備的核心電子控制板，換板最重視斷電 LOTO 與防靜電 ESD。", "exampleEn": "Before replacing a circuit board, confirm power-off and ESD protection.", "exampleZh": "更換電路板前，先確認斷電與靜電防護。", "gloss": [{ "en": "replacing", "zh": "更換" }], "audioWord": "w08_v01_word", "audioEx": "w08_v01_ex" },
+    { "id": "v02", "en": "part number", "syllables": "part NUM-ber", "mouthTip": "常簡寫成 P/N，換任何零件前必先核對料號與版本。", "zh": "零件料號（P/N）", "analogy": "外表長一樣的板卡可能版本不同，核對 part number 能避免插錯燒板。", "exampleEn": "Verify the replacement part number against the approved list.", "exampleZh": "依核准清單核對備品零件料號。", "gloss": [{ "en": "replacement", "zh": "替換備品" }, { "en": "against", "zh": "比對" }], "audioWord": "w08_v02_word", "audioEx": "w08_v02_ex" },
+    { "id": "v03", "en": "power-off", "syllables": "POW-er of", "mouthTip": "明確區分 power-off（斷電）與 power-on（送電）。", "zh": "斷電、關閉電源", "analogy": "換電控板一定要先 power-off 並依規上鎖（LOTO）再動手。", "exampleEn": "Confirm power-off and zero voltage before disconnecting cables.", "exampleZh": "拔除線材前先確認斷電且無殘餘電壓。", "gloss": [{ "en": "disconnecting", "zh": "拔除／斷開" }], "audioWord": "w08_v03_word", "audioEx": "w08_v03_ex" },
+    { "id": "v04", "en": "label", "syllables": "LAY-bul", "mouthTip": "重音在 LAY，當名詞是「標籤」，當動詞是「貼標籤做記號」。", "zh": "標記、貼標籤", "analogy": "拆一堆線頭前先拍照並貼標籤，裝回時才不會插錯孔位。", "exampleEn": "Label and record all connectors before removing the board.", "exampleZh": "拆下板卡前，先標記並記錄所有接頭位置。", "gloss": [{ "en": "removing", "zh": "拆下" }], "audioWord": "w08_v04_word", "audioEx": "w08_v04_ex" },
+    { "id": "v05", "en": "connector", "syllables": "ku-NEK-ter", "mouthTip": "connect（連接）+ or，重音在 NEK。", "zh": "接頭、連接器", "analogy": "換板後開機異常，最常見就是某個接頭沒插緊（loose connector）。", "exampleEn": "Make sure every connector is fully locked.", "exampleZh": "確認每一個接頭都已完全扣緊。", "gloss": [{ "en": "fully locked", "zh": "完全扣緊" }], "audioWord": "w08_v05_word", "audioEx": "w08_v05_ex" },
+    { "id": "v06", "en": "preventive maintenance", "syllables": "pre-VEN-tiv MAYN-te-nans", "mouthTip": "簡稱 PM！重音分別在 VEN 和 MAYN。", "zh": "預防保養（PM）", "analogy": "像汽車每五千公里進廠換油，在機台還沒壞之前定期清潔、更換耗材與校正。", "exampleEn": "Scheduled preventive maintenance reduces unplanned downtime.", "exampleZh": "定期預防保養能降低非計畫停機。", "gloss": [{ "en": "scheduled", "zh": "排定的" }, { "en": "unplanned", "zh": "非計畫的" }], "audioWord": "w08_v06_word", "audioEx": "w08_v06_ex" },
+    { "id": "v07", "en": "retrofit", "syllables": "RE-tro-fit", "mouthTip": "重音在第一音節 RE，半導體設備商超常出現的「現場改機升級」。", "zh": "改機、舊機加裝升級模組", "analogy": "不換整台新機，直接在客戶廠內替舊機換上新版光學頭或感測器套件。", "exampleEn": "We completed an optical retrofit to improve measurement stability.", "exampleZh": "我們完成了一次光學改機，提升量測穩定度。", "gloss": [{ "en": "completed", "zh": "完成" }], "audioWord": "w08_v07_word", "audioEx": "w08_v07_ex" },
+    { "id": "v08", "en": "upgrade", "syllables": "UP-grayd", "mouthTip": "up + grade，軟體版次或硬體規格升級都用它。", "zh": "升級（軟硬體更新）", "analogy": "做軟體 upgrade 前一定先備份參數與設定檔（backup configuration）。", "exampleEn": "Always back up the configuration before a software upgrade.", "exampleZh": "軟體升級前一定要先備份設定檔。", "gloss": [{ "en": "back up", "zh": "備份" }, { "en": "configuration", "zh": "組態設定" }], "audioWord": "w08_v08_word", "audioEx": "w08_v08_ex" },
+    { "id": "v09", "en": "reproduce", "syllables": "ree-pro-DOOS", "mouthTip": "重音在 DOOS，意思是「讓問題再次出現」，找 R&D 前必做！", "zh": "重現（問題或異常）", "analogy": "跟研發說「好像壞了」沒用；能穩定 reproduce 並錄下步驟，問題就解了一半。", "exampleEn": "I reproduced the issue on site and saved the log files.", "exampleZh": "我在現場重現了問題並存下紀錄檔。", "gloss": [{ "en": "on site", "zh": "在現場" }, { "en": "log files", "zh": "紀錄檔" }], "audioWord": "w08_v09_word", "audioEx": "w08_v09_ex" },
+    { "id": "v10", "en": "evidence", "syllables": "E-vi-dens", "mouthTip": "重音在 E，不可數名詞（不要加 s）。", "zh": "證據、現場佐證資料", "analogy": "圖片截圖、波形、警報 Log、量測數據——帶證據升級支援最有效率。", "exampleEn": "I collected live image evidence before contacting R&D.", "exampleZh": "聯絡研發前，我先蒐集了即時影像證據。", "gloss": [{ "en": "collected", "zh": "蒐集" }, { "en": "contacting", "zh": "聯絡" }], "audioWord": "w08_v10_word", "audioEx": "w08_v10_ex" },
+    { "id": "v11", "en": "escalate", "syllables": "ES-ka-layt", "mouthTip": "重音在 ES，外商升級通報二線專家或主管的標準動詞。", "zh": "升級支援、向上通報", "analogy": "不是擺爛丟包！是把已查過項目＋證據整理好，請二線專家或工廠一起加速解決。", "exampleEn": "When an issue exceeds local scope, I escalate with full logs.", "exampleZh": "當問題超出現場權限時，我會附上完整紀錄升級支援。", "gloss": [{ "en": "exceeds", "zh": "超出" }, { "en": "scope", "zh": "範圍／權限" }], "audioWord": "w08_v11_word", "audioEx": "w08_v11_ex" },
+    { "id": "v12", "en": "workaround", "syllables": "WERK-a-rownd", "mouthTip": "work + around，指「已核准的暫時應變方案」，不同於永久根因修復。", "zh": "暫時替代方案、應變處置", "analogy": "根因修正檔還沒出來前，經原廠核准讓客戶先安全維持生產的暫行做法。", "exampleEn": "Please confirm if there is an approved workaround while waiting for parts.", "exampleZh": "等待備料期間，請確認是否有核准的暫行方案。", "gloss": [{ "en": "waiting for parts", "zh": "等待備料" }], "audioWord": "w08_v12_word", "audioEx": "w08_v12_ex" }
+  ],
+  "frames": [
+    {
+      "id": "f01",
+      "pattern": "Before replacing [零件], I confirm [安全項目], label [接線], and verify [核對項目].",
+      "zh": "更換 [零件] 前，我先確認 [安全項目]、標記 [接線] 並核對 [核對項目]。",
+      "whyItWorks": "被問「換電路板或精密模組的標準步驟」時，一句講完五大關鍵點！",
+      "examples": [
+        { "en": "Before replacing a circuit board, I confirm LOTO and ESD, label all connectors, and verify the part number.", "zh": "換電路板前，我先確認 LOTO 與 ESD、標記所有接頭並核對料號。", "audioId": "w08_f01_e1" }
+      ]
+    },
+    {
+      "id": "f02",
+      "pattern": "I handled [我的現場工作] and worked with [跨部門團隊] on [他們的專業].",
+      "zh": "我負責 [我的現場工作]，並與 [跨部門團隊] 協作處理 [他們的專業]。",
+      "whyItWorks": "清楚劃分功勞與邊界，不吹牛搶功也不低估自己！",
+      "examples": [
+        { "en": "I handled on-site reproduction and validation, and worked with R&D on the optical redesign.", "zh": "我負責現場重現與驗證，並與 R&D 協作處理光學結構調整。", "audioId": "w08_f02_e1" }
+      ]
+    }
+  ],
+  "spoken": [
+    { "id": "s01", "situation": "向二線專家或國外總部升級求助", "en": "I have already checked power, cables, and logs. Here is the evidence for escalation.", "syllables": "ai hav ol-RE-dee chekt POW-er, KAY-bulz, and logz. heer iz the E-vi-dens for es-ka-LAY-shun.", "zh": "我已經查完電源、線材和紀錄檔了，這是升級支援用的證據。", "tip": "先講「我已排查完哪些項目」，對方就會立刻認真幫你。", "audioId": "w08_s01" },
+    { "id": "s02", "situation": "完成換板與送電功能驗證後回報", "en": "The replacement board is installed, and the power-on self-test passed.", "syllables": "the re-PLAYS-ment bord iz in-STOLD, and the POW-er-on self-test past.", "zh": "備品板卡已裝妥，且送電自我檢測已經通過。", "tip": "power-on self-test（送電自檢）是很專業的現場驗收用詞。", "audioId": "w08_s02" },
+    { "id": "s03", "situation": "請研發協助確認異常影像", "en": "Could we review these live images together to confirm the next action?", "syllables": "kud wee re-VYOO theez laiv I-mi-jiz too-GE-ther too kun-FERM the nekst AK-shun?", "zh": "我們可以一起看這些即時影像，確認下一步處置嗎？", "tip": "帶著影像與數據邀對方討論，溝通效率翻倍。", "audioId": "w08_s03" }
+  ],
+  "quickCheck": [
+    {
+      "id": "q01",
+      "prompt": "更換機台電路板（circuit board）的正確安全順序，以下何者最完整？",
+      "options": [
+        { "text": "核對 SOP 與料號 → 斷電上鎖 LOTO 確認無電 → 戴 ESD 防靜電 → 標記線頭拆裝 → 送電功能驗證", "explain": "滿分五步驟！外商 FSE 面試考換板幾乎必考這串流程。" },
+        { "text": "不斷電直接熱插拔，省下重新開機時間", "explain": "嚴重違規！除非原廠文件明文允許熱插拔，否則絕不可帶電拆板。" },
+        { "text": "只戴防靜電手環，不用核對料號與線頭標記", "explain": "料號錯或線頭插反都會直接燒板。" },
+        { "text": "裝上去有亮燈就立刻交給客戶跑片", "explain": "必須執行完整功能驗證與校正檢查才能放行。" }
+      ],
+      "correct": 0,
+      "topicTag": "換板安全流程"
+    },
+    {
+      "id": "q02",
+      "prompt": "要將疑難雜症「escalate（升級支援）」給二線專家或 R&D 時，最好先準備什麼？",
+      "options": [
+        { "text": "已排查步驟、重現條件、錯誤 Log、照片或即時影像證據", "explain": "完全正確！有證據的升級能大幅縮短停機時間。" },
+        { "text": "只寫一句「機台壞了，請快來修」", "explain": "沒附任何排查紀錄會來回耗掉大量時間。" },
+        { "text": "自己把參數亂改一遍再丟給對方", "explain": "未記錄的亂改會破壞現場原始證據。" },
+        { "text": "等到隔天客戶生氣再說", "explain": "超出現場排除範圍時應按時限果斷升級。" }
+      ],
+      "correct": 0,
+      "topicTag": "跨部門升級"
+    },
+    {
+      "id": "q03",
+      "prompt": "「retrofit」在半導體設備業的意思是？",
+      "options": [
+        { "text": "在既有設備上現場改機或加裝升級套件", "explain": "答對了！外商設備商常幫已出貨機台做光學、感測或安全套件 retrofit。" },
+        { "text": "把整台設備報廢回收", "explain": "不是報廢，是現場升級改裝。" },
+        { "text": "重新粉刷無塵室牆壁", "explain": "跟裝潢無關，指設備硬體改裝升級。" },
+        { "text": "退貨退款流程", "explain": "不對，那是 return 或 RMA。" }
+      ],
+      "correct": 0,
+      "topicTag": "設備現場術語"
+    },
+    {
+      "id": "q04",
+      "prompt": "軟體升級（software upgrade）前最重要的保護習慣是？",
+      "options": [
+        { "text": "先完整備份現有設定檔、參數與 Recipe（back up configuration）", "explain": "完全正確！升級萬一異常時才能迅速還原不影響產線。" },
+        { "text": "直接覆蓋安裝不用備份", "explain": "風險極高，萬一參數遺失會導致長時間停機。" },
+        { "text": "把所有舊警報 Log 全刪掉", "explain": "歷史 Log 是重要排錯線索，不應隨意清空。" },
+        { "text": "拔掉網路線直接關機", "explain": "應依核准升級程序操作。" }
+      ],
+      "correct": 0,
+      "topicTag": "PM 與升級習慣"
+    }
+  ]
+}

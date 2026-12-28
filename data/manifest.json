@@ -1,27 +1,40 @@
 {
-  "schemaVersion": 1,
-  "version": "2.0.0-unit1",
+  "schemaVersion": 2,
+  "version": "3.0.0",
   "updatedAt": "2026-12-29",
-  "title": "Onto FSE 零基礎英文實戰手冊",
-  "subtitle": "書卷式分頁互動教材｜多使用者書籤進度 × SVG 原理圖解 × 雙聲線 VoxCPM2 語音",
-  "releaseNotes": "v2.0 依全套設計 Skill 重構：獨立分頁主題目錄＋單則專注閱讀（徹底告別單頁文字牆）、5 張精準 SVG 概念圖解、多使用者與裝置識別獨立檔案、主頁上次閱讀書籤與收藏書籤、三種閱讀配色外觀（書卷青綠／暖紙筆記／深色夜讀）。",
+  "title": "半導體設備 FSE 英文實戰手冊",
+  "shortTitle": "半導體FSE英文",
+  "subtitle": "零基礎 12 週通用教材｜檢測量測設備專業英文 × 外商一面 32 題 × 英文 SOP 6 套 × 日常職場口語",
+  "releaseNotes": "v3.0 正式完整版：全面改為「半導體設備與製程控制產業通用教材」（涵蓋檢測、量測、微影與自動化設備，Onto / KLA / ASML / AMAT / Lam / TEL / Camtek 皆可套用），完整開放全 12 週零基礎課程（144 核心詞、25 條積木句骨、36 句日常與職場口語、48 題解析小測）、完整外商面試 32 題三階演練、6 份英文 SOP 速讀實驗室、7 張 SVG 原理圖解、144 詞全書速查與 72 張科學閃卡。",
   "voices": {
     "teacher_f": {
       "label": "美式女老師",
-      "role": "單字、音節、句型與示範回答"
+      "role": "單字音節、積木句骨、日常口語與示範回答"
     },
     "interviewer_m": {
       "label": "美式男主管",
-      "role": "模擬一面提問與英文 SOP 追問"
+      "role": "模擬外商主管一面提問與英文 SOP 現場追問"
     }
   },
   "modules": {
+    "industry": "data/industry.json",
     "roadmap": "data/roadmap.json",
     "weeks": [
-      { "id": "w01", "week": 1, "file": "data/weeks/w01.json", "ready": true }
+      { "id": "w01", "week": 1, "file": "data/weeks/w01.json", "ready": true },
+      { "id": "w02", "week": 2, "file": "data/weeks/w02.json", "ready": true },
+      { "id": "w03", "week": 3, "file": "data/weeks/w03.json", "ready": true },
+      { "id": "w04", "week": 4, "file": "data/weeks/w04.json", "ready": true },
+      { "id": "w05", "week": 5, "file": "data/weeks/w05.json", "ready": true },
+      { "id": "w06", "week": 6, "file": "data/weeks/w06.json", "ready": true },
+      { "id": "w07", "week": 7, "file": "data/weeks/w07.json", "ready": true },
+      { "id": "w08", "week": 8, "file": "data/weeks/w08.json", "ready": true },
+      { "id": "w09", "week": 9, "file": "data/weeks/w09.json", "ready": true },
+      { "id": "w10", "week": 10, "file": "data/weeks/w10.json", "ready": true },
+      { "id": "w11", "week": 11, "file": "data/weeks/w11.json", "ready": true },
+      { "id": "w12", "week": 12, "file": "data/weeks/w12.json", "ready": true }
     ],
-    "interview": "data/interview/unit1_samples.json",
-    "sop": "data/sop/unit1_sop.json",
-    "flashcards": "data/flashcards/unit1_cards.json"
+    "interview": "data/interview/all_32_questions.json",
+    "sop": "data/sop/all_6_sops.json",
+    "flashcards": "data/flashcards/all_cards.json"
   }
 }

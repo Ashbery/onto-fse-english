@@ -1,0 +1,100 @@
+{
+  "id": "w02",
+  "week": 2,
+  "phase": "階段一｜零基礎破冰",
+  "title": "手工具、三用電表（DVM）與無塵室安全紅線",
+  "level": "Pre-A1 起步",
+  "estimatedMinutes": 15,
+  "oneLine": "任何外商設備 FSE 進無塵室前必過這關：認得常見手工具、三用電表基本量測詞，以及 LOTO 斷電上鎖與 ESD 防靜電兩條安全鐵律。",
+  "diagram": "esd",
+  "vocab": [
+    { "id": "v01", "en": "Allen key", "syllables": "A-len kee", "mouthTip": "又稱 hex key（六角扳手），重音在 A。", "zh": "內六角扳手", "analogy": "設備裝機拆護蓋、調機構最常用到的 L 型六角工具。", "exampleEn": "I use Allen keys and wrenches during installation.", "exampleZh": "我裝機時會用到內六角和扳手。", "gloss": [{ "en": "wrench", "zh": "扳手" }, { "en": "during", "zh": "在…期間" }], "audioWord": "w02_v01_word", "audioEx": "w02_v01_ex" },
+    { "id": "v02", "en": "torque screwdriver", "syllables": "TORK SKROO-drai-ver", "mouthTip": "兩個字連讀，重音在 TORK 和 SKROO。", "zh": "扭力起子", "analogy": "鎖精密光學蓋板與電路板必備，到達設定扭力會咔一聲避免鎖爆螺牙。", "exampleEn": "Always use an approved torque screwdriver.", "exampleZh": "一律使用經核准的扭力起子。", "gloss": [{ "en": "approved", "zh": "經核准的" }], "audioWord": "w02_v02_word", "audioEx": "w02_v02_ex" },
+    { "id": "v03", "en": "wrench", "syllables": "RENCH", "mouthTip": "開頭 w 不發音！直接唸 RENCH（倫區）。", "zh": "扳手（開口／梅花扳手）", "analogy": "鎖氣路接頭、機台腳座與重型機構螺帽必用。", "exampleEn": "Check the wrench size before tightening the nut.", "exampleZh": "鎖螺帽前先確認扳手尺寸。", "gloss": [{ "en": "tightening", "zh": "鎖緊" }, { "en": "nut", "zh": "螺帽" }], "audioWord": "w02_v03_word", "audioEx": "w02_v03_ex" },
+    { "id": "v04", "en": "digital multimeter", "syllables": "DI-ji-tul mul-TI-mi-ter", "mouthTip": "簡稱 DMM 或 DVM（數位電表），重音在 TI。", "zh": "數位三用電表", "analogy": "工程師查電氣異常的聽診器，可量電壓、電阻與導通。", "exampleEn": "I use a digital multimeter to check voltage and continuity.", "exampleZh": "我用數位三用電表檢查電壓與導通。", "gloss": [{ "en": "voltage", "zh": "電壓" }, { "en": "continuity", "zh": "導通" }], "audioWord": "w02_v04_word", "audioEx": "w02_v04_ex" },
+    { "id": "v05", "en": "voltage", "syllables": "VOL-tij", "mouthTip": "開頭 v 上牙輕碰下唇，字尾 -age 唸輕短的 tij。", "zh": "電壓", "analogy": "查電源供應器（例如 24V DC）有沒有正常送電必看。", "exampleEn": "Confirm the 24-volt DC voltage is stable.", "exampleZh": "確認 24 伏特直流電壓是否穩定。", "gloss": [{ "en": "stable", "zh": "穩定的" }], "audioWord": "w02_v05_word", "audioEx": "w02_v05_ex" },
+    { "id": "v06", "en": "continuity", "syllables": "kon-ti-NYOO-i-tee", "mouthTip": "重音在 NYOO，就是電表「嗶嗶檔」量線有沒有斷。", "zh": "導通（線路有無斷路）", "analogy": "懷疑線材內部斷線時，切斷電源後用電表測導通。", "exampleEn": "Always power off before testing continuity or resistance.", "exampleZh": "量導通或電阻前一定要先斷電。", "gloss": [{ "en": "power off", "zh": "斷電" }, { "en": "resistance", "zh": "電阻" }], "audioWord": "w02_v06_word", "audioEx": "w02_v06_ex" },
+    { "id": "v07", "en": "lockout tagout", "syllables": "LOK-owt TAG-owt", "mouthTip": "縮寫 LOTO，唸成「鎖定掛牌」，外商安全第一考詞。", "zh": "斷電上鎖掛牌（LOTO）", "analogy": "修機前把總電源關掉、鎖上自己的鎖頭並掛名牌，防止別人誤送電。", "exampleEn": "Follow the lockout tagout procedure before opening the panel.", "exampleZh": "打開電控箱前務必遵守斷電上鎖掛牌程序。", "gloss": [{ "en": "panel", "zh": "電控面板／配電箱" }], "audioWord": "w02_v07_word", "audioEx": "w02_v07_ex" },
+    { "id": "v08", "en": "ESD", "syllables": "EE-ES-DEE", "mouthTip": "全稱 Electrostatic Discharge，平常直接清晰唸三個字母 E-S-D。", "zh": "靜電放電（靜電防護）", "analogy": "人體微弱靜電就足以打穿高價主機板，換板必戴靜電手環。", "exampleEn": "Wear an ESD wrist strap before touching any circuit board.", "exampleZh": "碰觸任何電路板前要戴靜電手環。", "gloss": [{ "en": "wrist strap", "zh": "靜電手環" }, { "en": "circuit board", "zh": "電路板" }], "audioWord": "w02_v08_word", "audioEx": "w02_v08_ex" },
+    { "id": "v09", "en": "grounding", "syllables": "GROWN-ding", "mouthTip": "ground（地面）+ ing，唸「格朗丁」。", "zh": "接地", "analogy": "把多餘電荷安全導到大地，防止漏電觸電與靜電傷板。", "exampleEn": "Verify proper grounding during equipment setup.", "exampleZh": "裝機時確認接地良好。", "gloss": [{ "en": "proper", "zh": "正確的／良好的" }, { "en": "setup", "zh": "裝機配置" }], "audioWord": "w02_v09_word", "audioEx": "w02_v09_ex" },
+    { "id": "v10", "en": "cleanroom", "syllables": "KLEEN-room", "mouthTip": "clean（乾淨）+ room（房間），重音在 KLEEN。", "zh": "無塵室", "analogy": "穿無塵衣進 Fab 工作的地方，進門不能帶紙屑與一般筆。", "exampleEn": "I am comfortable working in a cleanroom environment.", "exampleZh": "我可以適應在無塵室環境工作。", "gloss": [{ "en": "comfortable", "zh": "能適應／習慣" }, { "en": "environment", "zh": "環境" }], "audioWord": "w02_v10_word", "audioEx": "w02_v10_ex" },
+    { "id": "v11", "en": "interlock", "syllables": "IN-ter-lok", "mouthTip": "inter（互相）+ lock（鎖），重音在 IN。", "zh": "安全連鎖開關", "analogy": "門一打開雷射或機構就強制斷電的保命開關，絕不可私自短接（bypass）。", "exampleEn": "Never bypass a safety interlock.", "exampleZh": "絕對不可以繞過安全連鎖開關。", "gloss": [{ "en": "never", "zh": "絕不" }, { "en": "bypass", "zh": "繞過／短接" }], "audioWord": "w02_v11_word", "audioEx": "w02_v11_ex" },
+    { "id": "v12", "en": "warning", "syllables": "WOR-ning", "mouthTip": "重音在 WOR，和 morning 押韻。", "zh": "警告（危及人身或設備的警語）", "analogy": "讀英文 SOP 時，紅框 Warning 永遠比操作步驟更先看。", "exampleEn": "I read all safety warnings before starting the job.", "exampleZh": "動工前我會先讀完所有安全警告。", "gloss": [{ "en": "before starting", "zh": "開始之前" }], "audioWord": "w02_v12_word", "audioEx": "w02_v12_ex" }
+  ],
+  "frames": [
+    {
+      "id": "f01",
+      "pattern": "Before using [工具或儀器], I check [安全與規格].",
+      "zh": "在使用 [工具或儀器] 之前，我會先確認 [安全與規格]。",
+      "whyItWorks": "被問手工具或三用電表時，套這句立刻展現外商最愛的紀律思維。",
+      "examples": [
+        { "en": "Before using any torque tool, I check the required specification.", "zh": "用任何扭力工具前，我會先確認規定規格。", "audioId": "w02_f01_e1" },
+        { "en": "Before using a multimeter, I check the measurement mode and safety state.", "zh": "用三用電表前，我會先確認量測檔位和安全狀態。", "audioId": "w02_f01_e2" }
+      ]
+    },
+    {
+      "id": "f02",
+      "pattern": "For any unfamiliar [陌生項目], I confirm with [SOP 或資深人員] first.",
+      "zh": "遇到任何不熟悉的 [陌生項目]，我會先和 [SOP 或資深人員] 確認。",
+      "whyItWorks": "零基礎或不熟某電路時最安全的回答，絕不說靠試錯（trial and error）。",
+      "examples": [
+        { "en": "For any unfamiliar circuit, I check the procedure rather than testing by trial and error.", "zh": "對任何陌生電路，我會先查程序，而不是靠試錯硬測。", "audioId": "w02_f02_e1" }
+      ]
+    }
+  ],
+  "spoken": [
+    { "id": "s01", "situation": "現場借工具或找工具", "en": "Could you pass me the torque screwdriver, please?", "syllables": "kud yoo pas mee the TORK SKROO-drai-ver, pleez?", "zh": "可以麻煩遞給我扭力起子嗎？", "tip": "把工具名稱替換成 Allen key / wrench / multimeter 就全市通用。", "audioId": "w02_s01" },
+    { "id": "s02", "situation": "提醒同事先斷電再動手", "en": "Let's confirm the power is off before we open the cover.", "syllables": "lets kun-FERM the POW-er iz of bi-FOR wee O-pen the KU-ver.", "zh": "打開蓋板前，我們先確認電源已關閉。", "tip": "用 Let's... 開頭語氣自然合作，不會像在指責對方。", "audioId": "w02_s02" },
+    { "id": "s03", "situation": "誠實說明會的範圍（不吹牛）", "en": "I understand the basic functions, and I always follow the safety guide.", "syllables": "ai un-der-STAND the BAY-sik FUNK-shunz, and ai OL-wayz FO-lo the SAYF-tee gaid.", "zh": "我了解基本功能，且一律遵守安全規範。", "tip": "如果 DVM 或某工具不是天天親手用，用這句最誠實不扣分。", "audioId": "w02_s03" }
+  ],
+  "quickCheck": [
+    {
+      "id": "q01",
+      "prompt": "用三用電表量測電阻（resistance）或導通（continuity）之前，必須先做什麼？",
+      "options": [
+        { "text": "確認設備已斷電（power off）", "explain": "完全正確！帶電量電阻／導通不但數值錯誤，還會燒壞電表或造成短路危險。" },
+        { "text": "把電流開到最大", "explain": "非常危險！量導通和電阻一律必須先斷電。" },
+        { "text": "繞過安全連鎖（bypass interlock）", "explain": "絕不可私自繞過安全連鎖。" },
+        { "text": "不用特別確認，直接靠試錯測看看", "explain": "外商安全大忌：絕不靠 trial and error 碰陌生電路。" }
+      ],
+      "correct": 0,
+      "topicTag": "電氣安全"
+    },
+    {
+      "id": "q02",
+      "prompt": "以下哪個縮寫代表「斷電上鎖掛牌」？",
+      "options": [
+        { "text": "ESD", "explain": "ESD 是靜電防護（Electrostatic Discharge）。" },
+        { "text": "LOTO", "explain": "正確！LOTO = Lockout / Tagout，維修高壓或運動設備的保命規範。" },
+        { "text": "DVM", "explain": "DVM 是數位電壓／三用電表。" },
+        { "text": "MTBA", "explain": "MTBA 是平均警報間隔時間。" }
+      ],
+      "correct": 1,
+      "topicTag": "安全縮寫"
+    },
+    {
+      "id": "q03",
+      "prompt": "英文單字「wrench」開頭字母 w 怎麼唸？",
+      "options": [
+        { "text": "w 不發音，唸 RENCH", "explain": "答對了！英文 wr- 開頭（如 write, wrong, wrench）的 w 都不發音。" },
+        { "text": "唸成「哇-倫區」", "explain": "wr- 的 w 是靜音字，不要唸出 w 音喔。" },
+        { "text": "唸成「萬區」", "explain": "不對，直接唸 RENCH。" },
+        { "text": "指內六角扳手", "explain": "內六角是 Allen key；wrench 是扳手且唸 RENCH。" }
+      ],
+      "correct": 0,
+      "topicTag": "零基礎發音"
+    },
+    {
+      "id": "q04",
+      "prompt": "更換高價電路板前，防止人體靜電打壞晶片的必要防護是？",
+      "options": [
+        { "text": "穿戴 ESD 靜電手環並確認接地", "explain": "滿分！斷電 LOTO ＋ ESD 靜電手環 ＋ 記錄線頭位置是換板鐵三角。" },
+        { "text": "不用防護，動作快就好", "explain": "一瞬間靜電就可能讓數十萬電路板隱性損壞。" },
+        { "text": "用扭力起子直接敲", "explain": "錯誤，必須戴 ESD 防護裝備。" },
+        { "text": "帶電熱插拔省時間", "explain": "嚴禁未經授權帶電插拔電路板。" }
+      ],
+      "correct": 0,
+      "topicTag": "ESD 防護"
+    }
+  ]
+}

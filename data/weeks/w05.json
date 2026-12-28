@@ -1,0 +1,99 @@
+{
+  "id": "w05",
+  "week": 5,
+  "phase": "階段二｜設備專業英文",
+  "title": "光學檢測與 3D 量測專業英文（AOI & Metrology）",
+  "level": "A1 建構",
+  "estimatedMinutes": 18,
+  "oneLine": "光學檢測（AOI）與 3D 量測是半導體製程控制的核心！這週掌握對比、邊緣、照明、稜鏡、重複性與機台間匹配 12 個黃金詞。",
+  "diagram": "optical",
+  "vocab": [
+    { "id": "v01", "en": "optical", "syllables": "OP-ti-kul", "mouthTip": "重音在 OP，和鏡頭、光源、稜鏡有關都叫 optical。", "zh": "光學的", "analogy": "所有靠鏡頭、雷射、光源拍照量測的系統核心字。", "exampleEn": "We modified the optical configuration to improve image quality.", "exampleZh": "我們調整了光學配置來改善影像品質。", "gloss": [{ "en": "modified", "zh": "修改了" }, { "en": "configuration", "zh": "配置" }], "audioWord": "w05_v01_word", "audioEx": "w05_v01_ex" },
+    { "id": "v02", "en": "contrast", "syllables": "KON-trast", "mouthTip": "名詞重音在第一音節 KON。", "zh": "對比度（明暗反差）", "analogy": "背景和產品邊界太糊（low contrast），再怎麼調軟體參數也抓不準。", "exampleEn": "I checked the live image and noticed low contrast.", "exampleZh": "我看了即時影像，發現對比度不足。", "gloss": [{ "en": "live image", "zh": "即時影像" }, { "en": "noticed", "zh": "注意到" }], "audioWord": "w05_v02_word", "audioEx": "w05_v02_ex" },
+    { "id": "v03", "en": "edge detection", "syllables": "ej di-TEK-shun", "mouthTip": "edge（邊緣）+ detection（偵測），重音在 TEK。", "zh": "邊緣偵測", "analogy": "視覺軟體找出晶片或封裝外框線條位置的關鍵步驟。", "exampleEn": "Low contrast caused inconsistent edge detection.", "exampleZh": "對比不足導致邊緣偵測不一致。", "gloss": [{ "en": "caused", "zh": "導致" }, { "en": "inconsistent", "zh": "不一致的" }], "audioWord": "w05_v03_word", "audioEx": "w05_v03_ex" },
+    { "id": "v04", "en": "threshold", "syllables": "THRESH-hold", "mouthTip": "開頭 th 舌尖輕吐，重音在 THRESH。", "zh": "判定門檻值", "analogy": "軟體用來決定「超過幾微米算不良」的分界線。", "exampleEn": "Parameter tuning only changes the threshold, not the image itself.", "exampleZh": "調參數只能改判定門檻，改不了影像本身。", "gloss": [{ "en": "only", "zh": "只能" }, { "en": "itself", "zh": "本身" }], "audioWord": "w05_v04_word", "audioEx": "w05_v04_ex" },
+    { "id": "v05", "en": "illumination", "syllables": "i-loo-mi-NAY-shun", "mouthTip": "重音在 NAY，口語也可簡稱 lighting。", "zh": "光源、照明", "analogy": "拍照打光角度不對會反光或一片黑，光學檢測成敗一半看打光。", "exampleEn": "Check the illumination intensity and lens cleanliness.", "exampleZh": "檢查光源亮度與鏡頭清潔度。", "gloss": [{ "en": "intensity", "zh": "強度／亮度" }, { "en": "cleanliness", "zh": "清潔度" }], "audioWord": "w05_v05_word", "audioEx": "w05_v05_ex" },
+    { "id": "v06", "en": "prism", "syllables": "PRI-zum", "mouthTip": "s 唸濁音 z，唸「普瑞-贊姆」。", "zh": "稜鏡（折射／分光元件）", "analogy": "3D 光學量測裡用來改變光路視角的重要光學元件。", "exampleEn": "We replaced the optical prism and re-ran validation.", "exampleZh": "我們更換光學稜鏡並重新跑驗證。", "gloss": [{ "en": "replaced", "zh": "更換了" }, { "en": "re-ran", "zh": "重新執行了" }], "audioWord": "w05_v06_word", "audioEx": "w05_v06_ex" },
+    { "id": "v07", "en": "focus", "syllables": "FO-kus", "mouthTip": "重音在 FO，out of focus 就是失焦模糊。", "zh": "焦距、對焦", "analogy": "相機沒對焦拍出來糊掉，微米級缺陷就完全看不到。", "exampleEn": "Verify camera focus before running the recipe.", "exampleZh": "跑 Recipe 前先確認相機對焦正常。", "gloss": [{ "en": "running", "zh": "執行" }], "audioWord": "w05_v07_word", "audioEx": "w05_v07_ex" },
+    { "id": "v08", "en": "recipe", "syllables": "RE-si-pee", "mouthTip": "三音節！字尾 e 要發「皮 pee」的音，千萬別唸成「瑞-賽普」。", "zh": "檢測／量測程式配方（Recipe）", "analogy": "機台針對特定產品設定好的一整套光源、參數與判定規則。", "exampleEn": "Confirm the approved recipe and reference sample.", "exampleZh": "確認使用的是核准的 Recipe 與標準樣品。", "gloss": [{ "en": "reference sample", "zh": "標準樣品" }], "audioWord": "w05_v08_word", "audioEx": "w05_v08_ex" },
+    { "id": "v09", "en": "reference sample", "syllables": "RE-frens SAM-pul", "mouthTip": "業界也常說 golden wafer（黃金標準片）。", "zh": "標準樣品、校正片", "analogy": "用來驗機台準不準的「標準答案尺」，每次保養完都要量它。", "exampleEn": "Capture five consecutive images of the reference sample.", "exampleZh": "對標準樣品連續拍攝五張影像。", "gloss": [{ "en": "capture", "zh": "拍攝／擷取" }, { "en": "consecutive", "zh": "連續的" }], "audioWord": "w05_v09_word", "audioEx": "w05_v09_ex" },
+    { "id": "v10", "en": "repeatability", "syllables": "re-pee-ta-BI-li-tee", "mouthTip": "repeat（重複）+ ability（能力），重音在 BI。", "zh": "量測重複性（穩不穩）", "analogy": "同一個樣品量 10 次每次數字都要幾乎一樣，不能忽高忽低。", "exampleEn": "Repeatability means getting consistent results on the same sample.", "exampleZh": "重複性代表量同一個樣品時能得到一致的結果。", "gloss": [{ "en": "means", "zh": "意思是" }, { "en": "same sample", "zh": "同一個樣品" }], "audioWord": "w05_v10_word", "audioEx": "w05_v10_ex" },
+    { "id": "v11", "en": "misjudgment", "syllables": "mis-JUJ-ment", "mouthTip": "mis（錯誤）+ judgment（判斷），重音在 JUJ。", "zh": "誤判（包含過殺與漏檢）", "analogy": "好品判成壞品（false call 過殺）或壞品漏掉（escape 漏檢）。", "exampleEn": "The customer required a misjudgment rate below 0.5 percent.", "exampleZh": "客戶要求誤判率低於 0.5%。", "gloss": [{ "en": "required", "zh": "要求" }, { "en": "below", "zh": "低於" }], "audioWord": "w05_v11_word", "audioEx": "w05_v11_ex" },
+    { "id": "v12", "en": "tool-to-tool matching", "syllables": "tool-too-tool MA-ching", "mouthTip": "量測設備界超高頻專業術語，講出來主管眼睛一亮！", "zh": "機台間匹配（不同機台量出一樣的值）", "analogy": "廠裡 10 台同款量測機量同一片晶圓，彼此誤差必須極小才不會亂判。", "exampleEn": "Metrology tools require strict calibration and tool-to-tool matching.", "exampleZh": "量測設備需要嚴格的校正與機台間匹配。", "gloss": [{ "en": "strict", "zh": "嚴格的" }], "audioWord": "w05_v12_word", "audioEx": "w05_v12_ex" }
+  ],
+  "frames": [
+    {
+      "id": "f01",
+      "pattern": "When [調整 A] did not fix the issue, I checked [B] and found [根因].",
+      "zh": "當 [調整 A] 沒修好問題時，我轉去檢查 [B] 並發現 [根因]。",
+      "whyItWorks": "展現你不會盲目死調參數，懂得往底層找根因的工程邏輯。",
+      "examples": [
+        { "en": "When parameter tuning did not fix the issue, I checked the live image and found low contrast.", "zh": "當調參數沒修好時，我看即時影像並發現對比不足。", "audioId": "w05_f01_e1" }
+      ]
+    },
+    {
+      "id": "f02",
+      "pattern": "[指標 A] and [指標 B] are different metrics, so I would not convert one into the other.",
+      "zh": "[指標 A] 和 [指標 B] 是不同指標，所以我不會直接互相換算。",
+      "whyItWorks": "守住量測數據嚴謹性的王牌句型。",
+      "examples": [
+        { "en": "Inspection yield and misjudgment rate are different metrics, so I would not convert one into the other.", "zh": "檢測良率和誤判率是不同指標，所以我不會直接互相換算。", "audioId": "w05_f02_e1" }
+      ]
+    }
+  ],
+  "spoken": [
+    { "id": "s01", "situation": "懷疑是鏡頭或光學問題時", "en": "The raw image looks blurry. Let's check focus and illumination first.", "syllables": "the raw I-mij luks BLER-ee. lets chek FO-kus and i-loo-mi-NAY-shun ferst.", "zh": "原始影像看起來模糊，我們先檢查對焦和光源。", "tip": "先看原始影像（raw / live image）再決定調軟還是查硬。", "audioId": "w05_s01" },
+    { "id": "s02", "situation": "說明自己與 R&D 的分工", "en": "I collected the site evidence, R&D supported the optical change, and I validated the result.", "syllables": "ai ku-LEK-tid the sait E-vi-dens, ar-and-dee su-POR-tid the OP-ti-kul chaynj, and ai VA-li-day-tid the ri-ZULT.", "zh": "我蒐集現場證據，研發支援光學修改，我再負責現場驗證。", "tip": "誠實交代分工，避免誇大說成全靠自己設計。", "audioId": "w05_s02" },
+    { "id": "s03", "situation": "解釋重複性給非技術人聽", "en": "If we measure the same sample five times, the numbers should stay consistent.", "syllables": "if wee ME-zher the saym SAM-pul faiv taimz, the NUM-berz shud stay kun-SIS-tent.", "zh": "如果同一個樣品量五次，數字應該要維持一致。", "tip": "用具體白話解釋抽象詞，零基礎最好記也最加分。", "audioId": "w05_s03" }
+  ],
+  "quickCheck": [
+    {
+      "id": "q01",
+      "prompt": "英文「recipe（檢測程式配方）」正確唸法是？",
+      "options": [
+        { "text": "RE-si-pee（三音節，字尾發 pee）", "explain": "答對了！跟「食譜」是同一個字，半導體業指機台的製程／檢測配方。" },
+        { "text": "re-SAIP（兩音節）", "explain": "這是台灣人超常唸錯的發音！字尾 e 要發「皮 pee」。" },
+        { "text": "re-SEET", "explain": "那是 receipt（收據），發音與意思都不同喔！" },
+        { "text": "ri-PEET", "explain": "那是 repeat（重複）。" }
+      ],
+      "correct": 0,
+      "topicTag": "高頻發音糾錯"
+    },
+    {
+      "id": "q02",
+      "prompt": "3D 光學量測不穩時，為什麼「只調軟體參數」常常無法根治？",
+      "options": [
+        { "text": "因為參數只改判定門檻，沒消除影像對比不足或邊緣不穩的根因", "explain": "滿分！影像本身就模糊不穩時，調門檻只會治標不治本。" },
+        { "text": "因為軟體不能改參數", "explain": "軟體可以改參數，但它修不好硬體光學造成的低對比影像。" },
+        { "text": "因為電腦太慢", "explain": "影像不穩通常要先看 Live Mode 影像對比與邊緣偵測。" },
+        { "text": "因為沒有重開機", "explain": "光學視角與對比問題靠重開機無法解決。" }
+      ],
+      "correct": 0,
+      "topicTag": "光學排錯思維"
+    },
+    {
+      "id": "q03",
+      "prompt": "「tool-to-tool matching」在晶圓廠量測設備裡是指什麼？",
+      "options": [
+        { "text": "多台同型機台量同一片晶圓時，彼此量測結果要高度一致", "explain": "完全正確！這對量產線有多台量測機的半導體大廠至關重要。" },
+        { "text": "把兩支螺絲起子綁在一起", "explain": "這裡的 tool 在半導體廠是指「設備機台」，不是手工具。" },
+        { "text": "把機台外殼漆成同顏色", "explain": "指量測數據的一致性匹配，不是外觀。" },
+        { "text": "兩台機台輪流關機", "explain": "不對，是機台間量測數據匹配。" }
+      ],
+      "correct": 0,
+      "topicTag": "量測專業詞"
+    },
+    {
+      "id": "q04",
+      "prompt": "重複量測同一個標準樣品 10 次結果都很接近，這代表哪一項表現良好？",
+      "options": [
+        { "text": "Repeatability（重複性）", "explain": "正確！Repeatability 就是同條件量同樣品能重複得到一致結果的能力。" },
+        { "text": "Downtime（停機時間）", "explain": "Downtime 是設備停機時間。" },
+        { "text": "Overtime（加班）", "explain": "Overtime 是加班。" },
+        { "text": "Itinerary（行程表）", "explain": "Itinerary 是出差行程表。" }
+      ],
+      "correct": 0,
+      "topicTag": "量測基礎概念"
+    }
+  ]
+}

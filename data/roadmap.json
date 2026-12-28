@@ -2,46 +2,46 @@
   "phases": [
     {
       "id": "p1",
-      "name": "階段一｜破冰起飛（第 1–3 週）",
-      "level": "Pre-A1 零基礎",
-      "goal": "不怕看到英文、學會看音節唸出來、掌握 10 句面試救命句與基礎現場動詞。",
+      "name": "階段一｜零基礎破冰與基本口語（第 1–3 週）",
+      "level": "Pre-A1 起步",
+      "goal": "不怕看到英文、學會看音節唸出來、掌握核心設備詞、手工具安全詞與最實用的日常／面試救命口語。",
       "weeks": [
-        { "week": 1, "id": "w01", "title": "半導體 FSE 第一堂課：認識 Onto 與 12 個現場救命詞", "minutes": 15, "ready": true, "summary": "Onto 四大產品線白話地圖、12 核心詞音節跟讀、5 條萬用積木句骨、6 句線上救命口語。" },
-        { "week": 2, "id": "w02", "title": "手工具、量測儀器與安全警語（Hand Tools, DVM, ESD, LOTO）", "minutes": 15, "ready": false, "summary": "內六角、扭力起子、三用電表、斷電上鎖與靜電防護的核心單字與短句。" },
-        { "week": 3, "id": "w03", "title": "日常生活與職場破冰口語（問候、聽不懂、請慢點、確認意思）", "minutes": 15, "ready": false, "summary": "零基礎開口最實用的基本寒暄、連線檢查、緩衝思考與禮貌提問句型。" }
+        { "week": 1, "id": "w01", "title": "半導體設備業入門與 12 個現場核心詞", "minutes": 15, "ready": true, "summary": "裝機、排錯、檢測、量測、校正、SOP、安全、驗收、驗證、良率、感測器、扭力＋3 條萬用句骨。" },
+        { "week": 2, "id": "w02", "title": "手工具、三用電表（DVM）與無塵室安全紅線", "minutes": 15, "ready": true, "summary": "內六角、扭力起子、扳手、電壓／電阻／導通量測、LOTO 斷電上鎖與 ESD 靜電防護。" },
+        { "week": 3, "id": "w03", "title": "零基礎基本口語：寒暄、請慢點、確認與禮貌求助", "minutes": 15, "ready": true, "summary": "線上面試與日常職場必備開口句，打破「聽不懂就僵住」的恐懼。" }
       ]
     },
     {
       "id": "p2",
-      "name": "階段二｜積木拼句（第 4–6 週）",
-      "level": "A1 基礎建構",
-      "goal": "背熟 20 條工程萬用句骨，能套換單字講出機構、電氣、氣動與視覺問題。",
+      "name": "階段二｜工程積木與三大技術專業英文（第 4–6 週）",
+      "level": "A1 建構",
+      "goal": "學會裝機驗收、光學 3D 量測、機構／PLC／氣動排錯三大領域專業英文，套用萬用句骨輕鬆造句。",
       "weeks": [
-        { "week": 4, "id": "w04", "title": "裝機與驗收全流程（Installation → Calibration → Acceptance）", "minutes": 15, "ready": false, "summary": "從廠務條件確認、接線、初始化到客戶最終驗收的標準英文動詞與順序句。" },
-        { "week": 5, "id": "w05", "title": "光學檢測與 3D 量測專業詞庫（Contrast, Edge, Repeatability）", "minutes": 18, "ready": false, "summary": "對比度、邊緣偵測、校正、重複性與機台間匹配（Tool-to-Tool Matching）白話拆解。" },
-        { "week": 6, "id": "w06", "title": "機構、PLC、氣動與故障隔離 5 步驟口訣", "minutes": 18, "ready": false, "summary": "區分 Sensor 與 Actuator、PLC 指令、電磁閥、時序與 MTBA 可靠度表達。" }
+        { "week": 4, "id": "w04", "title": "新機裝機與客戶驗收全流程（Install → Accept）", "minutes": 16, "ready": true, "summary": "廠務條件、機構對位、系統初始化、子系統檢查、規格比對與簽收交接。" },
+        { "week": 5, "id": "w05", "title": "光學檢測與 3D 量測專業英文（AOI & Metrology）", "minutes": 18, "ready": true, "summary": "對比度、邊緣偵測、對焦、照明、稜鏡、標準樣品、重複性與機台間匹配。" },
+        { "week": 6, "id": "w06", "title": "機構、PLC、氣動與系統化故障隔離（Sensor vs Actuator）", "minutes": 18, "ready": true, "summary": "PLC 指令、感測器回饋、電磁閥、供氣、時序、間歇異常與 MTBA 指標。" }
       ]
     },
     {
       "id": "p3",
-      "name": "階段三｜實戰接軌（第 7–9 週）",
+      "name": "階段三｜英文 SOP 速讀、維修協作與出差日常口語（第 7–9 週）",
       "level": "A1+ → A2",
-      "goal": "不必逐字翻譯就能速讀英文 SOP，並把代表工程案例從 3 短句長成 60 秒回答。",
+      "goal": "不必逐字翻譯就能速讀英文 Procedure，掌握換板維修、跨部門升級與出差日常口語。",
       "weeks": [
-        { "week": 7, "id": "w07", "title": "英文 SOP 四框速讀法（Purpose / Safety / Spec / Stop）", "minutes": 18, "ready": false, "summary": "用 4 個固定定位框秒抓英文 Procedure 重點，現場直接用簡單英文解釋給主管聽。" },
-        { "week": 8, "id": "w08", "title": "把你的光學與 3D 良率改善案例講成英文故事", "minutes": 20, "ready": false, "summary": "從症狀、調參無效、改看 Live Mode 到協同 R&D 驗證，學會誠實交代分工與數字。" },
-        { "week": 9, "id": "w09", "title": "出差支援、客戶催機與問題升級（Escalation）口語", "minutes": 18, "ready": false, "summary": "高比例出差（50%–75%）、客戶施壓快修、安全底線與海外／R&D 升級回報。" }
+        { "week": 7, "id": "w07", "title": "英文技術文件與 SOP 四框速讀高頻字彙", "minutes": 16, "ready": true, "summary": "看懂 Purpose、Pre-condition、Warning、Fastener、Tighten、Stop Condition 警語結構。" },
+        { "week": 8, "id": "w08", "title": "換電路板、預防保養（PM）與跨部門 R&D 協作", "minutes": 18, "ready": true, "summary": "核對料號、線束標記、重現問題、蒐證回報、升級支援與改機升級（Retrofit）。" },
+        { "week": 9, "id": "w09", "title": "客戶催機應對、高比例出差與日常旅遊生存口語", "minutes": 16, "ready": true, "summary": "停機溝通、務實回報、加班安全交接，以及搭機、飯店、報帳等外商出差必備基本口語。" }
       ]
     },
     {
       "id": "p4",
-      "name": "階段四｜融會貫通衝刺（第 10–12 週）",
-      "level": "面試實戰達標",
-      "goal": "完整應對 70% 英文主管一面、避開數據與誠實陷阱，盲測開口順暢。",
+      "name": "階段四｜外商設備工程師面試融會貫通（第 10–12 週）",
+      "level": "面試與現場達標",
+      "goal": "整合 12 週所學，用自然清楚的英文講出代表案例、應對主管深挖陷阱與現場 70% 全英面試。",
       "weeks": [
-        { "week": 10, "id": "w10", "title": "主管一面高頻題精練（上）：開場動機與角色定位", "minutes": 20, "ready": false, "summary": "Q01–Q10 三階演練與反問主管的關鍵提問。" },
-        { "week": 11, "id": "w11", "title": "主管一面高頻題精練（下）：故障排除、SOP 與行為題", "minutes": 20, "ready": false, "summary": "Q11–Q32 主管深挖追問、數據陷阱防呆與 Linux／DVM 誠實應答策略。" },
-        { "week": 12, "id": "w12", "title": "70% 全英模擬面試盲測與錯題本總清零", "minutes": 25, "ready": false, "summary": "男主管隨機提問＋60 秒倒數盲測＋英文 SOP 抽考，檢核面試前最後清單。" }
+        { "week": 10, "id": "w10", "title": "外商面試結構化敘事：自介、動機、優缺點與職涯", "minutes": 18, "ready": true, "summary": "60 秒自介骨架、轉職正面說法、把英文弱點講成積極行動、反問主管高分提問。" },
+        { "week": 11, "id": "w11", "title": "主管深挖追問、數據嚴謹陷阱與誠實底線策略", "minutes": 18, "ready": true, "summary": "良率≠誤判率、分工邊界、沒碰過某工具／Linux／新機台的誠實應答公式。" },
+        { "week": 12, "id": "w12", "title": "全英 70% 模擬面試總驗收與上陣前檢核", "minutes": 20, "ready": true, "summary": "串聯 32 題面試演練、6 份 SOP 現場抽考與 72 張科學閃卡總複習。" }
       ]
     }
   ]

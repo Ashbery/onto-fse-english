@@ -1,4 +1,4 @@
-/* Onto FSE Interactive Field Guide v2.0
+/* Semiconductor Equipment FSE Interactive Field Guide v3.0
    Strictly governed by DESIGN.md: impeccable + frontend-design + refactoring-ui + better-layout + better-typography + study-guide + teach-me-everything */
 
 :root,
@@ -134,7 +134,7 @@ body {
   }
 }
 
-button, input {
+button, input, select {
   font-family: inherit;
   color: inherit;
 }
@@ -898,8 +898,8 @@ button, input {
 .syllable-pill {
   display: inline-block;
   margin-top: 6px;
-  padding: 4px 11px;
-  border-radius: 999px;
+  padding: 5px 11px;
+  border-radius: 10px;
   background: var(--surface-tint);
   border: 1px solid var(--border);
   font-size: 0.9rem;
@@ -1378,6 +1378,158 @@ details.deep-box[open] > summary .chev { transform: rotate(180deg); }
   border: none;
   border-top: 1px solid var(--border);
   margin: 18px 0;
+}
+
+/* v3.0 Multi-Week & 32-Q Horizontal Pill Ribbon (scrolls inside strip, never causes page horizontal overflow) */
+.pill-scroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  margin-bottom: 12px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.pill-scroll::-webkit-scrollbar {
+  display: none;
+}
+.scroll-pill {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.scroll-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.scroll-pill.trap {
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+.scroll-pill.trap.active {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #FFFFFF;
+}
+
+/* Week Internal 4-Tab Bar */
+.subtab-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  margin: 10px 0 16px;
+  border-radius: 12px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+}
+.subtab-btn {
+  min-height: 40px;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.subtab-btn.active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Week Curriculum Card List */
+.week-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 0;
+  border: none;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+.week-row:first-of-type {
+  border-top: none;
+}
+
+/* Search & Select Controls (16px minimum for iOS Safari) */
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.search-box {
+  flex: 1 1 200px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-ic {
+  position: absolute;
+  left: 12px;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px 10px 38px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 1rem;
+}
+.field-select {
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Reference Vendor & Fab Glossary Table */
+.ref-list {
+  display: flex;
+  flex-direction: column;
+}
+.ref-row {
+  padding: 11px 0;
+  border-top: 1px solid var(--border);
+}
+.ref-row:first-child {
+  border-top: none;
+  padding-top: 2px;
+}
+.ref-key {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+.ref-val {
+  font-size: 0.87rem;
+  color: var(--ink-2);
+  margin-top: 2px;
+  line-height: 1.55;
 }
 
 /* Desktop / iPad Split Book Layout (>= 920px, inspired by teach-me-everything & study-guide) */

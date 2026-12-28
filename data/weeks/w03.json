@@ -1,0 +1,99 @@
+{
+  "id": "w03",
+  "week": 3,
+  "phase": "階段一｜零基礎破冰",
+  "title": "零基礎基本口語：寒暄、請慢點、確認與禮貌求助",
+  "level": "Pre-A1 → A1",
+  "estimatedMinutes": 15,
+  "oneLine": "英文很差的人最怕開口卡死！這週專練 12 個萬用基本口語詞與 4 組面試／職場寒暄救場對話，讓你自然開口不尷尬。",
+  "vocab": [
+    { "id": "v01", "en": "opportunity", "syllables": "o-per-TOO-ni-tee", "mouthTip": "重音在第 3 音節 TOO，面試開場第二句就會用到。", "zh": "機會", "analogy": "說完 Good afternoon，立刻接 Thank you for this opportunity。", "exampleEn": "Thank you for giving me this opportunity.", "exampleZh": "謝謝您給我這個機會。", "gloss": [{ "en": "giving me", "zh": "給我" }], "audioWord": "w03_v01_word", "audioEx": "w03_v01_ex" },
+    { "id": "v02", "en": "clearly", "syllables": "KLEER-lee", "mouthTip": "clear（清楚）+ ly，重音在 KLEER。", "zh": "清楚地", "analogy": "視訊面試開場測試聲音畫面必問：Can you hear me clearly?", "exampleEn": "Can you hear me clearly?", "exampleZh": "您聽得清楚我的聲音嗎？", "gloss": [{ "en": "hear me", "zh": "聽見我" }], "audioWord": "w03_v02_word", "audioEx": "w03_v02_ex" },
+    { "id": "v03", "en": "repeat", "syllables": "re-PEET", "mouthTip": "重音在第二音節 PEET，長母音 ee。", "zh": "重複、再說一次", "analogy": "沒聽懂或網路斷訊時最萬用的字。", "exampleEn": "Sorry, the audio cut out. Could you repeat that?", "exampleZh": "抱歉剛才聲音斷掉了，可以請您再說一次嗎？", "gloss": [{ "en": "cut out", "zh": "斷訊／沒聲音" }], "audioWord": "w03_v03_word", "audioEx": "w03_v03_ex" },
+    { "id": "v04", "en": "understand", "syllables": "un-der-STAND", "mouthTip": "重音在最後 STAND，別漏掉尾音 d。", "zh": "理解、聽懂", "analogy": "確認沒會錯意，先說 Let me make sure I understand。", "exampleEn": "Let me make sure I understand your question.", "exampleZh": "讓我確認我有理解您的問題。", "gloss": [{ "en": "make sure", "zh": "確認" }], "audioWord": "w03_v04_word", "audioEx": "w03_v04_ex" },
+    { "id": "v05", "en": "explain", "syllables": "ik-SPLAYN", "mouthTip": "重音在 SPLAYN，像唸「伊克-斯普雷恩」。", "zh": "解釋、說明", "analogy": "要開始講案例或 SOP 前先鋪路。", "exampleEn": "Let me explain how I solved the issue.", "exampleZh": "讓我說明我是怎麼解決這個問題的。", "gloss": [{ "en": "solved", "zh": "解決了" }, { "en": "issue", "zh": "問題" }], "audioWord": "w03_v05_word", "audioEx": "w03_v05_ex" },
+    { "id": "v06", "en": "confirm", "syllables": "kun-FERM", "mouthTip": "重音在 FERM，工作與面試使用頻率超高。", "zh": "確認、核實", "analogy": "比 check 更正式一點：確認條件、時間或安全狀態。", "exampleEn": "I would like to confirm the next step.", "exampleZh": "我想確認下一步是什麼。", "gloss": [{ "en": "next step", "zh": "下一步" }], "audioWord": "w03_v06_word", "audioEx": "w03_v06_ex" },
+    { "id": "v07", "en": "moment", "syllables": "MO-ment", "mouthTip": "重音在 MO，爭取 3 秒想英文的緩衝好字。", "zh": "片刻、一下下", "analogy": "腦袋一片空白時說 Give me a moment to organize my thoughts。", "exampleEn": "Please give me a moment to think.", "exampleZh": "請給我一點時間想一下。", "gloss": [{ "en": "give me", "zh": "給我" }], "audioWord": "w03_v07_word", "audioEx": "w03_v07_ex" },
+    { "id": "v08", "en": "currently", "syllables": "KER-ent-lee", "mouthTip": "重音在 KER，比 now 更適合用來講現在職位。", "zh": "目前、現在", "analogy": "自介必用：I am currently a field service engineer。", "exampleEn": "I am currently working in semiconductor back-end support.", "exampleZh": "我目前在半導體後段支援領域工作。", "gloss": [{ "en": "working in", "zh": "任職於…領域" }], "audioWord": "w03_v08_word", "audioEx": "w03_v08_ex" },
+    { "id": "v09", "en": "experience", "syllables": "ik-SPEER-ee-uns", "mouthTip": "重音在 SPEER，不要少唸中間的 ee 音節。", "zh": "經驗、經歷", "analogy": "講實戰工作經驗時一定出現的高頻字。", "exampleEn": "I have hands-on experience with equipment installation.", "exampleZh": "我有設備裝機的實作經驗。", "gloss": [{ "en": "hands-on", "zh": "親手實作的" }], "audioWord": "w03_v09_word", "audioEx": "w03_v09_ex" },
+    { "id": "v10", "en": "colleague", "syllables": "KO-leeg", "mouthTip": "唸「卡-里格」，千萬別和 college（大學）搞混！", "zh": "同事", "analogy": "跟客戶或主管提團隊合作時必會講到的字。", "exampleEn": "I coordinated with my colleague on the night shift.", "exampleZh": "我和夜班同事協調交接。", "gloss": [{ "en": "coordinated", "zh": "協調" }, { "en": "night shift", "zh": "夜班" }], "audioWord": "w03_v10_word", "audioEx": "w03_v10_ex" },
+    { "id": "v11", "en": "helpful", "syllables": "HELP-ful", "mouthTip": "help + ful，重音在 HELP。", "zh": "有幫助的", "analogy": "感謝外籍同事或主管說明完之後最自然的一句稱讚。", "exampleEn": "Thank you, that is very helpful.", "exampleZh": "謝謝，這非常有幫助。", "gloss": [{ "en": "that is", "zh": "那真是" }], "audioWord": "w03_v11_word", "audioEx": "w03_v11_ex" },
+    { "id": "v12", "en": "appreciate", "syllables": "a-PREE-shee-ayt", "mouthTip": "重音在 PREE，比只說 Thank you 更有職場禮貌感。", "zh": "感謝、感激", "analogy": "會議或面試收尾金句：I really appreciate your time。", "exampleEn": "I really appreciate your time today.", "exampleZh": "非常感謝您今天的時間。", "gloss": [{ "en": "really", "zh": "非常／真的很" }], "audioWord": "w03_v12_word", "audioEx": "w03_v12_ex" }
+  ],
+  "frames": [
+    {
+      "id": "f01",
+      "pattern": "Could you please [禮貌請求動作]?",
+      "zh": "請問您可以 [禮貌請求動作] 嗎？",
+      "whyItWorks": "零基礎職場萬用禮貌開頭！永遠比直接講動詞（Repeat! / Slow down!）好聽十倍。",
+      "examples": [
+        { "en": "Could you please share the error log with me?", "zh": "請問可以分享警報紀錄給我嗎？", "audioId": "w03_f01_e1" },
+        { "en": "Could you please confirm the meeting time?", "zh": "請問可以確認一下會議時間嗎？", "audioId": "w03_f01_e2" }
+      ]
+    },
+    {
+      "id": "f02",
+      "pattern": "Let me [動作] so we can [目的].",
+      "zh": "讓我 [動作]，這樣我們就能 [目的]。",
+      "whyItWorks": "開會或現場討論時主動帶節奏的超自然口語句型。",
+      "examples": [
+        { "en": "Let me check the alarm history so we can isolate the cause.", "zh": "讓我查一下警報歷史，這樣我們就能縮小原因。", "audioId": "w03_f02_e1" }
+      ]
+    }
+  ],
+  "spoken": [
+    { "id": "s01", "situation": "視訊面試／會議剛連上線", "en": "Good morning! Can you hear me and see my screen clearly?", "syllables": "gud MOR-ning! kan yoo heer mee and see mai skreen KLEER-lee?", "zh": "早安！您聽得清楚我、看得到我的畫面嗎？", "tip": "開場第一句講穩了，緊張感馬上少一半。", "audioId": "w03_s01" },
+    { "id": "s02", "situation": "一時忘記某個英文單字", "en": "Give me a second. In simple words, it is the part that controls air flow.", "syllables": "giv mee a SE-kund. in SIM-pul werdz, it iz the part that kun-TROLZ air flo.", "zh": "給我一秒。簡單講，就是控制氣流的那個零件。", "tip": "忘詞時千萬別停擺！用「In simple words（簡單講）」換白話解釋照樣滿分。", "audioId": "w03_s02" },
+    { "id": "s03", "situation": "確認自己沒會錯意", "en": "Just to confirm, you mean the installation schedule next week, right?", "syllables": "just too kun-FERM, yoo meen the in-sta-LAY-shun SKE-jool nekst week, rait?", "zh": "確認一下，您是指下週的裝機時程對嗎？", "tip": "外商超愛會 double-check 的工程師。", "audioId": "w03_s03" }
+  ],
+  "quickCheck": [
+    {
+      "id": "q01",
+      "prompt": "英文「colleague」和「college」很容易搞混，哪一個才是「同事」？",
+      "options": [
+        { "text": "colleague（唸 KO-leeg）", "explain": "完全正確！colleague 是同事；college（KO-lij）才是大學學院。" },
+        { "text": "college（唸 KO-lij）", "explain": "college 是大學／學院，同事是 colleague。" },
+        { "text": "兩個都是同事", "explain": "意思完全不同喔，說話時把字尾 -leeg 唸清楚就不會被聽錯。" },
+        { "text": "兩個都是主管", "explain": "主管是 manager 或 supervisor。" }
+      ],
+      "correct": 0,
+      "topicTag": "易混淆口語詞"
+    },
+    {
+      "id": "q02",
+      "prompt": "口說到一半突然忘記「電磁閥 solenoid valve」的英文怎麼辦？",
+      "options": [
+        { "text": "直接沉默 20 秒直到想起來", "explain": "冷場最容易讓自己更慌。" },
+        { "text": "用 In simple words 改用簡單英文描述功能（the valve that controls air flow）", "explain": "滿分！溝通的重點是讓對方聽懂，用白話繞過去非常專業。" },
+        { "text": "直接說我不會英文然後放棄這題", "explain": "千萬別自我放棄，會換句話說就是高段口說能力。" },
+        { "text": "直接跳去聊無關的話題", "explain": "不要答非所問，用簡單動詞描述零件功能即可。" }
+      ],
+      "correct": 1,
+      "topicTag": "零基礎口說策略"
+    },
+    {
+      "id": "q03",
+      "prompt": "哪一句用來請外籍同事分享檔案最禮貌？",
+      "options": [
+        { "text": "Give me the file now.", "explain": "命令句口氣太衝，容易讓人不舒服。" },
+        { "text": "Could you please share the file with me?", "explain": "標準又自然！Could you please... 是職場最安全的禮貌句型。" },
+        { "text": "You must send me.", "explain": "You must 語氣像在訓斥對方，應改用 Could you please。" },
+        { "text": "File!", "explain": "單丟一個名詞太失禮了。" }
+      ],
+      "correct": 1,
+      "topicTag": "職場禮貌口語"
+    },
+    {
+      "id": "q04",
+      "prompt": "面試或會議結束時，哪句收尾最得體？",
+      "options": [
+        { "text": "Bye bye.", "explain": "太口語隨意，正式場合加一句感謝更好。" },
+        { "text": "I really appreciate your time today. Thank you.", "explain": "大方得體，外商面試官與客戶都會覺得很有禮貌。" },
+        { "text": "Finish!", "explain": "中式直譯，英文不會單講 Finish 道別。" },
+        { "text": "直接關掉視訊不說話", "explain": "務必笑著說完感謝再離線。" }
+      ],
+      "correct": 1,
+      "topicTag": "面試收尾"
+    }
+  ]
+}

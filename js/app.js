@@ -24,8 +24,10 @@ import {
   formatRelativeTime,
 } from './profiles.js';
 import {
-  svgOntoPipeline,
+  svgIndustryPipeline,
   svgLegoFormula,
+  svgEsdLoto,
+  svgSensorActuator,
   svgYieldTrap,
   svgOpticalFlow,
   svgSopBlueprint,
@@ -33,31 +35,36 @@ import {
 
 const SPEEDS = [0.75, 0.85, 1.0];
 
-// Ordered book chapter sequence for Prev/Next & TOC
-const BOOK_CHAPTERS = [
-  { id: 'onto', route: '#/ch/onto', nav: 'catalog', title: 'Onto 四大產品線', desc: '圖解檢測、量測、微影與製程控制', mins: 4, icon: 'layers', warm: false, total: 4 },
-  { id: 'vocab', route: '#/ch/vocab/0', nav: 'catalog', title: '12 個現場救命詞', desc: '單詞專注卡・音節拆解＋唸兩遍', mins: 6, icon: 'book', warm: false, total: 12 },
-  { id: 'frames', route: '#/ch/frames/0', nav: 'catalog', title: '5 條萬用積木句骨', desc: '公式圖解・背 1 條會說 10 句', mins: 5, icon: 'compass', warm: false, total: 5 },
-  { id: 'rescue', route: '#/ch/rescue/0', nav: 'catalog', title: '6 句線上救命口語', desc: '沒聽懂、請放慢、體面收尾', mins: 3, icon: 'chat', warm: false, total: 6 },
-  { id: 'interview', route: '#/ch/interview/0', nav: 'interview', title: '主管一面三階演練', desc: '男主管提問＋女老師 Lv.1–3', mins: 8, icon: 'mic', warm: true, total: 3 },
-  { id: 'sop', route: '#/ch/sop/0', nav: 'interview', title: '英文 SOP 四框速讀', desc: '四框藍圖＋P01–P05 現場追問', mins: 6, icon: 'shield', warm: true, total: 2 },
-  { id: 'quiz', route: '#/ch/quiz', nav: 'review', title: '6 題零壓力小測', desc: '每選項附解析・答錯進錯題本', mins: 4, icon: 'checkCircle', warm: false, total: 6 },
-  { id: 'flashcards', route: '#/ch/flashcards', nav: 'review', title: '18 張科學閃卡', desc: 'L1/L2/L3 間隔重複＋錯題本', mins: 5, icon: 'cards', warm: true, total: 18 },
-];
+const DIAGRAMS = {
+  industry: svgIndustryPipeline,
+  lego: svgLegoFormula,
+  esd: svgEsdLoto,
+  sensor: svgSensorActuator,
+  yield: svgYieldTrap,
+  optical: svgOpticalFlow,
+  sop: svgSopBlueprint,
+};
 
 const app = {
   store: loadStore(),
-  route: { view: 'home', chapter: null, idx: 0 },
-  listMode: {}, // { vocab: false, frames: false, rescue: false }
+  route: { view: 'home', weekId: 'w01', tab: 'vocab', idx: 0 },
+  listMode: {}, // { vocab: false, frames: false, spoken: false }
+  glossaryQuery: '',
+  glossaryWeek: 'all',
+  ivCat: 'all',
   fcFilter: 'all',
+  fcWeek: 'all',
   fcFlipped: false,
   fcLastMsg: '',
   tierByQ: {},
   timers: {},
   data: {
     manifest: null,
+    industry: null,
     roadmap: null,
-    w01: null,
+    weeks: [],      // ordered w01..w12 objects
+    weekMap: {},    // { w01: obj, ... }
+    allVocab: [],   // flat 144 entries with weekId, weekNum, vIdx
     interview: null,
     sop: null,
     flashcards: null,
@@ -122,18 +129,42 @@ function applyLookAndControls() {
 }
 
 // ==========================================
-// ROUTER (real browser history / back button!)
+// ROUTER (v3.0 + seamless v2 bookmark redirect)
 // ==========================================
 function parseHash(hash) {
   const clean = (hash || '#/home').replace(/^#\/?/, '');
   const parts = clean.split('/').filter(Boolean);
-  if (!parts.length || parts[0] === 'home') return { view: 'home', chapter: null, idx: 0 };
-  if (parts[0] === 'catalog') return { view: 'catalog', chapter: null, idx: 0 };
-  if (parts[0] === 'roadmap') return { view: 'roadmap', chapter: 'roadmap', idx: 0 };
-  if (parts[0] === 'ch' && parts[1]) {
-    return { view: 'chapter', chapter: parts[1], idx: Math.max(0, Number(parts[2] || 0) || 0) };
+  if (!parts.length || parts[0] === 'home') return { view: 'home', weekId: 'w01', tab: 'vocab', idx: 0 };
+  if (parts[0] === 'industry') return { view: 'industry', weekId: 'w01', tab: 'vocab', idx: 0 };
+  if (parts[0] === 'catalog' || parts[0] === 'roadmap') return { view: 'catalog', weekId: 'w01', tab: 'vocab', idx: 0 };
+  if (parts[0] === 'glossary') return { view: 'glossary', weekId: 'w01', tab: 'vocab', idx: 0 };
+  if (parts[0] === 'week' && parts[1]) {
+    const wkId = /^w\d{2}$/.test(parts[1]) ? parts[1] : 'w01';
+    const tab = ['vocab', 'frames', 'spoken', 'quiz'].includes(parts[2]) ? parts[2] : 'vocab';
+    return { view: 'week', weekId: wkId, tab, idx: Math.max(0, Number(parts[3] || 0) || 0) };
   }
-  return { view: 'home', chapter: null, idx: 0 };
+  if (parts[0] === 'interview') {
+    return { view: 'interview', weekId: 'w01', tab: 'vocab', idx: Math.max(0, Number(parts[1] || 0) || 0) };
+  }
+  if (parts[0] === 'sop') {
+    return { view: 'sop', weekId: 'w01', tab: 'vocab', idx: Math.max(0, Number(parts[1] || 0) || 0) };
+  }
+  if (parts[0] === 'review') {
+    return { view: 'review', weekId: 'w01', tab: 'vocab', idx: 0 };
+  }
+  // Backward compatibility for v2 bookmarks (#/ch/...)
+  if (parts[0] === 'ch' && parts[1]) {
+    const idx = Math.max(0, Number(parts[2] || 0) || 0);
+    if (parts[1] === 'onto') return { view: 'industry', weekId: 'w01', tab: 'vocab', idx: 0 };
+    if (parts[1] === 'vocab') return { view: 'week', weekId: 'w01', tab: 'vocab', idx };
+    if (parts[1] === 'frames') return { view: 'week', weekId: 'w01', tab: 'frames', idx };
+    if (parts[1] === 'rescue') return { view: 'week', weekId: 'w01', tab: 'spoken', idx };
+    if (parts[1] === 'quiz') return { view: 'week', weekId: 'w01', tab: 'quiz', idx: 0 };
+    if (parts[1] === 'interview') return { view: 'interview', weekId: 'w01', tab: 'vocab', idx };
+    if (parts[1] === 'sop') return { view: 'sop', weekId: 'w01', tab: 'vocab', idx };
+    if (parts[1] === 'flashcards') return { view: 'review', weekId: 'w01', tab: 'vocab', idx: 0 };
+  }
+  return { view: 'home', weekId: 'w01', tab: 'vocab', idx: 0 };
 }
 
 function go(hashStr) {
@@ -155,85 +186,103 @@ function onRouteChange() {
   }
 }
 
+function getWeekProgressPct(wk) {
+  const d = pdata();
+  const total = wk.vocab.length + wk.frames.length + wk.spoken.length + wk.quickCheck.length;
+  if (!total) return 0;
+  const seen = (d.visitedChapters?.[wk.id]?.seen || []).length;
+  const qDone = wk.quickCheck.filter((q) => d.quizDone?.[`${wk.id}_${q.id}`]?.ok).length;
+  return Math.min(100, Math.round(((seen + qDone) / total) * 100));
+}
+
 function trackReadingProgress() {
   const r = app.route;
-  if (r.view !== 'chapter') return;
-  const ch = r.chapter;
-  const w01 = app.data.w01;
-  const iv = app.data.interview;
-  const sop = app.data.sop;
-
-  if (ch === 'onto') {
-    markVisited(app.store, 'onto', 'read', 1);
+  if (r.view === 'industry') {
+    markVisited(app.store, 'industry', 'read', 1);
     recordLastRead(app.store, {
-      route: '#/ch/onto',
-      title: '01 · 認識 Onto 四大產品線',
-      subtitle: '檢測、量測、微影與製程控制圖解',
+      route: '#/industry',
+      title: '半導體設備產業全景地圖',
+      subtitle: '檢測・量測・微影製程・良率控制四大領域',
       progressPct: 100,
     });
-  } else if (ch === 'vocab') {
-    const idx = Math.min(r.idx, w01.vocab.length - 1);
-    const v = w01.vocab[idx];
-    markVisited(app.store, 'vocab', v.id, w01.vocab.length);
-    recordLastRead(app.store, {
-      route: `#/ch/vocab/${idx}`,
-      title: `02 · 核心救命詞（${idx + 1}/${w01.vocab.length}）`,
-      subtitle: `${v.en} — ${v.zh}`,
-      progressPct: getChapterPct(pdata(), 'vocab', w01.vocab.length),
-    });
-  } else if (ch === 'frames') {
-    const idx = Math.min(r.idx, w01.frames.length - 1);
-    const f = w01.frames[idx];
-    markVisited(app.store, 'frames', f.id, w01.frames.length);
-    recordLastRead(app.store, {
-      route: `#/ch/frames/${idx}`,
-      title: `03 · 萬用積木句骨（${idx + 1}/${w01.frames.length}）`,
-      subtitle: f.pattern,
-      progressPct: getChapterPct(pdata(), 'frames', w01.frames.length),
-    });
-  } else if (ch === 'rescue') {
-    const idx = Math.min(r.idx, w01.rescuePhrases.length - 1);
-    const item = w01.rescuePhrases[idx];
-    markVisited(app.store, 'rescue', item.id, w01.rescuePhrases.length);
-    recordLastRead(app.store, {
-      route: `#/ch/rescue/${idx}`,
-      title: `04 · 線上救命口語（${idx + 1}/${w01.rescuePhrases.length}）`,
-      subtitle: `${item.situation}：${item.en}`,
-      progressPct: getChapterPct(pdata(), 'rescue', w01.rescuePhrases.length),
-    });
-  } else if (ch === 'interview') {
+    return;
+  }
+  if (r.view === 'week') {
+    const wk = app.data.weekMap[r.weekId] || app.data.weeks[0];
+    if (!wk) return;
+    const totalTrack = wk.vocab.length + wk.frames.length + wk.spoken.length;
+    if (r.tab === 'vocab') {
+      const idx = Math.min(r.idx, wk.vocab.length - 1);
+      const v = wk.vocab[idx];
+      markVisited(app.store, wk.id, `v_${v.id}`, totalTrack);
+      recordLastRead(app.store, {
+        route: `#/week/${wk.id}/vocab/${idx}`,
+        title: `第 ${wk.week} 週｜詞彙（${idx + 1}/${wk.vocab.length}）`,
+        subtitle: `${v.en} — ${v.zh}`,
+        progressPct: getWeekProgressPct(wk),
+      });
+    } else if (r.tab === 'frames') {
+      const idx = Math.min(r.idx, wk.frames.length - 1);
+      const f = wk.frames[idx];
+      markVisited(app.store, wk.id, `f_${f.id}`, totalTrack);
+      recordLastRead(app.store, {
+        route: `#/week/${wk.id}/frames/${idx}`,
+        title: `第 ${wk.week} 週｜積木句骨（${idx + 1}/${wk.frames.length}）`,
+        subtitle: f.pattern,
+        progressPct: getWeekProgressPct(wk),
+      });
+    } else if (r.tab === 'spoken') {
+      const idx = Math.min(r.idx, wk.spoken.length - 1);
+      const s = wk.spoken[idx];
+      markVisited(app.store, wk.id, `s_${s.id}`, totalTrack);
+      recordLastRead(app.store, {
+        route: `#/week/${wk.id}/spoken/${idx}`,
+        title: `第 ${wk.week} 週｜實戰口語（${idx + 1}/${wk.spoken.length}）`,
+        subtitle: `${s.situation}：${s.en}`,
+        progressPct: getWeekProgressPct(wk),
+      });
+    } else {
+      recordLastRead(app.store, {
+        route: `#/week/${wk.id}/quiz`,
+        title: `第 ${wk.week} 週｜4 題零壓力小測`,
+        subtitle: wk.title,
+        progressPct: getWeekProgressPct(wk),
+      });
+    }
+    return;
+  }
+  if (r.view === 'interview') {
+    const iv = app.data.interview;
     const idx = Math.min(r.idx, iv.questions.length - 1);
     const q = iv.questions[idx];
     markVisited(app.store, 'interview', q.id, iv.questions.length);
     recordLastRead(app.store, {
-      route: `#/ch/interview/${idx}`,
-      title: `05 · 主管一面 ${q.id}（${idx + 1}/${iv.questions.length}）`,
+      route: `#/interview/${idx}`,
+      title: `外商一面 ${q.id}（${idx + 1}/${iv.questions.length}）`,
       subtitle: q.questionEn,
       progressPct: getChapterPct(pdata(), 'interview', iv.questions.length),
     });
-  } else if (ch === 'sop') {
+    return;
+  }
+  if (r.view === 'sop') {
+    const sop = app.data.sop;
     const idx = Math.min(r.idx, sop.procedures.length - 1);
     const proc = sop.procedures[idx];
     markVisited(app.store, 'sop', proc.id, sop.procedures.length);
     recordLastRead(app.store, {
-      route: `#/ch/sop/${idx}`,
-      title: `06 · 英文 SOP 速讀（${idx + 1}/${sop.procedures.length}）`,
+      route: `#/sop/${idx}`,
+      title: `英文 SOP 速讀（${idx + 1}/${sop.procedures.length}）`,
       subtitle: proc.titleZh,
       progressPct: getChapterPct(pdata(), 'sop', sop.procedures.length),
     });
-  } else if (ch === 'quiz') {
-    recordLastRead(app.store, {
-      route: '#/ch/quiz',
-      title: '07 · 6 題零壓力即時小測',
-      subtitle: '答錯自動收進錯題本，輕鬆驗證觀念',
-      progressPct: Math.round((Object.keys(pdata().quizDone || {}).length / w01.quickCheck.length) * 100),
-    });
-  } else if (ch === 'flashcards') {
-    const due = getDueCards(pdata(), app.data.flashcards.cards).length;
+    return;
+  }
+  if (r.view === 'review') {
     const total = app.data.flashcards.cards.length;
+    const due = getDueCards(pdata(), app.data.flashcards.cards).length;
     recordLastRead(app.store, {
-      route: '#/ch/flashcards',
-      title: '08 · 18 張科學閃卡與錯題本',
+      route: '#/review',
+      title: `72 張科學閃卡與錯題本`,
       subtitle: `待複習 ${due} 張・已掌握 ${total - due} 張`,
       progressPct: Math.round(((total - due) / total) * 100),
     });
@@ -391,52 +440,21 @@ function resolveSlots(text, slots) {
   return out;
 }
 
-function chapterFooterHTML(currentId) {
-  const idx = BOOK_CHAPTERS.findIndex((c) => c.id === currentId);
-  if (idx < 0) return '';
-  const prev = BOOK_CHAPTERS[idx - 1];
-  const next = BOOK_CHAPTERS[idx + 1];
-  return `
-    <footer class="chapter-footer" aria-label="章節前後切換">
-      ${prev ? `
-        <button class="ch-foot-btn" type="button" data-go="${prev.route}">
-          <span class="ch-foot-k">上一主題</span>
-          <span class="ch-foot-v">${esc(prev.title)}</span>
-        </button>` : '<div></div>'}
-      ${next ? `
-        <button class="ch-foot-btn next" type="button" data-go="${next.route}">
-          <span class="ch-foot-k">下一主題</span>
-          <span class="ch-foot-v">${esc(next.title)}</span>
-        </button>` : `
-        <button class="ch-foot-btn next" type="button" data-go="#/home">
-          <span class="ch-foot-k">回到書籤中心</span>
-          <span class="ch-foot-v">主頁進度總覽</span>
-        </button>`}
-    </footer>`;
-}
-
-function chapterProgressPct(ch) {
-  const d = pdata();
-  if (ch.id === 'quiz') {
-    return Math.round((Object.keys(d.quizDone || {}).length / (app.data.w01?.quickCheck.length || 6)) * 100);
-  }
-  if (ch.id === 'flashcards') {
-    const total = app.data.flashcards?.cards.length || 18;
-    const due = getDueCards(d, app.data.flashcards?.cards || []).length;
-    return Math.round(((total - due) / total) * 100);
-  }
-  return getChapterPct(d, ch.id, ch.total);
+function overallWeeksPct() {
+  if (!app.data.weeks.length) return 0;
+  const sum = app.data.weeks.reduce((acc, wk) => acc + getWeekProgressPct(wk), 0);
+  return Math.round(sum / app.data.weeks.length);
 }
 
 // ==========================================
-// SIDEBAR (Desktop/iPad Book Table of Contents)
+// SIDEBAR (Desktop / iPad Book TOC)
 // ==========================================
 function renderSidebar() {
   const el = document.getElementById('sidebar');
   if (!el || !app.data.manifest) return;
   const p = prof();
   const d = pdata();
-  const curRoute = window.location.hash || '#/home';
+  const r = app.route;
 
   el.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px">
@@ -450,54 +468,67 @@ function renderSidebar() {
       <button class="chip-ctrl" type="button" id="sb-open-profile">切換</button>
     </div>
 
-    <button class="toc-link ${app.route.view === 'home' ? 'active' : ''}" type="button" data-go="#/home">
-      <span>${icons.home(16)} 主頁與書籤</span>
-      <span class="mono" style="font-size:0.76rem">${(d.bookmarks || []).length}</span>
+    <button class="toc-link ${r.view === 'home' ? 'active' : ''}" type="button" data-go="#/home">
+      <span>${icons.home(15)} 主頁與書籤</span>
+      <span class="mono" style="font-size:0.74rem">${(d.bookmarks || []).length}</span>
     </button>
-    <button class="toc-link ${app.route.view === 'catalog' ? 'active' : ''}" type="button" data-go="#/catalog">
-      <span>${icons.grid(16)} 主題分類總覽</span>
+    <button class="toc-link ${r.view === 'industry' ? 'active' : ''}" type="button" data-go="#/industry">
+      <span>${icons.layers(15)} 產業全景地圖</span>
     </button>
-    <button class="toc-link ${app.route.view === 'roadmap' ? 'active' : ''}" type="button" data-go="#/roadmap">
-      <span>${icons.compass(16)} 12 週學習路線</span>
+    <button class="toc-link ${r.view === 'glossary' ? 'active' : ''}" type="button" data-go="#/glossary">
+      <span>${icons.search(15)} 144 詞全書速查</span>
     </button>
 
-    <div class="toc-group">第 1 週・零基礎破冰</div>
-    ${BOOK_CHAPTERS.slice(0, 4).map((ch, i) => `
-      <button class="toc-link ${app.route.chapter === ch.id ? 'active' : ''}" type="button" data-go="${ch.route}">
-        <span>${i + 1}. ${esc(ch.title)}</span>
-        <span class="mono" style="font-size:0.74rem">${chapterProgressPct(ch)}%</span>
+    <div class="toc-group">12 週零基礎課程（${overallWeeksPct()}%）</div>
+    <button class="toc-link ${r.view === 'catalog' ? 'active' : ''}" type="button" data-go="#/catalog">
+      <span>${icons.grid(15)} 全部 12 週總覽</span>
+    </button>
+    ${app.data.weeks.map((wk) => `
+      <button class="toc-link ${r.view === 'week' && r.weekId === wk.id ? 'active' : ''}" type="button" data-go="#/week/${wk.id}/vocab/0">
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">W${String(wk.week).padStart(2, '0')} · ${esc(wk.title.slice(0, 11))}</span>
+        <span class="mono" style="font-size:0.72rem">${getWeekProgressPct(wk)}%</span>
       </button>`).join('')}
 
-    <div class="toc-group">面試實戰與英文 SOP</div>
-    ${BOOK_CHAPTERS.slice(4, 6).map((ch, i) => `
-      <button class="toc-link ${app.route.chapter === ch.id ? 'active' : ''}" type="button" data-go="${ch.route}">
-        <span>${i + 5}. ${esc(ch.title)}</span>
-        <span class="mono" style="font-size:0.74rem">${chapterProgressPct(ch)}%</span>
-      </button>`).join('')}
+    <div class="toc-group">面試與 SOP 實戰</div>
+    <button class="toc-link ${r.view === 'interview' ? 'active' : ''}" type="button" data-go="#/interview/0">
+      <span>${icons.mic(15)} 外商一面 32 題</span>
+      <span class="mono" style="font-size:0.72rem">${getChapterPct(d, 'interview', app.data.interview.questions.length)}%</span>
+    </button>
+    <button class="toc-link ${r.view === 'sop' ? 'active' : ''}" type="button" data-go="#/sop/0">
+      <span>${icons.shield(15)} 英文 SOP 6 套</span>
+      <span class="mono" style="font-size:0.72rem">${getChapterPct(d, 'sop', app.data.sop.procedures.length)}%</span>
+    </button>
+    <button class="toc-link ${r.view === 'review' ? 'active' : ''}" type="button" data-go="#/review">
+      <span>${icons.cards(15)} 72 張科學閃卡</span>
+      <span class="mono" style="font-size:0.72rem">${getDueCards(d, app.data.flashcards.cards).length}</span>
+    </button>
 
-    <div class="toc-group">練習中心</div>
-    ${BOOK_CHAPTERS.slice(6).map((ch, i) => `
-      <button class="toc-link ${app.route.chapter === ch.id ? 'active' : ''}" type="button" data-go="${ch.route}">
-        <span>${i + 7}. ${esc(ch.title)}</span>
-        <span class="mono" style="font-size:0.74rem">${chapterProgressPct(ch)}%</span>
-      </button>`).join('')}
-
-    <div style="margin-top:auto;padding-top:16px;font-size:0.76rem;color:var(--ink-3)">
+    <div style="margin-top:auto;padding-top:16px;font-size:0.75rem;color:var(--ink-3)">
       版本 <span class="mono">${esc(app.data.manifest.version)}</span>
     </div>`;
 }
 
 // ==========================================
-// VIEW 1: HOME (Multi-User + Resume Bookmark + Bookmarks Shelf + Clean Topic Grid)
+// VIEW 1: HOME (Multi-User + Resume Bookmark + Bookmarks Shelf + 6 Clean Entry Tiles)
 // ==========================================
 function renderHome() {
   const p = prof();
   const d = pdata();
   const lr = d.lastRead;
   const bms = d.bookmarks || [];
+  const totalCards = app.data.flashcards.cards.length;
   const due = getDueCards(d, app.data.flashcards.cards).length;
   const mistakes = Object.keys(d.mistakes || {}).length;
   const streak = getStreakDays(d);
+
+  const tiles = [
+    { route: '#/industry', icon: 'layers', warm: false, title: '半導體產業地圖', desc: '4 大設備領域＋各大外商參考與 Fab 縮寫', meta: '圖解 · 約 4 分鐘', pct: getChapterPct(d, 'industry', 1) },
+    { route: '#/catalog', icon: 'book', warm: false, title: '12 週零基礎課程', desc: '144 核心詞・25 積木句骨・36 句口語・48 小測', meta: '第 1–12 週全開放', pct: overallWeeksPct() },
+    { route: '#/glossary', icon: 'search', warm: false, title: '144 詞全書速查', desc: '中英文即時搜尋・按週篩選・點字聽發音', meta: '隨查隨聽', pct: null },
+    { route: '#/interview/0', icon: 'mic', warm: true, title: '外商一面 32 題', desc: '男主管提問＋女老師 Lv.1–3＋私人案例槽', meta: 'Q01–Q32 全收錄', pct: getChapterPct(d, 'interview', app.data.interview.questions.length) },
+    { route: '#/sop/0', icon: 'shield', warm: true, title: '英文 SOP 6 套', desc: '四框速讀藍圖＋保護蓋/光學/換板/氣動/電表/裝機', meta: 'A–F＋14 題追問', pct: getChapterPct(d, 'sop', app.data.sop.procedures.length) },
+    { route: '#/review', icon: 'cards', warm: true, title: '72 張科學閃卡', desc: 'L1/L2/L3 間隔重複＋自動錯題本＋版本檢查', meta: `待複習 ${due} 張`, pct: Math.round(((totalCards - due) / totalCards) * 100) },
+  ];
 
   return `
     <div class="device-strip">
@@ -508,13 +539,13 @@ function renderHome() {
       <button class="chip-ctrl" type="button" data-open-profile>切換人／外觀</button>
     </div>
 
-    <h1 class="ch-title">Onto FSE 零基礎英文實戰手冊</h1>
-    <p class="lead">專為幾乎零基礎起步設計：每個主題獨立成頁、先看圖解再跟讀雙聲線，系統會自動記住你的書籤與上次停下的位置。</p>
+    <h1 class="ch-title">半導體設備 FSE 英文實戰手冊</h1>
+    <p class="lead">專為幾乎零基礎成人設計的<strong>產業通用</strong> 12 週教材（檢測、量測、微影、製程與自動化設備全適用）：分主題獨立閱讀、雙聲線跟讀，系統自動記住你的進度與書籤。</p>
 
     <section class="resume-hero" aria-label="繼續上次閱讀">
       <div class="resume-top">
         <span class="tag accent">${icons.bookmarkFill(13)} ${lr ? '上次閱讀書籤' : '零基礎起點'}</span>
-        ${lr ? `<span class="mono" style="font-size:0.78rem;color:var(--ink-3)">${esc(formatRelativeTime(lr.updatedAt))}</span>` : '<span class="tag">約 4 分鐘</span>'}
+        ${lr ? `<span class="mono" style="font-size:0.78rem;color:var(--ink-3)">${esc(formatRelativeTime(lr.updatedAt))}</span>` : '<span class="tag">12 週全開放</span>'}
       </div>
       ${lr ? `
         <h2 class="resume-title">${esc(lr.title)}</h2>
@@ -524,10 +555,10 @@ function renderHome() {
           繼續上次的進度（${lr.progressPct}%） ${icons.arrowRight(17)}
         </button>
       ` : `
-        <h2 class="resume-title">01 · 先看一張圖搞懂 Onto 四大產品線</h2>
-        <p class="resume-sub">還沒開始讀任何章節。點下方按鈕從第 1 課起步，系統會自動幫你記下閱讀書籤。</p>
-        <button class="btn-primary" type="button" data-go="#/ch/onto">
-          開始第 1 課（免背文法） ${icons.arrowRight(17)}
+        <h2 class="resume-title">先看懂半導體設備業四大領域，再從第 1 週起步</h2>
+        <p class="resume-sub">還沒開始讀任何章節。點下方按鈕從產業地圖起跑，系統會自動替「${esc(p.name)}」記錄書籤與進度。</p>
+        <button class="btn-primary" type="button" data-go="#/industry">
+          開始閱讀（免背文法） ${icons.arrowRight(17)}
         </button>
       `}
     </section>
@@ -553,7 +584,7 @@ function renderHome() {
 
     <div class="row-between" style="margin-bottom:10px">
       <h2 class="sec-title" style="margin:0">我的書籤收藏</h2>
-      <span style="font-size:0.82rem;color:var(--ink-3)">在任一單字或題目點右上書籤即可加入</span>
+      <span style="font-size:0.8rem;color:var(--ink-3)">在任一單字、題目或 SOP 點右上書籤加入</span>
     </div>
     ${bms.length ? `
       <div class="bm-list">
@@ -573,158 +604,179 @@ function renderHome() {
       </div>
     ` : `
       <div class="plain-words" style="margin-top:0;margin-bottom:24px">
-        目前還沒有收藏書籤。唸到容易卡住的單字、救命句或面試陷阱題時，按一下右上角的<strong>書籤圖示</strong>，就會固定出現在這裡方便隨時點回複習。
+        目前還沒有收藏書籤。唸到容易卡住的專業詞、句骨、面試陷阱題或 SOP 時，按一下右上角的<strong>書籤圖示</strong>，就會固定出現在這裡方便隨時複習。
       </div>
     `}
 
-    <div class="row-between" style="margin-bottom:12px">
-      <h2 class="sec-title" style="margin:0">按主題分類閱讀</h2>
-      <button class="chip-ctrl" type="button" data-go="#/roadmap">看 12 週路線</button>
-    </div>
+    <h2 class="sec-title" style="margin-top:4px">教材六大入口</h2>
     <div class="topic-grid">
-      ${BOOK_CHAPTERS.map((ch) => {
-        const pct = chapterProgressPct(ch);
-        return `
-          <button class="topic-tile" type="button" data-go="${ch.route}">
-            <div>
-              <div class="topic-tile-top">
-                <span class="topic-ic ${ch.warm ? 'warm' : ''}">${icons[ch.icon](18)}</span>
-                <span class="mono" style="font-size:0.75rem;color:var(--ink-3)">${pct}%</span>
-              </div>
-              <div class="topic-name" style="margin-top:10px">${esc(ch.title)}</div>
-              <div class="topic-desc" style="margin-top:4px">${esc(ch.desc)}</div>
+      ${tiles.map((t) => `
+        <button class="topic-tile" type="button" data-go="${t.route}">
+          <div>
+            <div class="topic-tile-top">
+              <span class="topic-ic ${t.warm ? 'warm' : ''}">${icons[t.icon](18)}</span>
+              ${t.pct != null ? `<span class="mono" style="font-size:0.75rem;color:var(--ink-3)">${t.pct}%</span>` : '<span class="tag">速查</span>'}
             </div>
-            <div class="topic-foot">
-              <span class="mono">約 ${ch.mins} 分鐘</span>
-              <span>${icons.arrowRight(14)}</span>
-            </div>
-          </button>`;
-      }).join('')}
+            <div class="topic-name" style="margin-top:10px">${esc(t.title)}</div>
+            <div class="topic-desc" style="margin-top:4px">${esc(t.desc)}</div>
+          </div>
+          <div class="topic-foot">
+            <span>${esc(t.meta)}</span>
+            <span>${icons.arrowRight(14)}</span>
+          </div>
+        </button>`).join('')}
     </div>`;
 }
 
 // ==========================================
-// VIEW 2: CATALOG (Clean Categorized Shelf)
+// VIEW 2: INDUSTRY MAP (Generalized Semiconductor Equipment Landscape)
 // ==========================================
-function renderCatalog() {
-  return `
-    <h1 class="ch-title">主題分類目錄</h1>
-    <p class="lead">每個主題都是獨立清爽的短單元，不把所有文字擠在同一頁。挑一個你有興趣或今天想練的主題點進去就好。</p>
-
-    <h2 class="sec-title">第一篇・半導體基礎與零基礎口語（第 1 週）</h2>
-    <div class="topic-grid">
-      ${BOOK_CHAPTERS.slice(0, 4).map((ch) => tileHTML(ch)).join('')}
-    </div>
-
-    <h2 class="sec-title">第二篇・主管一面與英文 SOP 實戰</h2>
-    <div class="topic-grid">
-      ${BOOK_CHAPTERS.slice(4, 6).map((ch) => tileHTML(ch)).join('')}
-    </div>
-
-    <h2 class="sec-title">第三篇・練習中心與 12 週藍圖</h2>
-    <div class="topic-grid">
-      ${BOOK_CHAPTERS.slice(6).map((ch) => tileHTML(ch)).join('')}
-    </div>
-
-    <button class="btn-secondary" style="width:100%" type="button" data-go="#/roadmap">
-      ${icons.compass(18)} 查看完整 12 週（3 個月）零基礎破關路線
-    </button>`;
-}
-
-function tileHTML(ch) {
-  const pct = chapterProgressPct(ch);
-  return `
-    <button class="topic-tile" type="button" data-go="${ch.route}">
-      <div>
-        <div class="topic-tile-top">
-          <span class="topic-ic ${ch.warm ? 'warm' : ''}">${icons[ch.icon](18)}</span>
-          <span class="tag ${pct === 100 ? 'ok' : ''} mono">${pct}%</span>
-        </div>
-        <div class="topic-name" style="margin-top:10px">${esc(ch.title)}</div>
-        <div class="topic-desc" style="margin-top:4px">${esc(ch.desc)}</div>
-      </div>
-      <div class="topic-foot">
-        <span class="mono">約 ${ch.mins} 分鐘</span>
-        <span>開始閱讀 ${icons.arrowRight(13)}</span>
-      </div>
-    </button>`;
-}
-
-// ==========================================
-// CHAPTER 1: ONTO 4 PRODUCT LINES (with SVG Diagram!)
-// ==========================================
-function renderChOnto() {
-  const w01 = app.data.w01;
+function renderIndustry() {
+  const ind = app.data.industry;
   const mode = pdata().scaffold;
   return `
     <div class="ch-nav-row">
-      <button class="back-btn" type="button" data-go="#/catalog">${icons.arrowLeft(16)} 目錄</button>
+      <button class="back-btn" type="button" data-go="#/home">${icons.arrowLeft(16)} 主頁</button>
       <div class="ch-nav-right">
-        ${bookmarkBtnHTML('ch_onto', '#/ch/onto', 'Onto 四大產品線圖解', '基礎地圖')}
+        ${bookmarkBtnHTML('ch_industry', '#/industry', '半導體設備產業全景地圖', '產業基礎')}
       </div>
     </div>
 
-    <h1 class="ch-title">先看懂 Onto Innovation 的四大業務</h1>
+    <h1 class="ch-title">${esc(ind.title)}</h1>
     <div class="one-line-box">
       <span class="one-line-tag">一句話看懂</span>
-      美商昂圖（Onto Innovation，由 Nanometrics 與 Rudolph 合併）是半導體製程控制大廠，只做四件事：<strong>檢測抓瑕疵、量測算厚度、微影印線路、軟體顧良率</strong>。
+      ${esc(ind.oneLine)}
     </div>
 
-    ${svgOntoPipeline()}
+    ${svgIndustryPipeline()}
 
-    ${w01.ontoMap.map((o, i) => `
+    ${ind.domains.map((dom, i) => `
       <section class="focus-stage">
         <div class="row-between">
-          <h2 style="margin:0;font-size:1.12rem">${i + 1}. ${esc(o.category)}</h2>
-          <span class="tag accent mono">${esc(o.products)}</span>
+          <h2 style="margin:0;font-size:1.1rem">${i + 1}. ${esc(dom.category)}</h2>
         </div>
-        ${mode === 'full' ? `<div class="syllable-pill">${esc(o.syllables)}</div>` : ''}
-        <p class="zh-line" style="margin-top:10px">${esc(o.zh)}</p>
-        <div class="plain-words"><strong>白話比喻：</strong>${esc(o.analogy)}</div>
-        ${bilingualBlockHTML({ en: o.spokenEn, zh: o.spokenZh, cueZh: o.zh })}
-        ${audioControlsHTML(o.audioId, 'teacher_f', o.spokenEn)}
+        <div style="font-size:0.82rem;color:var(--accent);font-weight:600;margin-top:4px">${esc(dom.examples)}</div>
+        ${mode === 'full' ? `<div class="syllable-pill">${esc(dom.syllables)}</div>` : ''}
+        <p class="zh-line" style="margin-top:10px">${esc(dom.zh)}</p>
+        <div class="plain-words"><strong>白話比喻：</strong>${esc(dom.analogy)}</div>
+        ${bilingualBlockHTML({ en: dom.spokenEn, zh: dom.spokenZh, cueZh: dom.zh })}
+        ${audioControlsHTML(dom.audioId, 'teacher_f', dom.spokenEn)}
       </section>`).join('')}
 
-    ${chapterFooterHTML('onto')}`;
+    <h2 class="sec-title">主要外商半導體設備商參考（通用對照）</h2>
+    <section class="focus-stage">
+      <div class="ref-list">
+        ${ind.referenceVendors.map((rv) => `
+          <div class="ref-row">
+            <div class="ref-key">${esc(rv.vendor)}</div>
+            <div class="ref-val">${esc(rv.focus)}</div>
+          </div>`).join('')}
+      </div>
+    </section>
+
+    <h2 class="sec-title">晶圓廠與設備業必認高頻縮寫</h2>
+    <section class="focus-stage">
+      <div class="ref-list">
+        ${ind.fabGlossary.map((fg) => `
+          <div class="ref-row">
+            <div class="ref-key mono">${esc(fg.term)}</div>
+            <div class="ref-val">${esc(fg.zh)}</div>
+          </div>`).join('')}
+      </div>
+    </section>
+
+    <footer class="chapter-footer">
+      <button class="ch-foot-btn" type="button" data-go="#/home">
+        <span class="ch-foot-k">返回</span>
+        <span class="ch-foot-v">主頁書籤中心</span>
+      </button>
+      <button class="ch-foot-btn next" type="button" data-go="#/week/w01/vocab/0">
+        <span class="ch-foot-k">下一步</span>
+        <span class="ch-foot-v">第 1 週：核心詞起步</span>
+      </button>
+    </footer>`;
 }
 
 // ==========================================
-// CHAPTER 2: 12 VOCAB WORDS (Focused 1-Word-at-a-Time Stepper + Overview Toggle!)
+// VIEW 3: 12-WEEK CURRICULUM CATALOG
 // ==========================================
-function renderChVocab(rawIdx) {
-  const vocab = app.data.w01.vocab;
-  const idx = Math.max(0, Math.min(rawIdx, vocab.length - 1));
-  const v = vocab[idx];
-  const mode = pdata().scaffold;
-  const isList = !!app.listMode.vocab;
-  const bmId = `vocab_${v.id}`;
-
+function renderCatalog() {
+  const roadmap = app.data.roadmap;
   return `
     <div class="ch-nav-row">
-      <button class="back-btn" type="button" data-go="#/catalog">${icons.arrowLeft(16)} 目錄</button>
+      <button class="back-btn" type="button" data-go="#/home">${icons.arrowLeft(16)} 主頁</button>
       <div class="ch-nav-right">
-        <button class="chip-ctrl" type="button" data-toggle-list="vocab">
-          ${isList ? icons.book(14) + ' 單詞專注' : icons.list(14) + ' 全部 12 詞'}
-        </button>
-        ${!isList ? bookmarkBtnHTML(bmId, `#/ch/vocab/${idx}`, `${v.en}（${v.zh}）`, '核心救命詞') : ''}
+        <button class="chip-ctrl" type="button" data-go="#/glossary">${icons.search(14)} 144 詞速查</button>
       </div>
     </div>
 
-    <h1 class="ch-title">12 個現場救命核心詞</h1>
-    <div class="one-line-box">
-      <span class="one-line-tag">零基礎學法</span>
-      一屏只專心唸熟 <strong>1 個字</strong>：先按 0.75x 慢速聽女老師唸兩遍，看著大寫重音跟唸，熟了再按「下一個詞」。
-    </div>
+    <h1 class="ch-title">12 週零基礎完整課程目錄</h1>
+    <p class="lead">從幾乎零基礎（Pre-A1）循序漸進到外商全英實戰：每一週都拆成「12 詞專注 → 積木句骨 → 實戰口語 → 4 題解析小測」，零文字牆壓力。</p>
 
-    ${isList ? `
+    ${roadmap.phases.map((p, pi) => `
+      <section class="focus-stage">
+        <div class="row-between">
+          <h2 style="margin:0;font-size:1.06rem">${esc(p.name)}</h2>
+          <span class="tag ${pi === 0 ? 'accent' : ''}">${esc(p.level)}</span>
+        </div>
+        <p class="zh-line" style="font-size:0.86rem;margin:6px 0 10px">${esc(p.goal)}</p>
+
+        ${p.weeks.map((wmeta) => {
+          const wk = app.data.weekMap[wmeta.id];
+          const pct = wk ? getWeekProgressPct(wk) : 0;
+          return `
+            <button class="week-row" type="button" data-go="#/week/${wmeta.id}/vocab/0">
+              <div style="min-width:0;flex:1">
+                <div style="font-weight:700;font-size:0.95rem;color:var(--ink)">第 ${wmeta.week} 週｜${esc(wmeta.title)}</div>
+                <div style="font-size:0.83rem;color:var(--ink-2);margin-top:3px;line-height:1.5">${esc(wmeta.summary)}</div>
+                <div style="font-size:0.76rem;color:var(--ink-3);margin-top:4px" class="mono">約 ${wmeta.minutes} 分鐘 · 12 詞 + 句骨 + 口語 + 4 題小測</div>
+              </div>
+              <span class="tag ${pct === 100 ? 'ok' : pct > 0 ? 'accent' : ''} mono" style="flex-shrink:0">${pct}%</span>
+            </button>`;
+        }).join('')}
+      </section>`).join('')}
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
+      <button class="btn-secondary" type="button" data-go="#/interview/0">${icons.mic(16)} 外商一面 32 題</button>
+      <button class="btn-secondary" type="button" data-go="#/sop/0">${icons.shield(16)} 英文 SOP 6 套</button>
+    </div>`;
+}
+
+// ==========================================
+// VIEW 4: WEEK READER (All 12 Weeks — Focused 1-at-a-Time + 4 Sub-tabs + SVG Diagram)
+// ==========================================
+function renderWeek(weekId, tab, rawIdx) {
+  const wk = app.data.weekMap[weekId] || app.data.weeks[0];
+  const wkIndex = app.data.weeks.findIndex((x) => x.id === wk.id);
+  const prevWk = app.data.weeks[wkIndex - 1];
+  const nextWk = app.data.weeks[wkIndex + 1];
+  const mode = pdata().scaffold;
+  const diagramFn = wk.diagram ? DIAGRAMS[wk.diagram] : null;
+
+  let bodyHTML = '';
+  let bmHTML = '';
+  let listToggleHTML = '';
+
+  if (tab === 'vocab') {
+    const vocab = wk.vocab;
+    const idx = Math.max(0, Math.min(rawIdx, vocab.length - 1));
+    const v = vocab[idx];
+    const isList = !!app.listMode.vocab;
+    bmHTML = !isList ? bookmarkBtnHTML(`${wk.id}_${v.id}`, `#/week/${wk.id}/vocab/${idx}`, `W${wk.week} ${v.en}（${v.zh}）`, `第 ${wk.week} 週詞彙`) : '';
+    listToggleHTML = `
+      <button class="chip-ctrl" type="button" data-toggle-list="vocab">
+        ${isList ? icons.book(14) + ' 單詞專注' : icons.list(14) + ' 全部 12 詞'}
+      </button>`;
+
+    bodyHTML = isList ? `
       <section class="focus-stage" style="padding:8px 16px">
         ${vocab.map((item, i) => `
-          <button class="mini-list-row" type="button" data-pick-item="vocab" data-idx="${i}">
+          <button class="mini-list-row" type="button" data-pick-week-item="${wk.id}" data-tab="vocab" data-idx="${i}">
             <div style="min-width:0">
-              <div style="font-weight:700;font-size:1.05rem">${i + 1}. ${esc(item.en)}</div>
-              <div style="font-size:0.84rem;color:var(--ink-2)">${esc(item.syllables)} · ${esc(item.zh)}</div>
+              <div style="font-weight:700;font-size:1.02rem">${i + 1}. ${esc(item.en)}</div>
+              <div style="font-size:0.83rem;color:var(--ink-2)">${esc(item.syllables)} · ${esc(item.zh)}</div>
             </div>
-            <span class="tag ${isBookmarked(pdata(), 'vocab_' + item.id) ? 'warm' : ''}">${isBookmarked(pdata(), 'vocab_' + item.id) ? '已書籤' : '進入'}</span>
+            <span class="tag ${isBookmarked(pdata(), `${wk.id}_${item.id}`) ? 'warm' : ''}">${isBookmarked(pdata(), `${wk.id}_${item.id}`) ? '已書籤' : '進入'}</span>
           </button>`).join('')}
       </section>
     ` : `
@@ -733,10 +785,10 @@ function renderChVocab(rawIdx) {
       <article class="focus-stage">
         <div class="row-between">
           <span class="tag accent mono">第 ${idx + 1} / ${vocab.length} 詞</span>
-          <span style="font-size:0.8rem;color:var(--ink-3)">按右上書籤可固定回主頁</span>
+          <span style="font-size:0.78rem;color:var(--ink-3)">按右上書籤可收藏回主頁</span>
         </div>
 
-        <div style="margin-top:14px">
+        <div style="margin-top:12px">
           <div class="en-word">${mode === 'blind' ? `盲測單字 #${idx + 1}` : esc(v.en)}</div>
           ${mode === 'full' ? `<div class="syllable-pill">${esc(v.syllables)}</div>` : ''}
         </div>
@@ -766,69 +818,32 @@ function renderChVocab(rawIdx) {
           ${bilingualBlockHTML({ en: v.exampleEn, zh: v.exampleZh, cueZh: v.exampleZh })}
           ${audioControlsHTML(v.audioEx, 'teacher_f', v.exampleEn, { label: '跟讀實戰例句' })}
           <div class="gloss-row">
-            ${v.gloss.map((g) => `<span class="gloss-chip"><span>${esc(g.en)}</span><span class="g-zh">${esc(g.zh)}</span></span>`).join('')}
+            ${(v.gloss || []).map((g) => `<span class="gloss-chip"><span>${esc(g.en)}</span><span class="g-zh">${esc(g.zh)}</span></span>`).join('')}
           </div>
         </details>
       </article>
 
       <div class="stepper-bar">
-        <button class="step-nav-btn" type="button" data-go="#/ch/vocab/${idx - 1}" ${idx === 0 ? 'disabled' : ''}>
+        <button class="step-nav-btn" type="button" data-go="#/week/${wk.id}/vocab/${idx - 1}" ${idx === 0 ? 'disabled' : ''}>
           ${icons.arrowLeft(16)} 上一詞
         </button>
         <span class="step-counter mono">${idx + 1} / ${vocab.length}</span>
         ${idx < vocab.length - 1
-          ? `<button class="step-nav-btn primary" type="button" data-go="#/ch/vocab/${idx + 1}">下一詞 ${icons.arrowRight(16)}</button>`
-          : `<button class="step-nav-btn primary" type="button" data-go="#/ch/frames/0">進入積木句骨 ${icons.arrowRight(16)}</button>`}
-      </div>
-    `}
+          ? `<button class="step-nav-btn primary" type="button" data-go="#/week/${wk.id}/vocab/${idx + 1}">下一詞 ${icons.arrowRight(16)}</button>`
+          : `<button class="step-nav-btn primary" type="button" data-go="#/week/${wk.id}/frames/0">練習本週句骨 ${icons.arrowRight(16)}</button>`}
+      </div>`;
+  } else if (tab === 'frames') {
+    const frames = wk.frames;
+    const idx = Math.max(0, Math.min(rawIdx, frames.length - 1));
+    const f = frames[idx];
+    const styledPattern = esc(f.pattern).replace(/\[([^\]]+)\]/g, '<span class="slot-chip">[$1]</span>');
+    bmHTML = bookmarkBtnHTML(`${wk.id}_${f.id}`, `#/week/${wk.id}/frames/${idx}`, `W${wk.week} 句骨：${f.pattern}`, `第 ${wk.week} 週句骨`);
 
-    ${chapterFooterHTML('vocab')}`;
-}
-
-// ==========================================
-// CHAPTER 3: 5 LEGO SENTENCE FRAMES (Diagram + Focused Stepper!)
-// ==========================================
-function renderChFrames(rawIdx) {
-  const frames = app.data.w01.frames;
-  const idx = Math.max(0, Math.min(rawIdx, frames.length - 1));
-  const f = frames[idx];
-  const isList = !!app.listMode.frames;
-  const styledPattern = esc(f.pattern).replace(/\[([^\]]+)\]/g, '<span class="slot-chip">[$1]</span>');
-
-  return `
-    <div class="ch-nav-row">
-      <button class="back-btn" type="button" data-go="#/catalog">${icons.arrowLeft(16)} 目錄</button>
-      <div class="ch-nav-right">
-        <button class="chip-ctrl" type="button" data-toggle-list="frames">
-          ${isList ? icons.book(14) + ' 單條專注' : icons.list(14) + ' 全部 5 條'}
-        </button>
-        ${!isList ? bookmarkBtnHTML(`frame_${f.id}`, `#/ch/frames/${idx}`, `句骨 ${idx + 1}：${f.pattern}`, '萬用句骨') : ''}
-      </div>
-    </div>
-
-    <h1 class="ch-title">5 條「換字就能用」的工程句骨</h1>
-    <div class="one-line-box">
-      <span class="one-line-tag">融會貫通秘訣</span>
-      別死背文法！記牢固定英文骨架，遇到裝機、排錯、SOP 只換橘色框裡的詞，背 1 條等於會說 10 句。
-    </div>
-
-    ${idx === 0 && !isList ? svgLegoFormula() : ''}
-
-    ${isList ? `
-      <section class="focus-stage" style="padding:8px 16px">
-        ${frames.map((item, i) => `
-          <button class="mini-list-row" type="button" data-pick-item="frames" data-idx="${i}">
-            <div style="min-width:0">
-              <div style="font-weight:700">${i + 1}. ${esc(item.pattern)}</div>
-              <div style="font-size:0.84rem;color:var(--ink-2)">${esc(item.zh)}</div>
-            </div>
-            <span class="tag">進入</span>
-          </button>`).join('')}
-      </section>
-    ` : `
+    bodyHTML = `
+      ${idx === 0 && diagramFn ? diagramFn() : ''}
       <article class="focus-stage">
-        <span class="tag accent mono">萬用句骨 ${idx + 1} / ${frames.length}</span>
-        <div class="en-sentence" style="font-size:1.22rem;font-weight:700;margin-top:12px">${styledPattern}</div>
+        <span class="tag accent mono">積木句骨 ${idx + 1} / ${frames.length}</span>
+        <div class="en-sentence" style="font-size:1.18rem;font-weight:700;margin-top:12px">${styledPattern}</div>
         <div class="zh-line">${esc(f.zh)}</div>
         <div class="plain-words"><strong>為什麼必背：</strong>${esc(f.whyItWorks)}</div>
 
@@ -837,124 +852,259 @@ function renderChFrames(rawIdx) {
         ${f.examples.map((ex, ei) => `
           <div style="${ei > 0 ? 'padding-top:14px;margin-top:14px;border-top:1px solid var(--border)' : ''}">
             ${bilingualBlockHTML({ en: ex.en, zh: ex.zh, cueZh: ex.zh })}
-            ${audioControlsHTML(ex.audioId, 'teacher_f', ex.en, { label: `跟讀例句 ${ei + 1}` })}
+            ${audioControlsHTML(ex.audioId, 'teacher_f', ex.en, { label: `跟讀套用句 ${ei + 1}` })}
           </div>`).join('')}
       </article>
 
       <div class="stepper-bar">
-        <button class="step-nav-btn" type="button" data-go="#/ch/frames/${idx - 1}" ${idx === 0 ? 'disabled' : ''}>
+        <button class="step-nav-btn" type="button" data-go="#/week/${wk.id}/frames/${idx - 1}" ${idx === 0 ? 'disabled' : ''}>
           ${icons.arrowLeft(16)} 上一條
         </button>
         <span class="step-counter mono">${idx + 1} / ${frames.length}</span>
         ${idx < frames.length - 1
-          ? `<button class="step-nav-btn primary" type="button" data-go="#/ch/frames/${idx + 1}">下一條 ${icons.arrowRight(16)}</button>`
-          : `<button class="step-nav-btn primary" type="button" data-go="#/ch/rescue/0">進入救命口語 ${icons.arrowRight(16)}</button>`}
-      </div>
-    `}
+          ? `<button class="step-nav-btn primary" type="button" data-go="#/week/${wk.id}/frames/${idx + 1}">下一條 ${icons.arrowRight(16)}</button>`
+          : `<button class="step-nav-btn primary" type="button" data-go="#/week/${wk.id}/spoken/0">練習本週口語 ${icons.arrowRight(16)}</button>`}
+      </div>`;
+  } else if (tab === 'spoken') {
+    const list = wk.spoken;
+    const idx = Math.max(0, Math.min(rawIdx, list.length - 1));
+    const s = list[idx];
+    bmHTML = bookmarkBtnHTML(`${wk.id}_${s.id}`, `#/week/${wk.id}/spoken/${idx}`, `W${wk.week} ${s.situation}：${s.en}`, `第 ${wk.week} 週口語`);
 
-    ${chapterFooterHTML('frames')}`;
-}
-
-// ==========================================
-// CHAPTER 4: 6 RESCUE PHRASES
-// ==========================================
-function renderChRescue(rawIdx) {
-  const list = app.data.w01.rescuePhrases;
-  const idx = Math.max(0, Math.min(rawIdx, list.length - 1));
-  const r = list[idx];
-  const isList = !!app.listMode.rescue;
-
-  return `
-    <div class="ch-nav-row">
-      <button class="back-btn" type="button" data-go="#/catalog">${icons.arrowLeft(16)} 目錄</button>
-      <div class="ch-nav-right">
-        <button class="chip-ctrl" type="button" data-toggle-list="rescue">
-          ${isList ? icons.book(14) + ' 單句專注' : icons.list(14) + ' 全部 6 句'}
-        </button>
-        ${!isList ? bookmarkBtnHTML(`rescue_${r.id}`, `#/ch/rescue/${idx}`, `${r.situation}：${r.en}`, '救命口語') : ''}
-      </div>
-    </div>
-
-    <h1 class="ch-title">線上面試 6 句救命口語</h1>
-    <div class="one-line-box">
-      <span class="one-line-tag">保命心法</span>
-      聽不懂時千萬別傻笑或硬猜！練熟這 6 句禮貌緩衝口語，立刻幫自己爭取時間且顯得專業穩重。
-    </div>
-
-    ${isList ? `
-      <section class="focus-stage" style="padding:8px 16px">
-        ${list.map((item, i) => `
-          <button class="mini-list-row" type="button" data-pick-item="rescue" data-idx="${i}">
-            <div style="min-width:0">
-              <div style="font-size:0.78rem;color:var(--accent);font-weight:700">${esc(item.situation)}</div>
-              <div style="font-weight:600;margin-top:2px">${esc(item.en)}</div>
-              <div style="font-size:0.84rem;color:var(--ink-2)">${esc(item.zh)}</div>
-            </div>
-            <span class="tag">練習</span>
-          </button>`).join('')}
-      </section>
-    ` : `
+    bodyHTML = `
       <article class="focus-stage">
         <div class="row-between">
-          <span class="tag accent">${esc(r.situation)}</span>
+          <span class="tag accent">${esc(s.situation)}</span>
           <span class="mono" style="font-size:0.82rem;color:var(--ink-3)">${idx + 1} / ${list.length}</span>
         </div>
         <div style="margin-top:12px">
-          ${bilingualBlockHTML({ en: r.en, zh: r.zh, syllables: r.syllables, cueZh: r.situation + '：' + r.zh })}
+          ${bilingualBlockHTML({ en: s.en, zh: s.zh, syllables: s.syllables, cueZh: s.situation + '：' + s.zh })}
         </div>
-        ${audioControlsHTML(r.audioId, 'teacher_f', r.en, { label: '女老師帶唸救命句' })}
-        <div class="plain-words"><strong>使用時機：</strong>${esc(r.tip)}</div>
+        ${audioControlsHTML(s.audioId, 'teacher_f', s.en, { label: '女老師帶唸口語' })}
+        <div class="plain-words"><strong>使用時機：</strong>${esc(s.tip)}</div>
       </article>
 
       <div class="stepper-bar">
-        <button class="step-nav-btn" type="button" data-go="#/ch/rescue/${idx - 1}" ${idx === 0 ? 'disabled' : ''}>
+        <button class="step-nav-btn" type="button" data-go="#/week/${wk.id}/spoken/${idx - 1}" ${idx === 0 ? 'disabled' : ''}>
           ${icons.arrowLeft(16)} 上一句
         </button>
         <span class="step-counter mono">${idx + 1} / ${list.length}</span>
         ${idx < list.length - 1
-          ? `<button class="step-nav-btn primary" type="button" data-go="#/ch/rescue/${idx + 1}">下一句 ${icons.arrowRight(16)}</button>`
-          : `<button class="step-nav-btn primary" type="button" data-go="#/ch/interview/0">進入主管一面 ${icons.arrowRight(16)}</button>`}
+          ? `<button class="step-nav-btn primary" type="button" data-go="#/week/${wk.id}/spoken/${idx + 1}">下一句 ${icons.arrowRight(16)}</button>`
+          : `<button class="step-nav-btn primary" type="button" data-go="#/week/${wk.id}/quiz">做本週 4 題小測 ${icons.arrowRight(16)}</button>`}
+      </div>`;
+  } else {
+    const qs = wk.quickCheck;
+    const d = pdata();
+    const letters = ['A', 'B', 'C', 'D'];
+    const solved = qs.filter((q) => d.quizDone?.[`${wk.id}_${q.id}`]?.ok).length;
+    bodyHTML = `
+      <div class="row-between" style="margin-bottom:10px">
+        <span style="font-size:0.88rem;color:var(--ink-2)">答錯絕不扣分，自動收進「${esc(prof().name)}」的錯題本</span>
+        <span class="tag ok mono">已答對 ${solved} / ${qs.length}</span>
       </div>
-    `}
+      ${qs.map((q, qi) => {
+        const rec = d.quizDone?.[`${wk.id}_${q.id}`];
+        return `
+          <article class="focus-stage">
+            <div class="row-between">
+              <span class="tag accent mono">第 ${qi + 1} 題</span>
+              <span class="tag">${esc(q.topicTag)}</span>
+            </div>
+            <p style="font-weight:700;font-size:1.0rem;margin:10px 0 6px">${esc(q.prompt)}</p>
+            ${q.options.map((opt, oi) => {
+              let cls = 'quiz-opt';
+              if (rec && rec.picked === oi) cls += oi === q.correct ? ' correct' : ' wrong';
+              else if (rec && rec.ok && oi === q.correct) cls += ' correct';
+              return `
+                <button class="${cls}" type="button" data-quiz-week="${wk.id}" data-quiz-pick="${q.id}" data-opt="${oi}">
+                  <span class="quiz-letter mono">${letters[oi] || oi + 1}</span>
+                  <span>${esc(opt.text)}</span>
+                </button>`;
+            }).join('')}
+            ${rec ? `
+              <div class="${rec.ok ? 'callout-ok' : 'callout-warn'}" style="margin-bottom:0">
+                <strong>${rec.ok ? '答對了！' : '已收進錯題本，看白話解析：'}</strong>
+                ${esc(q.options[rec.picked].explain)}
+              </div>` : ''}
+          </article>`;
+      }).join('')}`;
+  }
 
-    ${chapterFooterHTML('rescue')}`;
+  return `
+    <div class="ch-nav-row">
+      <button class="back-btn" type="button" data-go="#/catalog">${icons.arrowLeft(16)} 12 週目錄</button>
+      <div class="ch-nav-right">
+        ${listToggleHTML}
+        ${bmHTML}
+      </div>
+    </div>
+
+    <div class="pill-scroll" aria-label="快速切換週次">
+      ${app.data.weeks.map((w) => `
+        <button class="scroll-pill ${w.id === wk.id ? 'active' : ''}" type="button" data-go="#/week/${w.id}/vocab/0">
+          第 ${w.week} 週
+        </button>`).join('')}
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="tag accent">${esc(wk.phase)}</span>
+      <span class="tag mono">約 ${wk.estimatedMinutes} 分鐘</span>
+    </div>
+    <h1 class="ch-title">第 ${wk.week} 週｜${esc(wk.title)}</h1>
+    <div class="one-line-box">
+      <span class="one-line-tag">本週目標</span>
+      ${esc(wk.oneLine)}
+    </div>
+
+    ${tab === 'vocab' && rawIdx === 0 && !app.listMode.vocab && diagramFn ? diagramFn() : ''}
+
+    <div class="subtab-bar" role="tablist" aria-label="本週學習區塊">
+      <button class="subtab-btn ${tab === 'vocab' ? 'active' : ''}" type="button" data-go="#/week/${wk.id}/vocab/0">12 詞彙</button>
+      <button class="subtab-btn ${tab === 'frames' ? 'active' : ''}" type="button" data-go="#/week/${wk.id}/frames/0">句骨 (${wk.frames.length})</button>
+      <button class="subtab-btn ${tab === 'spoken' ? 'active' : ''}" type="button" data-go="#/week/${wk.id}/spoken/0">口語 (${wk.spoken.length})</button>
+      <button class="subtab-btn ${tab === 'quiz' ? 'active' : ''}" type="button" data-go="#/week/${wk.id}/quiz">小測 (${wk.quickCheck.length})</button>
+    </div>
+
+    ${bodyHTML}
+
+    <footer class="chapter-footer" aria-label="週次前後切換">
+      ${prevWk ? `
+        <button class="ch-foot-btn" type="button" data-go="#/week/${prevWk.id}/vocab/0">
+          <span class="ch-foot-k">上一週</span>
+          <span class="ch-foot-v">第 ${prevWk.week} 週｜${esc(prevWk.title.slice(0, 12))}</span>
+        </button>` : `
+        <button class="ch-foot-btn" type="button" data-go="#/industry">
+          <span class="ch-foot-k">上一篇</span>
+          <span class="ch-foot-v">半導體產業地圖</span>
+        </button>`}
+      ${nextWk ? `
+        <button class="ch-foot-btn next" type="button" data-go="#/week/${nextWk.id}/vocab/0">
+          <span class="ch-foot-k">下一週</span>
+          <span class="ch-foot-v">第 ${nextWk.week} 週｜${esc(nextWk.title.slice(0, 12))}</span>
+        </button>` : `
+        <button class="ch-foot-btn next" type="button" data-go="#/interview/0">
+          <span class="ch-foot-k">進入總驗收</span>
+          <span class="ch-foot-v">外商一面 32 題</span>
+        </button>`}
+    </footer>`;
 }
 
 // ==========================================
-// CHAPTER 5: INTERVIEW 3-TIER STUDIO (1 Question at a Time + SVG Diagrams!)
+// VIEW 5: 144-WORD INDUSTRY GLOSSARY SEARCH
 // ==========================================
-function renderChInterview(rawIdx) {
+function renderGlossaryResultsHTML() {
+  const q = app.glossaryQuery.trim().toLowerCase();
+  const wkFilter = app.glossaryWeek;
+  const list = app.data.allVocab.filter((item) => {
+    if (wkFilter !== 'all' && item.weekId !== wkFilter) return false;
+    if (!q) return true;
+    return (
+      item.en.toLowerCase().includes(q) ||
+      item.zh.toLowerCase().includes(q) ||
+      item.syllables.toLowerCase().includes(q) ||
+      item.analogy.toLowerCase().includes(q)
+    );
+  });
+
+  if (!list.length) {
+    return `<div class="plain-words">找不到符合「${esc(app.glossaryQuery)}」的詞彙，試試改搜英文片段（如 torque、yield、valve）或中文關鍵字。</div>`;
+  }
+
+  return `
+    <div style="font-size:0.84rem;color:var(--ink-2);margin-bottom:8px">符合 <strong>${list.length}</strong> / ${app.data.allVocab.length} 個核心詞（點擊喇叭立刻聽發音，點右側進入專注卡）</div>
+    <section class="focus-stage" style="padding:6px 14px">
+      ${list.map((v) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)">
+          <button class="icon-btn" type="button" data-audio-play="${esc(v.audioWord)}" data-fallback="${esc(v.en)}" aria-label="播放 ${esc(v.en)}">
+            <span class="a-ic">${icons.play(15)}</span>
+          </button>
+          <button style="flex:1;min-width:0;border:none;background:transparent;text-align:start;padding:0;cursor:pointer" type="button" data-go="#/week/${v.weekId}/vocab/${v.vIdx}">
+            <div style="font-weight:700;font-size:1.0rem;color:var(--ink)">${esc(v.en)} <span class="mono" style="font-size:0.75rem;color:var(--ink-3)">W${v.weekNum}</span></div>
+            <div style="font-size:0.82rem;color:var(--accent);font-weight:600">${esc(v.syllables)}</div>
+            <div style="font-size:0.86rem;color:var(--ink-2)">${esc(v.zh)}</div>
+          </button>
+          <button class="chip-ctrl" type="button" data-go="#/week/${v.weekId}/vocab/${v.vIdx}">詳細</button>
+        </div>`).join('')}
+    </section>`;
+}
+
+function renderGlossary() {
+  return `
+    <div class="ch-nav-row">
+      <button class="back-btn" type="button" data-go="#/home">${icons.arrowLeft(16)} 主頁</button>
+      <div class="ch-nav-right">
+        <button class="chip-ctrl" type="button" data-go="#/catalog">回 12 週目錄</button>
+      </div>
+    </div>
+
+    <h1 class="ch-title">144 核心詞全書即時速查</h1>
+    <p class="lead">進無塵室、讀英文手冊或面試前臨時忘記某個詞怎麼唸？輸入中英文立刻查音節、白話意思並直接播女老師發音。</p>
+
+    <div class="search-row">
+      <div class="search-box">
+        <span class="search-ic">${icons.search(17)}</span>
+        <input id="glossary-search" class="search-input" type="search" value="${esc(app.glossaryQuery)}"
+          placeholder="搜尋英文或中文（例如 torque、良率、電磁閥）" autocomplete="off" />
+      </div>
+      <select id="glossary-week" class="field-select" aria-label="依週次篩選">
+        <option value="all" ${app.glossaryWeek === 'all' ? 'selected' : ''}>全部 12 週</option>
+        ${app.data.weeks.map((wk) => `
+          <option value="${wk.id}" ${app.glossaryWeek === wk.id ? 'selected' : ''}>第 ${wk.week} 週</option>`).join('')}
+      </select>
+    </div>
+
+    <div id="glossary-results">${renderGlossaryResultsHTML()}</div>`;
+}
+
+// ==========================================
+// VIEW 6: INTERVIEW 32-QUESTION STUDIO (5 Categories + Focused 1-Q Stage)
+// ==========================================
+function renderInterview(rawIdx) {
   const iv = app.data.interview;
-  const idx = Math.max(0, Math.min(rawIdx, iv.questions.length - 1));
-  const q = iv.questions[idx];
+  const allQs = iv.questions;
+  const idx = Math.max(0, Math.min(rawIdx, allQs.length - 1));
+  const q = allQs[idx];
+
+  const catFiltered = app.ivCat === 'all'
+    ? allQs.map((item, i) => ({ item, globalIdx: i }))
+    : allQs.map((item, i) => ({ item, globalIdx: i })).filter((x) => x.item.category === app.ivCat);
+
   const curLv = app.tierByQ[q.id] || 1;
   const lvObj = q.levels.find((l) => l.lv === curLv) || q.levels[0];
   const renderedEn = resolveSlots(lvObj.en, q.customSlots);
   const tm = app.timers[q.id];
   const remain = tm ? tm.remain : q.targetSeconds;
   const running = !!(tm && tm.handle);
-
-  const diagramHTML = q.id === 'Q07' ? svgOpticalFlow() : q.id === 'Q11' ? svgYieldTrap() : '';
+  const diagramFn = q.diagram ? DIAGRAMS[q.diagram] : null;
 
   return `
     <div class="ch-nav-row">
-      <button class="back-btn" type="button" data-go="#/catalog">${icons.arrowLeft(16)} 目錄</button>
+      <button class="back-btn" type="button" data-go="#/home">${icons.arrowLeft(16)} 主頁</button>
       <div class="ch-nav-right">
-        <button class="chip-ctrl" type="button" data-go="#/ch/sop/0">切換英文 SOP</button>
-        ${bookmarkBtnHTML(`iv_${q.id}`, `#/ch/interview/${idx}`, `${q.id}：${q.questionZh}`, '主管一面')}
+        <button class="chip-ctrl" type="button" data-go="#/sop/0">切換英文 SOP</button>
+        ${bookmarkBtnHTML(`iv_${q.id}`, `#/interview/${idx}`, `${q.id}：${q.questionZh}`, '外商一面 32 題')}
       </div>
     </div>
 
-    <h1 class="ch-title">主管一面三階演練（雙聲線）</h1>
+    <h1 class="ch-title">外商一面 32 題三階演練</h1>
 
-    <div class="filter-grid" style="grid-template-columns:repeat(${iv.questions.length}, minmax(0, 1fr))">
-      ${iv.questions.map((item, i) => `
-        <button class="filter-pill ${i === idx ? 'active' : ''}" type="button" data-go="#/ch/interview/${i}">
-          ${esc(item.id)} ${item.isTrap ? '陷阱' : item.id === 'Q01' ? '自介' : '光學案'}
+    <div class="pill-scroll" aria-label="面試題分類">
+      <button class="scroll-pill ${app.ivCat === 'all' ? 'active' : ''}" type="button" data-iv-cat="all">全部 32 題</button>
+      ${iv.categories.map((c) => `
+        <button class="scroll-pill ${app.ivCat === c.id ? 'active' : ''}" type="button" data-iv-cat="${c.id}">
+          ${esc(c.name)} (${esc(c.range)})
         </button>`).join('')}
     </div>
 
-    ${diagramHTML}
+    <div class="pill-scroll" aria-label="選擇題號">
+      ${catFiltered.map(({ item, globalIdx }) => `
+        <button class="scroll-pill mono ${item.isTrap ? 'trap' : ''} ${globalIdx === idx ? 'active' : ''}" type="button" data-go="#/interview/${globalIdx}">
+          ${esc(item.id)}${item.isTrap ? ' 陷阱' : ''}
+        </button>`).join('')}
+    </div>
+
+    ${diagramFn ? diagramFn() : ''}
 
     <article class="focus-stage">
       <div class="row-between">
@@ -962,7 +1112,7 @@ function renderChInterview(rawIdx) {
         <span class="tag mono">目標 ${q.targetSeconds}s</span>
       </div>
 
-      <h2 style="margin:12px 0 4px;font-size:1.18rem;line-height:1.38">${esc(q.questionEn)}</h2>
+      <h2 style="margin:12px 0 4px;font-size:1.16rem;line-height:1.38">${esc(q.questionEn)}</h2>
       <div class="zh-line">${esc(q.questionZh)}</div>
       ${audioControlsHTML(q.questionAudio, 'interviewer_m', q.questionEn, { showLoop: false, label: '美式男主管提問' })}
 
@@ -1002,7 +1152,7 @@ function renderChInterview(rawIdx) {
 
       <details class="deep-box">
         <summary>
-          <span>單字小抄${q.customSlots?.length ? ' ＋ 自訂我的私人案例槽（僅存本機）' : ''}</span>
+          <span>單字小抄${q.customSlots?.length ? ' ＋ 自訂本機私人案例槽（僅存本機）' : ''}</span>
           <span class="chev">${icons.chevron(18)}</span>
         </summary>
         <div class="gloss-row">
@@ -1010,7 +1160,7 @@ function renderChInterview(rawIdx) {
         </div>
         ${q.customSlots?.length ? `
           <hr class="divider" />
-          <p class="zh-line" style="font-size:0.84rem">${icons.lock(14)} 填寫「${esc(prof().name)}」的專屬案例內容（只存在這台裝置，絕不上傳網路）：</p>
+          <p class="zh-line" style="font-size:0.84rem">${icons.lock(14)} 填寫「${esc(prof().name)}」的專屬面試資訊（只存在這台裝置，絕不上傳網路）：</p>
           ${q.customSlots.map((s) => `
             <label style="display:block;font-size:0.84rem;font-weight:600">${esc(s.label)}</label>
             <input class="field-input" type="text" data-slot-key="${esc(s.key)}"
@@ -1020,38 +1170,46 @@ function renderChInterview(rawIdx) {
       </details>
     </article>
 
-    ${chapterFooterHTML('interview')}`;
+    <div class="stepper-bar">
+      <button class="step-nav-btn" type="button" data-go="#/interview/${idx - 1}" ${idx === 0 ? 'disabled' : ''}>
+        ${icons.arrowLeft(16)} 上一題
+      </button>
+      <span class="step-counter mono">${q.id} (${idx + 1}/${allQs.length})</span>
+      ${idx < allQs.length - 1
+        ? `<button class="step-nav-btn primary" type="button" data-go="#/interview/${idx + 1}">下一題 ${icons.arrowRight(16)}</button>`
+        : `<button class="step-nav-btn primary" type="button" data-go="#/sop/0">進入英文 SOP ${icons.arrowRight(16)}</button>`}
+    </div>`;
 }
 
 // ==========================================
-// CHAPTER 6: ENGLISH SOP 4-BOX SPEED-READING LAB
+// VIEW 7: ENGLISH SOP 6-PROCEDURE LAB
 // ==========================================
-function renderChSop(rawIdx) {
+function renderSop(rawIdx) {
   const sop = app.data.sop;
   const idx = Math.max(0, Math.min(rawIdx, sop.procedures.length - 1));
   const proc = sop.procedures[idx];
 
   return `
     <div class="ch-nav-row">
-      <button class="back-btn" type="button" data-go="#/catalog">${icons.arrowLeft(16)} 目錄</button>
+      <button class="back-btn" type="button" data-go="#/home">${icons.arrowLeft(16)} 主頁</button>
       <div class="ch-nav-right">
-        <button class="chip-ctrl" type="button" data-go="#/ch/interview/0">切換一面演練</button>
-        ${bookmarkBtnHTML(`sop_${proc.id}`, `#/ch/sop/${idx}`, proc.titleZh, '英文 SOP')}
+        <button class="chip-ctrl" type="button" data-go="#/interview/0">切換一面 32 題</button>
+        ${bookmarkBtnHTML(`sop_${proc.id}`, `#/sop/${idx}`, proc.titleZh, '英文 SOP 6 套')}
       </div>
     </div>
 
-    <h1 class="ch-title">英文 SOP 四框速讀實驗室</h1>
+    <h1 class="ch-title">英文 SOP 四框速讀實驗室（6 套）</h1>
     <div class="one-line-box">
       <span class="one-line-tag">零基礎救星</span>
-      現場考讀英文 Procedure 別逐字翻！眼睛只找 4 個定位框（做什麼／安全／工具扭力／停手條件），就能直接口頭摘要。
+      ${esc(sop.methodTip)}
     </div>
 
     ${idx === 0 ? svgSopBlueprint() : ''}
 
-    <div class="filter-grid" style="grid-template-columns:repeat(${sop.procedures.length}, minmax(0, 1fr))">
+    <div class="pill-scroll" aria-label="選擇 SOP 模擬程序">
       ${sop.procedures.map((pItem, i) => `
-        <button class="filter-pill ${i === idx ? 'active' : ''}" type="button" data-go="#/ch/sop/${i}">
-          模擬程序 ${i === 0 ? 'A：保護蓋扭力' : 'B：光學影像驗證'}
+        <button class="scroll-pill ${i === idx ? 'active' : ''}" type="button" data-go="#/sop/${i}">
+          ${esc(pItem.shortTitle || pItem.id)}
         </button>`).join('')}
     </div>
 
@@ -1084,66 +1242,25 @@ function renderChSop(rawIdx) {
         </div>`).join('')}
     </article>
 
-    ${chapterFooterHTML('sop')}`;
+    <div class="stepper-bar">
+      <button class="step-nav-btn" type="button" data-go="#/sop/${idx - 1}" ${idx === 0 ? 'disabled' : ''}>
+        ${icons.arrowLeft(16)} 上一份 SOP
+      </button>
+      <span class="step-counter mono">${idx + 1} / ${sop.procedures.length}</span>
+      ${idx < sop.procedures.length - 1
+        ? `<button class="step-nav-btn primary" type="button" data-go="#/sop/${idx + 1}">下一份 SOP ${icons.arrowRight(16)}</button>`
+        : `<button class="step-nav-btn primary" type="button" data-go="#/review">進入 72 張閃卡 ${icons.arrowRight(16)}</button>`}
+    </div>`;
 }
 
 // ==========================================
-// CHAPTER 7: ZERO-SHAME MICRO-QUIZ
+// VIEW 8: 72 FLASHCARDS + MISTAKE NOTEBOOK + UPDATE
 // ==========================================
-function renderChQuiz() {
-  const qs = app.data.w01.quickCheck;
-  const d = pdata();
-  const letters = ['A', 'B', 'C', 'D'];
-  const solved = qs.filter((q) => d.quizDone?.[`w01_${q.id}`]?.ok).length;
-
-  return `
-    <div class="ch-nav-row">
-      <button class="back-btn" type="button" data-go="#/catalog">${icons.arrowLeft(16)} 目錄</button>
-      <div class="ch-nav-right">
-        <span class="tag ok mono">已答對 ${solved} / ${qs.length}</span>
-      </div>
-    </div>
-
-    <h1 class="ch-title">6 題零壓力即時小測</h1>
-    <p class="lead">每個選項都有白話解析，答錯絕不扣分，系統會自動收到「${esc(prof().name)}」的錯題本裡幫你排複習。</p>
-
-    ${qs.map((q, qi) => {
-      const rec = d.quizDone?.[`w01_${q.id}`];
-      return `
-        <article class="focus-stage">
-          <div class="row-between">
-            <span class="tag accent mono">第 ${qi + 1} 題</span>
-            <span class="tag">${esc(q.topicTag)}</span>
-          </div>
-          <p style="font-weight:700;font-size:1.02rem;margin:10px 0 6px">${esc(q.prompt)}</p>
-          ${q.options.map((opt, oi) => {
-            let cls = 'quiz-opt';
-            if (rec && rec.picked === oi) cls += oi === q.correct ? ' correct' : ' wrong';
-            else if (rec && rec.ok && oi === q.correct) cls += ' correct';
-            return `
-              <button class="${cls}" type="button" data-quiz-pick="${q.id}" data-opt="${oi}">
-                <span class="quiz-letter mono">${letters[oi] || oi + 1}</span>
-                <span>${esc(opt.text)}</span>
-              </button>`;
-          }).join('')}
-          ${rec ? `
-            <div class="${rec.ok ? 'callout-ok' : 'callout-warn'}" style="margin-bottom:0">
-              <strong>${rec.ok ? '答對了！' : '這題最容易搞混，已收進錯題本：'}</strong>
-              ${esc(q.options[rec.picked].explain)}
-            </div>` : ''}
-        </article>`;
-    }).join('')}
-
-    ${chapterFooterHTML('quiz')}`;
-}
-
-// ==========================================
-// CHAPTER 8: FLASHCARDS + MISTAKE NOTEBOOK + UPDATE
-// ==========================================
-function renderChFlashcards() {
+function renderReview() {
   const allCards = app.data.flashcards.cards;
   const d = pdata();
-  const filtered = app.fcFilter === 'all' ? allCards : allCards.filter((c) => c.layer === app.fcFilter);
+  const byWeek = app.fcWeek === 'all' ? allCards : allCards.filter((c) => String(c.week) === app.fcWeek);
+  const filtered = app.fcFilter === 'all' ? byWeek : byWeek.filter((c) => c.layer === app.fcFilter);
   const due = getDueCards(d, filtered);
   const curCard = due[0] || null;
   const mistakes = Object.values(d.mistakes || {});
@@ -1151,18 +1268,26 @@ function renderChFlashcards() {
 
   return `
     <div class="ch-nav-row">
-      <button class="back-btn" type="button" data-go="#/catalog">${icons.arrowLeft(16)} 目錄</button>
+      <button class="back-btn" type="button" data-go="#/home">${icons.arrowLeft(16)} 主頁</button>
       <div class="ch-nav-right">
-        <button class="chip-ctrl" type="button" data-go="#/ch/quiz">去做 6 題小測</button>
+        <button class="chip-ctrl" type="button" data-go="#/glossary">${icons.search(14)} 144 詞速查</button>
       </div>
     </div>
 
-    <h1 class="ch-title">18 張科學閃卡與錯題本</h1>
-    <p class="lead">目前顯示「<strong>${esc(prof().name)}</strong>」的獨立記憶進度：每張卡只考 1 件事，答完依熟練度自動排程下次複習。</p>
+    <h1 class="ch-title">72 張科學閃卡與錯題本</h1>
+    <p class="lead">目前顯示「<strong>${esc(prof().name)}</strong>」的獨立記憶排程：可依週次或分層（認詞／句骨／陷阱）專攻複習。</p>
+
+    <div class="search-row" style="margin-bottom:10px">
+      <select id="fc-week-select" class="field-select" style="flex:1" aria-label="依週次篩選閃卡">
+        <option value="all" ${app.fcWeek === 'all' ? 'selected' : ''}>全部 12 週（72 張）</option>
+        ${app.data.weeks.map((wk) => `
+          <option value="${wk.week}" ${app.fcWeek === String(wk.week) ? 'selected' : ''}>第 ${wk.week} 週｜${esc(wk.title.slice(0, 14))}（6 張）</option>`).join('')}
+      </select>
+    </div>
 
     <div class="filter-grid">
       ${[
-        ['all', `全部(${allCards.length})`],
+        ['all', `全部(${byWeek.length})`],
         ['L1', 'L1 認詞'],
         ['L2', 'L2 句骨'],
         ['L3', 'L3 陷阱'],
@@ -1175,10 +1300,10 @@ function renderChFlashcards() {
     ${curCard ? `
       <section class="focus-stage" style="min-height:230px">
         <div class="row-between">
-          <span class="tag ${curCard.layer === 'L3' ? 'trap' : 'accent'}">${esc(curCard.layer)} · ${esc(curCard.layerName)}</span>
+          <span class="tag ${curCard.layer === 'L3' ? 'trap' : 'accent'}">W${curCard.week} · ${esc(curCard.layerName)}</span>
           <span class="tag mono">待複習 ${due.length} 張</span>
         </div>
-        <div style="font-size:1.35rem;font-weight:700;line-height:1.42;margin:16px 0 6px">${esc(curCard.front)}</div>
+        <div style="font-size:1.32rem;font-weight:700;line-height:1.42;margin:16px 0 6px">${esc(curCard.front)}</div>
         <div style="font-size:0.9rem;color:var(--ink-2)">${esc(curCard.frontHint)}</div>
         ${curCard.audio ? audioControlsHTML(curCard.audio, 'teacher_f', curCard.front, { showLoop: false, label: '聽女老師唸' }) : ''}
 
@@ -1216,7 +1341,7 @@ function renderChFlashcards() {
           <span style="font-size:0.86rem">${esc(m.tip)}</span>
         </div>
       </article>`).join('') : `
-      <div class="plain-words">目前沒有待消化的錯題！小測答錯的題目會自動幫你收集在這裡。</div>`}
+      <div class="plain-words">目前沒有待消化的錯題！各週小測答錯的題目都會自動收集到這裡。</div>`}
 
     <h2 class="sec-title">教材版本更新</h2>
     <section class="focus-stage">
@@ -1228,42 +1353,7 @@ function renderChFlashcards() {
         <button class="btn-secondary" type="button" id="btn-check-update">${icons.refresh(16)} 檢查教材更新</button>
       </div>
       <p class="zh-line" style="font-size:0.86rem;margin-top:10px">${esc(manifest.releaseNotes)}</p>
-    </section>
-
-    ${chapterFooterHTML('flashcards')}`;
-}
-
-// ==========================================
-// ROADMAP VIEW (12-Week Master Plan)
-// ==========================================
-function renderRoadmap() {
-  const roadmap = app.data.roadmap;
-  return `
-    <div class="ch-nav-row">
-      <button class="back-btn" type="button" data-go="#/home">${icons.arrowLeft(16)} 回主頁</button>
-    </div>
-
-    <h1 class="ch-title">12 週零基礎破關路線圖</h1>
-    <p class="lead">從完全零基礎（Pre-A1）到 70% 英文主管一面＋現場速讀英文 SOP，拆成 4 階段、每週一個專注目標。</p>
-
-    ${roadmap.phases.map((p, pi) => `
-      <section class="focus-stage">
-        <div class="row-between">
-          <h2 style="margin:0;font-size:1.08rem">${esc(p.name)}</h2>
-          <span class="tag ${pi === 0 ? 'accent' : ''}">${esc(p.level)}</span>
-        </div>
-        <p class="zh-line" style="font-size:0.88rem;margin:6px 0 12px">${esc(p.goal)}</p>
-        ${p.weeks.map((wk) => `
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--border)">
-            <div style="min-width:0">
-              <div style="font-weight:600;font-size:0.93rem">第 ${wk.week} 週｜${esc(wk.title)}</div>
-              <div style="font-size:0.83rem;color:var(--ink-2)">${esc(wk.summary)}</div>
-            </div>
-            ${wk.ready
-              ? `<button class="chip-ctrl" style="border-color:var(--accent-border);color:var(--accent)" type="button" data-go="#/catalog">已開放</button>`
-              : `<span class="tag">待擴充</span>`}
-          </div>`).join('')}
-      </section>`).join('')}`;
+    </section>`;
 }
 
 // ==========================================
@@ -1277,7 +1367,7 @@ function renderProfileModal() {
   body.innerHTML = `
     <div class="plain-words" style="margin-top:0">
       <strong>目前裝置：${esc(app.store.deviceLabel)}</strong><br />
-      同一台手機或平板可建立多位使用者，每個人的<strong>書籤、上次看到哪裡、外觀配色、語速、閃卡與錯題本</strong>完全獨立分開記憶。
+      同一台手機或平板可建立多位使用者，每個人的<strong>書籤、上次看到哪裡、外觀配色、語速、閃卡、錯題本與本機案例槽</strong>完全獨立分開記憶。
     </div>
 
     <h3 style="margin:16px 0 8px;font-size:0.95rem">選擇或切換使用者</h3>
@@ -1303,7 +1393,7 @@ function renderProfileModal() {
     }).join('')}
 
     <div style="display:flex;gap:8px;margin-top:10px">
-      <input id="input-new-profile" class="field-input" style="margin:0" type="text" placeholder="輸入新使用者名字（如：小明 / 學習者 B）" maxlength="16" />
+      <input id="input-new-profile" class="field-input" style="margin:0" type="text" placeholder="輸入新使用者名字（如：小明 / 夥伴 B）" maxlength="16" />
       <button id="btn-add-profile" class="btn-secondary" style="white-space:nowrap;flex-shrink:0" type="button">${icons.plus(16)} 新增</button>
     </div>
 
@@ -1359,27 +1449,24 @@ function render() {
   applyLookAndControls();
 
   const r = app.route;
-  const showScaffold = r.view === 'chapter' && ['onto', 'vocab', 'frames', 'rescue', 'interview', 'sop'].includes(r.chapter);
+  const showScaffold = ['industry', 'week', 'interview', 'sop'].includes(r.view) && !(r.view === 'week' && r.tab === 'quiz');
   document.getElementById('scaffold-wrap').hidden = !showScaffold;
 
   if (r.view === 'home') main.innerHTML = renderHome();
+  else if (r.view === 'industry') main.innerHTML = renderIndustry();
   else if (r.view === 'catalog') main.innerHTML = renderCatalog();
-  else if (r.view === 'roadmap') main.innerHTML = renderRoadmap();
-  else if (r.chapter === 'onto') main.innerHTML = renderChOnto();
-  else if (r.chapter === 'vocab') main.innerHTML = renderChVocab(r.idx);
-  else if (r.chapter === 'frames') main.innerHTML = renderChFrames(r.idx);
-  else if (r.chapter === 'rescue') main.innerHTML = renderChRescue(r.idx);
-  else if (r.chapter === 'interview') main.innerHTML = renderChInterview(r.idx);
-  else if (r.chapter === 'sop') main.innerHTML = renderChSop(r.idx);
-  else if (r.chapter === 'quiz') main.innerHTML = renderChQuiz();
-  else if (r.chapter === 'flashcards') main.innerHTML = renderChFlashcards();
+  else if (r.view === 'week') main.innerHTML = renderWeek(r.weekId, r.tab, r.idx);
+  else if (r.view === 'glossary') main.innerHTML = renderGlossary();
+  else if (r.view === 'interview') main.innerHTML = renderInterview(r.idx);
+  else if (r.view === 'sop') main.innerHTML = renderSop(r.idx);
+  else if (r.view === 'review') main.innerHTML = renderReview();
   else main.innerHTML = renderHome();
 
   // Sync bottom mobile nav active tab
   let activeNav = 'home';
-  if (r.view === 'catalog' || r.view === 'roadmap' || ['onto', 'vocab', 'frames', 'rescue'].includes(r.chapter)) activeNav = 'catalog';
-  else if (['interview', 'sop'].includes(r.chapter)) activeNav = 'interview';
-  else if (['quiz', 'flashcards'].includes(r.chapter)) activeNav = 'review';
+  if (['catalog', 'week', 'industry', 'glossary'].includes(r.view)) activeNav = 'catalog';
+  else if (['interview', 'sop'].includes(r.view)) activeNav = 'interview';
+  else if (r.view === 'review') activeNav = 'review';
 
   document.querySelectorAll('.nav-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.nav === activeNav);
@@ -1394,6 +1481,9 @@ function render() {
 
   renderSidebar();
   syncAudioButtons();
+  document.querySelectorAll('.pill-scroll .scroll-pill.active').forEach((pill) => {
+    pill.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'center' });
+  });
 }
 
 async function checkUpdates(silent = false) {
@@ -1424,8 +1514,8 @@ function bindEvents() {
       const target = btn.dataset.nav;
       if (target === 'home') go('#/home');
       else if (target === 'catalog') go('#/catalog');
-      else if (target === 'interview') go('#/ch/interview/0');
-      else if (target === 'review') go('#/ch/flashcards');
+      else if (target === 'interview') go('#/interview/0');
+      else if (target === 'review') go('#/review');
     });
   });
 
@@ -1466,7 +1556,19 @@ function bindEvents() {
     window.location.reload();
   });
 
-  // Global delegated click handling (app + sidebar + profile modal)
+  // Live glossary search (updates only results container so mobile keyboard stays open!)
+  document.body.addEventListener('input', (e) => {
+    if (e.target.id === 'glossary-search') {
+      app.glossaryQuery = e.target.value;
+      const box = document.getElementById('glossary-results');
+      if (box) {
+        box.innerHTML = renderGlossaryResultsHTML();
+        syncAudioButtons();
+      }
+    }
+  });
+
+  // Global delegated click handling
   document.body.addEventListener('click', (e) => {
     const t = e.target;
 
@@ -1525,11 +1627,24 @@ function bindEvents() {
       return;
     }
 
-    const pickItem = t.closest('[data-pick-item]');
-    if (pickItem) {
-      const k = pickItem.dataset.pickItem;
-      app.listMode[k] = false;
-      go(`#/ch/${k}/${pickItem.dataset.idx}`);
+    const pickWk = t.closest('[data-pick-week-item]');
+    if (pickWk) {
+      app.listMode[pickWk.dataset.tab] = false;
+      go(`#/week/${pickWk.dataset.pickWeekItem}/${pickWk.dataset.tab}/${pickWk.dataset.idx}`);
+      return;
+    }
+
+    const ivCat = t.closest('[data-iv-cat]');
+    if (ivCat) {
+      app.ivCat = ivCat.dataset.ivCat;
+      if (app.ivCat !== 'all') {
+        const firstIdx = app.data.interview.questions.findIndex((x) => x.category === app.ivCat);
+        if (firstIdx >= 0) {
+          go(`#/interview/${firstIdx}`);
+          return;
+        }
+      }
+      render();
       return;
     }
 
@@ -1579,16 +1694,19 @@ function bindEvents() {
 
     const quizBtn = t.closest('[data-quiz-pick]');
     if (quizBtn) {
+      const wkId = quizBtn.dataset.quizWeek;
       const qid = quizBtn.dataset.quizPick;
       const optIdx = Number(quizBtn.dataset.opt);
-      const q = app.data.w01.quickCheck.find((x) => x.id === qid);
+      const wk = app.data.weekMap[wkId];
+      const q = wk?.quickCheck.find((x) => x.id === qid);
       if (!q) return;
       const ok = optIdx === q.correct;
-      pdata().quizDone[`w01_${qid}`] = { ok, picked: optIdx };
+      const key = `${wkId}_${qid}`;
+      pdata().quizDone[key] = { ok, picked: optIdx };
       if (!ok) {
         recordMistake(app.store, {
-          id: `w01_${qid}`,
-          prompt: q.prompt,
+          id: key,
+          prompt: `【第 ${wk.week} 週】${q.prompt}`,
           rightAnswer: q.options[q.correct].text,
           tip: q.options[q.correct].explain,
         });
@@ -1625,7 +1743,8 @@ function bindEvents() {
 
     if (t.closest('[data-fc-reset-due]')) {
       const allCards = app.data.flashcards.cards;
-      const filtered = app.fcFilter === 'all' ? allCards : allCards.filter((c) => c.layer === app.fcFilter);
+      const byWeek = app.fcWeek === 'all' ? allCards : allCards.filter((c) => String(c.week) === app.fcWeek);
+      const filtered = app.fcFilter === 'all' ? byWeek : byWeek.filter((c) => c.layer === app.fcFilter);
       const d = pdata();
       for (const c of filtered) if (d.srs[c.id]) d.srs[c.id].dueAt = 0;
       saveStore(app.store);
@@ -1700,7 +1819,7 @@ function bindEvents() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `onto-fse-${prof().name}-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `fse-english-${prof().name}-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast(`已匯出「${prof().name}」的專屬進度檔`);
@@ -1708,8 +1827,24 @@ function bindEvents() {
     }
   });
 
-  // Change events (private slots + import profile)
+  // Change events (selects, private slots, import profile)
   document.body.addEventListener('change', (e) => {
+    if (e.target.id === 'glossary-week') {
+      app.glossaryWeek = e.target.value;
+      const box = document.getElementById('glossary-results');
+      if (box) {
+        box.innerHTML = renderGlossaryResultsHTML();
+        syncAudioButtons();
+      }
+      return;
+    }
+    if (e.target.id === 'fc-week-select') {
+      app.fcWeek = e.target.value;
+      app.fcFlipped = false;
+      app.fcLastMsg = '';
+      render();
+      return;
+    }
     const inp = e.target.closest('[data-slot-key]');
     if (inp) {
       pdata().customSlots[inp.dataset.slotKey] = inp.value.trim();
@@ -1753,14 +1888,25 @@ async function init() {
       return r.json();
     });
     const manifest = await fetchJson('./data/manifest.json');
-    const [roadmap, w01, interview, sop, flashcards] = await Promise.all([
+    const [industry, roadmap, interview, sop, flashcards, ...weeks] = await Promise.all([
+      fetchJson('./' + manifest.modules.industry),
       fetchJson('./' + manifest.modules.roadmap),
-      fetchJson('./' + manifest.modules.weeks[0].file),
       fetchJson('./' + manifest.modules.interview),
       fetchJson('./' + manifest.modules.sop),
       fetchJson('./' + manifest.modules.flashcards),
+      ...manifest.modules.weeks.map((w) => fetchJson('./' + w.file)),
     ]);
-    app.data = { manifest, roadmap, w01, interview, sop, flashcards };
+
+    const weekMap = {};
+    const allVocab = [];
+    for (const wk of weeks) {
+      weekMap[wk.id] = wk;
+      wk.vocab.forEach((v, vIdx) => {
+        allVocab.push({ ...v, weekId: wk.id, weekNum: wk.week, vIdx });
+      });
+    }
+
+    app.data = { manifest, industry, roadmap, weeks, weekMap, allVocab, interview, sop, flashcards };
     app.route = parseHash(window.location.hash);
     trackReadingProgress();
     render();

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'onto-fse-textbook-';
-const CACHE_NAME = 'onto-fse-textbook-v2.0.0-unit1';
+const CACHE_NAME = 'onto-fse-textbook-v3.0.0';
 
 const APP_SHELL = [
   './',
@@ -14,11 +14,23 @@ const APP_SHELL = [
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './data/manifest.json',
+  './data/industry.json',
   './data/roadmap.json',
   './data/weeks/w01.json',
-  './data/interview/unit1_samples.json',
-  './data/sop/unit1_sop.json',
-  './data/flashcards/unit1_cards.json'
+  './data/weeks/w02.json',
+  './data/weeks/w03.json',
+  './data/weeks/w04.json',
+  './data/weeks/w05.json',
+  './data/weeks/w06.json',
+  './data/weeks/w07.json',
+  './data/weeks/w08.json',
+  './data/weeks/w09.json',
+  './data/weeks/w10.json',
+  './data/weeks/w11.json',
+  './data/weeks/w12.json',
+  './data/interview/all_32_questions.json',
+  './data/sop/all_6_sops.json',
+  './data/flashcards/all_cards.json'
 ];
 
 self.addEventListener('install', (event) => {

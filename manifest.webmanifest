@@ -1,13 +1,13 @@
 {
-  "name": "Onto FSE 零基礎英文實戰教材",
-  "short_name": "Onto英文教材",
-  "description": "專為零基礎成人設計的 Onto Innovation 半導體檢測量測 FSE 專業英文、主管一面口說與英文 SOP 速讀手機教材。",
+  "name": "半導體設備 FSE 英文實戰手冊",
+  "short_name": "半導體FSE英文",
+  "description": "零基礎 12 週半導體設備與製程控制 FSE 專業英文、外商主管一面 32 題、英文 SOP 6 套與日常職場口語手機教材。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#FBF9F5",
-  "theme_color": "#0F4C81",
+  "background_color": "#F6F9F7",
+  "theme_color": "#0D6E6E",
   "lang": "zh-Hant",
   "icons": [
     { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

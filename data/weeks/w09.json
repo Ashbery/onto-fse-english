@@ -1,0 +1,98 @@
+{
+  "id": "w09",
+  "week": 9,
+  "phase": "階段三｜SOP、協作與出差",
+  "title": "客戶催機應對、高比例出差與日常旅遊生存口語",
+  "level": "A1+ 進階",
+  "estimatedMinutes": 16,
+  "oneLine": "設備工程師不只是面對機台，還要面對催機的客戶與跨縣市、跨國出差！這週練熟穩住客戶的務實溝通，以及搭機、住飯店、報帳的基本生活口語。",
+  "vocab": [
+    { "id": "v01", "en": "downtime", "syllables": "DOWN-taim", "mouthTip": "down + time，和 uptime（稼動時間）成對記憶。", "zh": "停機時間", "analogy": "晶圓廠每停機一小時損失都很驚人，所以客戶催機時要先同理他們對 downtime 的焦慮。", "exampleEn": "I understand the urgency of reducing tool downtime.", "exampleZh": "我理解降低機台停機時間的急迫性。", "gloss": [{ "en": "urgency", "zh": "急迫性" }, { "en": "reducing", "zh": "降低" }], "audioWord": "w09_v01_word", "audioEx": "w09_v01_ex" },
+    { "id": "v02", "en": "recovery plan", "syllables": "re-KU-ve-ree plan", "mouthTip": "recovery 重音在 KU，意思是「復機計畫」。", "zh": "復機計畫、修復進度表", "analogy": "不要只說「還在修」，給客戶清楚的 recovery plan 與下次更新時間點，他們就會安心很多。", "exampleEn": "Let me share our current status and recovery plan.", "exampleZh": "讓我分享目前的進度與復機計畫。", "gloss": [{ "en": "current status", "zh": "目前狀態" }], "audioWord": "w09_v02_word", "audioEx": "w09_v02_ex" },
+    { "id": "v03", "en": "update", "syllables": "UP-dayt", "mouthTip": "名詞重音在 UP，職場天天說「give you an update（跟您回報最新進度）」。", "zh": "進度更新、最新回報", "analogy": "主動定時回報（例如每 30 分鐘更新一次），勝過等客戶打電話來罵人。", "exampleEn": "I will give you an update in thirty minutes.", "exampleZh": "我三十分鐘後會向您更新最新進度。", "gloss": [{ "en": "in thirty minutes", "zh": "三十分鐘後" }], "audioWord": "w09_v03_word", "audioEx": "w09_v03_ex" },
+    { "id": "v04", "en": "priority", "syllables": "prai-O-ri-tee", "mouthTip": "重音在 O，唸「普來-歐-瑞-提」。", "zh": "優先順序、第一要務", "analogy": "安全永遠是 top priority（最高優先），但也能展現你重視產線進度。", "exampleEn": "Safety and verification remain our top priority.", "exampleZh": "安全與驗證始終是我們的最高優先。", "gloss": [{ "en": "remain", "zh": "維持／始終是" }], "audioWord": "w09_v04_word", "audioEx": "w09_v04_ex" },
+    { "id": "v05", "en": "overtime", "syllables": "O-ver-taim", "mouthTip": "over + time，裝機與趕驗收期偶爾會遇到配合加班或輪班。", "zh": "加班、超時工作", "analogy": "表態願意在關鍵期配合加班，同時強調遵守公司安全工時與交接紀律。", "exampleEn": "I can support overtime during critical installation milestones.", "exampleZh": "在關鍵裝機里程碑期間，我可以配合加班支援。", "gloss": [{ "en": "critical", "zh": "關鍵的" }, { "en": "milestones", "zh": "里程碑" }], "audioWord": "w09_v05_word", "audioEx": "w09_v05_ex" },
+    { "id": "v06", "en": "business trip", "syllables": "BIZ-nis trip", "mouthTip": "business 只有兩個音節！別唸成「比-西-尼-斯」，唸「BIZ-nis」。", "zh": "出差、商務差旅", "analogy": "外商 FSE 常赴日本、美國、新加坡、歐洲受訓或跨區支援裝機。", "exampleEn": "I am comfortable with frequent business trips and on-site support.", "exampleZh": "我能適應高頻率出差與現場支援。", "gloss": [{ "en": "comfortable with", "zh": "能適應／沒問題" }, { "en": "frequent", "zh": "頻繁的" }], "audioWord": "w09_v06_word", "audioEx": "w09_v06_ex" },
+    { "id": "v07", "en": "itinerary", "syllables": "ai-TI-ne-rair-ee", "mouthTip": "重音在 TI，指「機票＋飯店＋每日行程表」。", "zh": "行程表（出差機酒清單）", "analogy": "過海關或到飯店報到時，把電子 itinerary 存手機離線備查超好用。", "exampleEn": "Here is my travel itinerary and hotel booking.", "exampleZh": "這是我的差旅行程表和飯店訂房資料。", "gloss": [{ "en": "hotel booking", "zh": "飯店訂房" }], "audioWord": "w09_v07_word", "audioEx": "w09_v07_ex" },
+    { "id": "v08", "en": "check-in", "syllables": "CHEK-in", "mouthTip": "機場報到與飯店入住都叫 check-in；退房叫 check-out。", "zh": "辦理報到、飯店入住", "analogy": "出國受訓一下飛機就用得上的最高頻日常口語。", "exampleEn": "Hello, I would like to check in under my company reservation.", "exampleZh": "您好，我要用公司的訂房紀錄辦理入住。", "gloss": [{ "en": "reservation", "zh": "預約／訂房" }], "audioWord": "w09_v08_word", "audioEx": "w09_v08_ex" },
+    { "id": "v09", "en": "boarding", "syllables": "BOR-ding", "mouthTip": "重音在 BOR，boarding pass＝登機證，boarding gate＝登機門。", "zh": "登機", "analogy": "在機場找螢幕看 boarding gate 與 boarding time 就不怕搭錯班機。", "exampleEn": "Where is the boarding gate for this flight?", "exampleZh": "請問這班飛機的登機門在哪裡？", "gloss": [{ "en": "flight", "zh": "航班" }], "audioWord": "w09_v09_word", "audioEx": "w09_v09_ex" },
+    { "id": "v10", "en": "receipt", "syllables": "re-SEET", "mouthTip": "p 完全不發音！唸「瑞-席特」，出差報帳天天講。", "zh": "收據、發票（報帳憑證）", "analogy": "搭計程車、吃飯、住飯店結帳時一句「Could I get a receipt?」就能順利報公司帳。", "exampleEn": "Could I have a detailed receipt for company expenses?", "exampleZh": "請問可以給我一張詳細收據用來報公帳嗎？", "gloss": [{ "en": "detailed", "zh": "詳細的" }, { "en": "expenses", "zh": "費用／報支" }], "audioWord": "w09_v10_word", "audioEx": "w09_v10_ex" },
+    { "id": "v11", "en": "schedule", "syllables": "SKE-jool", "mouthTip": "美式發音開頭唸 SKE（司凱-就），指排程與班表。", "zh": "時程、排程表", "analogy": "on schedule＝準時照進度，behind schedule＝進度落後。", "exampleEn": "We are working closely with the customer to stay on schedule.", "exampleZh": "我們正與客戶密切合作以維持進度如期。", "gloss": [{ "en": "stay on schedule", "zh": "維持進度如期" }], "audioWord": "w09_v11_word", "audioEx": "w09_v11_ex" },
+    { "id": "v12", "en": "support", "syllables": "su-PORT", "mouthTip": "重音在第二音節 PORT，工程師最常用的溫暖專業動詞。", "zh": "支援、協助", "analogy": "無論支援裝機、輪班、出差或遠端協助，說 I can support... 就很道地。", "exampleEn": "I am ready to support customer sites across different regions.", "exampleZh": "我準備好支援不同地區的客戶廠區。", "gloss": [{ "en": "across", "zh": "跨／涵蓋" }, { "en": "regions", "zh": "地區" }], "audioWord": "w09_v12_word", "audioEx": "w09_v12_ex" }
+  ],
+  "frames": [
+    {
+      "id": "f01",
+      "pattern": "I understand [對方壓力]. Right now we are [目前動作], and I will update you [時間].",
+      "zh": "我理解 [對方壓力]。目前我們正在 [目前動作]，我會在 [時間] 向您回報。",
+      "whyItWorks": "三明治安撫客戶公式：先同理、講行動、給回報時間，瞬間降溫！",
+      "examples": [
+        { "en": "I understand the production pressure. Right now we are verifying calibration, and I will update you in thirty minutes.", "zh": "我理解產線壓力。我們現在正在驗證校正，三十分鐘後會向您回報。", "audioId": "w09_f01_e1" }
+      ]
+    },
+    {
+      "id": "f02",
+      "pattern": "Could I get [需要的東西], please? It is for [用途].",
+      "zh": "請問可以給我 [需要的東西] 嗎？這是用來 [用途] 的。",
+      "whyItWorks": "海外出差受訓生存萬用句：要收據、問路、換房卡、買飯全都能套！",
+      "examples": [
+        { "en": "Could I get a printed receipt, please? It is for my business trip expense report.", "zh": "請問可以給我紙本收據嗎？這是我出差報帳用的。", "audioId": "w09_f02_e1" }
+      ]
+    }
+  ],
+  "spoken": [
+    { "id": "s01", "situation": "過國外海關說明出差目的（零壓力短句）", "en": "I am here for a two-week technical training at our company headquarters.", "syllables": "ai am heer for a too-week TEK-ni-kul TRAY-ning at owr KUM-pa-nee HED-kwor-terz.", "zh": "我來這裡參加我們公司總部為期兩週的技術訓練。", "tip": "海外受訓過海關只要講清楚「來多久＋受訓／商務會議」就很順暢。", "audioId": "w09_s01" },
+    { "id": "s02", "situation": "餐廳點餐或買咖啡基本口語", "en": "Hi, I would like this set meal to go, please. Can I pay by credit card?", "syllables": "hai, ai wud laik this set meel too go, pleez. kan ai pay bai KRE-dit kard?", "zh": "嗨，我要這份套餐外帶，謝謝。請問可以刷信用卡嗎？", "tip": "for here（內用）／to go（外帶），學起來出國絕不餓肚子！", "audioId": "w09_s02" },
+    { "id": "s03", "situation": "客戶要求跳過檢查提早放機時的穩重回覆", "en": "I want to get your tool back quickly, too, so let us finish this final check to prevent repeat downtime.", "syllables": "ai wont too get yor tool bak KWIK-lee, too, so let us FI-nish this FAI-nul chek too pre-VENT re-PEET DOWN-taim.", "zh": "我也希望能盡快把機台交還給您，所以讓我們做完這項最終檢查，避免等等又重複停機。", "tip": "把「堅持驗證」翻譯成「幫你避免二次停機」，客戶最聽得進去！", "audioId": "w09_s03" }
+  ],
+  "quickCheck": [
+    {
+      "id": "q01",
+      "prompt": "客戶因機台停機焦急催你趕快放行，以下哪種說法最專業？",
+      "options": [
+        { "text": "先同理產線壓力，說明目前進度與必要驗證，並約定下次主動回報時間", "explain": "滿分！安撫情緒、守住品質底線、給出透明時程，三者兼顧。" },
+        { "text": "直接答應先跳過檢查讓機台跑片", "explain": "跳過驗證若導致批量報廢或再次停機，後果更嚴重。" },
+        { "text": "冷冷地說「這是規定，你等就是了」", "explain": "態度過硬會激化客戶情緒，FSE 要懂技術也要會溝通。" },
+        { "text": "關掉手機躲起來修完再說", "explain": "失聯會讓客戶端升級投訴，務必主動定時 update。" }
+      ],
+      "correct": 0,
+      "topicTag": "客戶溝通"
+    },
+    {
+      "id": "q02",
+      "prompt": "「receipt」的正確發音與出差用途是？",
+      "options": [
+        { "text": "唸「re-SEET（p 不發音）」，用來向飯店或計程車索取報帳收據", "explain": "答對了！記住 p 不發音，出國報帳天天用得到。" },
+        { "text": "唸「re-SEP-it」，指設備製程配方", "explain": "配方是 recipe（RE-si-pee），收據是 receipt（re-SEET），兩字長很像別搞混！" },
+        { "text": "指登機門編號", "explain": "登機門是 boarding gate。" },
+        { "text": "指機台驗收單", "explain": "驗收單是 acceptance sign-off sheet。" }
+      ],
+      "correct": 0,
+      "topicTag": "出差口語"
+    },
+    {
+      "id": "q03",
+      "prompt": "在國外買午餐想「外帶」並問能不能「刷卡」，怎麼說最自然？",
+      "options": [
+        { "text": "I would like this to go, please. Can I pay by credit card?", "explain": "超自然！簡短、有禮貌又零負擔。" },
+        { "text": "Take outside, money card?", "explain": "意思勉強猜得到，但加上 I would like... to go 會道地很多。" },
+        { "text": "Give me itinerary, please.", "explain": "itinerary 是差旅行程表，不是外帶。" },
+        { "text": "Do not release my lunch.", "explain": "release 是放行機台，點餐不用這句喔！" }
+      ],
+      "correct": 0,
+      "topicTag": "日常旅遊英文"
+    },
+    {
+      "id": "q04",
+      "prompt": "面試官問你是否能接受頻繁出差（frequent business trips），好的回答方向是？",
+      "options": [
+        { "text": "正面表明可配合區域或海外出差與受訓，並補充自己能照顧好工作紀律與行前準備", "explain": "完全正確！同時也記得先誠實評估自己的生活條件，切勿勉強亂承諾。" },
+        { "text": "說自己最討厭出門但為了薪水可以忍耐", "explain": "這樣會讓主管擔心入職不久就離職。" },
+        { "text": "反問公司會不會天天出差都不用休息", "explain": "可以禮貌詢問典型的出差比例與駐點模式，語氣保持正向專業。" },
+        { "text": "沉默不回答", "explain": "直接清楚表態最加分。" }
+      ],
+      "correct": 0,
+      "topicTag": "出差適應力"
+    }
+  ]
+}

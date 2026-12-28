@@ -1,0 +1,98 @@
+{
+  "id": "w04",
+  "week": 4,
+  "phase": "階段二｜設備專業英文",
+  "title": "新機裝機與客戶驗收全流程（Install → Accept）",
+  "level": "A1 建構",
+  "estimatedMinutes": 16,
+  "oneLine": "從機台進場（Move-in）、接電接氣、機構對位到系統初始化與客戶簽收，這 12 個詞就是全世界半導體設備裝機的共同語言。",
+  "vocab": [
+    { "id": "v01", "en": "site readiness", "syllables": "sait RE-dee-nes", "mouthTip": "site（現場）+ readiness（就緒狀態），裝機前第一步。", "zh": "廠務與現場就緒條件", "analogy": "機台進來前先查電源、氣壓、抽氣、空間與地板承重好了沒。", "exampleEn": "Before installation, we review the site readiness checklist.", "exampleZh": "裝機前我們會先核對廠務就緒檢查表。", "gloss": [{ "en": "review", "zh": "檢視核對" }, { "en": "checklist", "zh": "檢查表" }], "audioWord": "w04_v01_word", "audioEx": "w04_v01_ex" },
+    { "id": "v02", "en": "alignment", "syllables": "a-LAIN-ment", "mouthTip": "g 不發音！重音在 LAIN，像唸「阿-賴-門特」。", "zh": "對位、校準對齊", "analogy": "搬運手臂、載台與光路必須對準到微米級才不會撞片或量歪。", "exampleEn": "I check mechanical alignment during setup.", "exampleZh": "我在裝機時會檢查機構對位。", "gloss": [{ "en": "mechanical", "zh": "機構的" }], "audioWord": "w04_v02_word", "audioEx": "w04_v02_ex" },
+    { "id": "v03", "en": "pneumatic", "syllables": "nyoo-MA-tik", "mouthTip": "開頭 p 不發音！直接唸「紐-瑪-提克」。", "zh": "氣動的（空壓系統）", "analogy": "靠壓縮空氣驅動的氣缸、真空吸嘴與電磁閥系統。", "exampleEn": "We test both electrical and pneumatic connections.", "exampleZh": "我們同時測試電氣與氣動接線。", "gloss": [{ "en": "connections", "zh": "接線／接管" }], "audioWord": "w04_v03_word", "audioEx": "w04_v03_ex" },
+    { "id": "v04", "en": "initialization", "syllables": "i-ni-shu-li-ZAY-shun", "mouthTip": "重音在 ZAY，口語常簡稱 init（伊-尼特）。", "zh": "系統初始化（歸零回原點）", "analogy": "機台開機後所有馬達與手臂回到 Home 點確認就緒。", "exampleEn": "The system passed initialization without any alarms.", "exampleZh": "系統通過初始化且沒有任何警報。", "gloss": [{ "en": "passed", "zh": "通過了" }, { "en": "alarms", "zh": "警報" }], "audioWord": "w04_v04_word", "audioEx": "w04_v04_ex" },
+    { "id": "v05", "en": "subsystem", "syllables": "SUB-sis-tem", "mouthTip": "sub（子）+ system（系統），重音在 SUB。", "zh": "子系統（分區模組）", "analogy": "把整台大設備拆成搬運、光學、真空、電控等子系統逐一檢查。", "exampleEn": "We verify each subsystem one by one.", "exampleZh": "我們逐一驗證每一個子系統。", "gloss": [{ "en": "one by one", "zh": "逐一／一個接一個" }], "audioWord": "w04_v05_word", "audioEx": "w04_v05_ex" },
+    { "id": "v06", "en": "commissioning", "syllables": "ku-MI-shu-ning", "mouthTip": "重音在 MI，指裝好後的調機試運轉。", "zh": "調機、試車試運轉", "analogy": "設備接完線後的全面調校，讓它能照規格跑起來。", "exampleEn": "My role covers installation, commissioning, and qualification.", "exampleZh": "我的工作涵蓋裝機、調機與性能驗證。", "gloss": [{ "en": "covers", "zh": "涵蓋" }], "audioWord": "w04_v06_word", "audioEx": "w04_v06_ex" },
+    { "id": "v07", "en": "qualification", "syllables": "kwo-li-fi-KAY-shun", "mouthTip": "重音在 KAY，業界常簡稱 qual（誇爾）。", "zh": "性能驗證、資格認證", "analogy": "裝完機連續跑標準測試證明精度與穩定度過關的階段。", "exampleEn": "The tool must pass qualification before production ramp-up.", "exampleZh": "機台必須先通過性能驗證才能進入量產爬坡。", "gloss": [{ "en": "ramp-up", "zh": "量產爬坡" }], "audioWord": "w04_v07_word", "audioEx": "w04_v07_ex" },
+    { "id": "v08", "en": "specification", "syllables": "spe-si-fi-KAY-shun", "mouthTip": "重音在 KAY，現場常直接講 spec（斯佩克）。", "zh": "規格、技術標準", "analogy": "合約白紙黑字寫的精度、速度與良率要求。", "exampleEn": "We compare the test data with the customer specification.", "exampleZh": "我們把測試數據與客戶規格比對。", "gloss": [{ "en": "compare ... with", "zh": "把…與…比對" }], "audioWord": "w04_v08_word", "audioEx": "w04_v08_ex" },
+    { "id": "v09", "en": "criteria", "syllables": "krai-TEER-ee-a", "mouthTip": "重音在 TEER，複數形「多項標準」。", "zh": "驗收準則、判定標準", "analogy": "像及格線清單，每一項都過才算驗收通過。", "exampleEn": "I do not approve acceptance before all criteria are met.", "exampleZh": "在所有標準達成前，我不會簽核驗收。", "gloss": [{ "en": "approve", "zh": "簽核／核准" }], "audioWord": "w04_v09_word", "audioEx": "w04_v09_ex" },
+    { "id": "v10", "en": "open issue", "syllables": "O-pen I-shoo", "mouthTip": "open（未關閉的）+ issue（問題），專案追蹤必用詞。", "zh": "未結案問題、待處理項目", "analogy": "裝機清單裡還沒收尾的小缺陷或待補料項目。", "exampleEn": "I track all open issues and update the customer daily.", "exampleZh": "我會追蹤所有未結問題並每天向客戶更新進度。", "gloss": [{ "en": "track", "zh": "追蹤" }, { "en": "daily", "zh": "每天" }], "audioWord": "w04_v10_word", "audioEx": "w04_v10_ex" },
+    { "id": "v11", "en": "handover", "syllables": "HAND-o-ver", "mouthTip": "hand（交）+ over（過去），換班或交機必講。", "zh": "交接（輪班交接／裝機交付客服）", "analogy": "把目前狀態、做過什麼、下一步寫清楚交給下一班。", "exampleEn": "I prepare a clear handover for the next shift.", "exampleZh": "我會為下一班準備清楚的交接紀錄。", "gloss": [{ "en": "prepare", "zh": "準備" }, { "en": "next shift", "zh": "下一班" }], "audioWord": "w04_v11_word", "audioEx": "w04_v11_ex" },
+    { "id": "v12", "en": "ramp-up", "syllables": "RAMP-up", "mouthTip": "像爬斜坡一樣產能快速拉升，Ramp FSE 的字源就在這！", "zh": "量產爬坡、產能拉升", "analogy": "新廠或新產線密集裝機、衝產量的關鍵時期。", "exampleEn": "Our team supports installation and early production ramp-up.", "exampleZh": "我們團隊支援裝機與初期量產爬坡。", "gloss": [{ "en": "early production", "zh": "初期量產" }], "audioWord": "w04_v12_word", "audioEx": "w04_v12_ex" }
+  ],
+  "frames": [
+    {
+      "id": "f01",
+      "pattern": "I start by reviewing [A], then follow the procedure for [B], and finally verify [C].",
+      "zh": "我先檢視 [A]，接著依程序執行 [B]，最後驗證 [C]。",
+      "whyItWorks": "被問「新機裝機怎麼安排」時，一條三段句直接講完整個專案節奏。",
+      "examples": [
+        { "en": "I start by reviewing site readiness, then follow the procedure for setup, and finally verify customer acceptance.", "zh": "我先看廠務就緒條件，再依程序完成裝機，最後驗證客戶驗收。", "audioId": "w04_f01_e1" }
+      ]
+    },
+    {
+      "id": "f02",
+      "pattern": "The test result [met / did not meet] the specification for [項目].",
+      "zh": "測試結果 [符合／未符合] [項目] 的規格。",
+      "whyItWorks": "回報驗收成敗最客觀精準的工程句型。",
+      "examples": [
+        { "en": "The measurement met the specification for 3D package thickness.", "zh": "量測結果符合 3D 封裝厚度的規格。", "audioId": "w04_f02_e1" }
+      ]
+    }
+  ],
+  "spoken": [
+    { "id": "s01", "situation": "裝機進場前與廠務確認", "en": "Are the power, air supply, and network lines ready for installation?", "syllables": "ar the POW-er, air su-PLAI, and NET-werk lainz RE-dee for in-sta-LAY-shun?", "zh": "電源、氣源和網路線都準備好可以裝機了嗎？", "tip": "一句涵蓋裝機前三大必查條件。", "audioId": "w04_s01" },
+    { "id": "s02", "situation": "下班換班交接時", "en": "Here is my handover summary: we finished alignment, and calibration is next.", "syllables": "heer iz mai HAND-o-ver SU-ma-ree: wee FI-nisht a-LAIN-ment, and ka-li-BRAY-shun iz nekst.", "zh": "這是我的交接摘要：已完成機構對位，下一步做校正。", "tip": "「已完成＋下一步」兩段法是最清爽的交接英文。", "audioId": "w04_s02" },
+    { "id": "s03", "situation": "驗收有項目沒過時回報", "en": "One item failed acceptance. Let's reproduce it and check the root cause.", "syllables": "wun AI-tem fayld ak-SEP-tans. lets ree-pro-DOOS it and chek the root koz.", "zh": "有一個項目驗收未過。我們來重現問題並查根因。", "tip": "冷靜客觀，不慌張推卸。", "audioId": "w04_s03" }
+  ],
+  "quickCheck": [
+    {
+      "id": "q01",
+      "prompt": "英文單字「pneumatic（氣動的）」與「alignment（對位）」分別有哪個不發音字母？",
+      "options": [
+        { "text": "pneumatic 的開頭 p 不發音；alignment 的 g 不發音", "explain": "滿分！分別唸 nyoo-MA-tik 和 a-LAIN-ment。" },
+        { "text": "每個字母都要硬唸出來", "explain": "會聽起來很怪喔，記住這兩個靜音字母立刻發音像老手。" },
+        { "text": "pneumatic 的 n 不發音", "explain": "是開頭的 p 不發音，n 要唸。" },
+        { "text": "alignment 的 l 不發音", "explain": "l 要唸（LAIN），是 g 不發音。" }
+      ],
+      "correct": 0,
+      "topicTag": "工程發音地雷"
+    },
+    {
+      "id": "q02",
+      "prompt": "裝機專案裡「site readiness」是指什麼？",
+      "options": [
+        { "text": "客戶現場的電源、氣源、空間與安全條件是否準備就緒", "explain": "完全正確！進機前必查 site readiness。" },
+        { "text": "工程師訂好機票", "explain": "訂機票是 travel arrangement，site readiness 指廠務現場就緒。" },
+        { "text": "軟體介面配色", "explain": "不是，指機台安裝現場的廠務條件。" },
+        { "text": "驗收簽名完成", "explain": "那是 final acceptance sign-off。" }
+      ],
+      "correct": 0,
+      "topicTag": "裝機流程"
+    },
+    {
+      "id": "q03",
+      "prompt": "「Ramp FSE」裡的「ramp-up」在半導體業代表什麼？",
+      "options": [
+        { "text": "新廠或新產線密集裝機與量產爬坡衝刺期", "explain": "正確！所以 Ramp FSE 核心職責就是現場裝機、調機、驗證與支援初期量產。" },
+        { "text": "把舊機台報廢拆解", "explain": "相反，ramp-up 是拉升產能與導入新機。" },
+        { "text": "純粹在辦公室寫報表", "explain": "Ramp FSE 是高度現場實作與出差支援的角色。" },
+        { "text": "機台關機休眠", "explain": "不是，是產能爬坡拉升。" }
+      ],
+      "correct": 0,
+      "topicTag": "職位理解"
+    },
+    {
+      "id": "q04",
+      "prompt": "驗收測試時有一項指標未達標，工程師應怎麼做？",
+      "options": [
+        { "text": "先簽收再說，之後再慢慢修", "explain": "絕不可在未達驗收標準前簽核驗收。" },
+        { "text": "比對規格找出失敗項、重現問題蒐證並排改善與重測", "explain": "標準外商流程！符合規格且重測過關才能簽驗收。" },
+        { "text": "把誤差門檻改寬讓它假裝過關", "explain": "嚴禁擅自放寬客戶規格。" },
+        { "text": "不紀錄直接重開機交機", "explain": "未找出原因且未驗證穩定前不可放行。" }
+      ],
+      "correct": 1,
+      "topicTag": "驗收紀律"
+    }
+  ]
+}

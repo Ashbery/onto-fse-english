@@ -1,20 +1,22 @@
-# Onto FSE 零基礎英文實戰教材（Mobile-First PWA）
+# 半導體設備 FSE 英文實戰手冊（v3.0 完整手機網頁版）
 
-專為**英文零基礎（Pre-A1）成人**設計的半導體檢測量測設備 FSE（Onto Innovation 方向）專業英文、主管一面口說與英文 SOP 速讀手機網頁教材，支援 Android Chrome 與 iPhone Safari 瀏覽與離線加入主畫面。
+專為**幾乎零基礎（Pre-A1）成人**在 2–3 個月內快速融會貫通**半導體設備與製程控制產業（檢測、量測、微影、製程、自動化 FSE）專業英文、外商主管一面 32 題、英文 SOP 6 套速讀與日常職場口語**設計的開源互動教材 PWA。
 
-## 核心特色
-- **雙聲線本機 VoxCPM2 語音（48 kHz → 64 kbps -16 LUFS MP3）**：美式女老師教課與跟讀 ＋ 美式男主管模擬一面與 SOP 追問，支援 `0.75x / 0.85x / 1.0x` 不變調變速與循環跟讀。
-- **4 檔學習鷹架滑桿**：`全輔助` → `中英對照` → `遮中文` → `盲測`，同一份教材從第 1 天用到第 90 天。
-- **資料與引擎分離、隨時輕鬆更新教材**：所有課程、面試題、SOP 與閃卡皆存於 `data/*.json`，更新教材不影響手機端的學習進度、錯題本與個人案例筆記（保存於 `localStorage`）。
+- **手機／電腦直接瀏覽**：https://ashbery.github.io/onto-fse-english/
+- **設計規範文件**：[DESIGN.md](./DESIGN.md)
 
-## 如何更新教材並推送到手機
-1. 編輯或新增 `data/weeks/wNN.json`、`data/interview/*.json`、`data/sop/*.json` 或 `data/flashcards/*.json`，並在 `data/manifest.json` 調升 `version` 與 `releaseNotes`。
-2. 執行本機語音批次生成（自動只補生新增或改字的 MP3）：
-   ```powershell
-   & 'G:\AI\VoxCPM\.venv\Scripts\python.exe' scripts\generate_audio.py
-   ```
-3. 執行自動化品質閘門（檢查 JSON、所有音檔存在、測驗題無重複與正解合法）：
-   ```powershell
-   & 'G:\AI\VoxCPM\.venv\Scripts\python.exe' scripts\check_site.py
-   ```
-4. 同步更新 `sw.js` 中的 `CACHE_NAME` 版本號後 `git push`，GitHub Pages 約 1 分鐘內自動上線，手機重整即提示載入新版教材。
+## 教材內容總覽（v3.0）
+- **產業全景地圖**：4 大半導體設備領域（檢測／量測／微影製程／良率控制）、主要外商設備商參考（Onto、KLA、ASML、AMAT、Lam、TEL、Camtek 等）與 Fab／OSAT 縮寫表。
+- **12 週零基礎完整課程**：144 個核心專業與口語詞（附音節重音、發音嘴型、現場比喻與例句）、25 條萬用積木句骨、36 句日常／職場／出差口語、48 題附白話解析小測。
+- **144 詞全書即時速查**：中英文關鍵字搜尋＋週次篩選＋即時聽發音。
+- **外商一面 32 題三階演練（Q01–Q32）**：5 大分類、每題 Lv.1 救命／Lv.2 標準／Lv.3 完整三階切換、60 秒口說計時器、本機私人案例槽（僅存個人瀏覽器，不上傳）。
+- **英文 SOP 四框速讀實驗室（6 套模擬程序 A–F＋14 題現場追問）**。
+- **72 張科學閃卡（L1／L2／L3）＋自動錯題本**（SM-2 間隔重複演算法）。
+- **514 支本機雙聲線 VoxCPM2 教學語音**（美式女老師示範＋美式男主管提問，-16 LUFS 正規化，支援 0.75x / 0.85x / 1.0x 變速不變調與循環跟讀）。
+- **多使用者＋裝置識別＋書籤與上次進度自動接續**：支援同一裝置多位學習者獨立進度、3 種閱讀配色外觀與 JSON 匯出／匯入同步。
+
+## 模組化教材更新方式
+所有教材內容純以 JSON 模組維護於 `data/`：
+1. 編輯 `data/weeks/w01.json`–`w12.json`、`data/interview/all_32_questions.json`、`data/sop/all_6_sops.json` 或 `data/flashcards/all_cards.json`。
+2. 執行 `scripts/generate_audio.py` 增量補齊更新的雙聲線 MP3。
+3. 調升 `data/manifest.json` 與 `sw.js` 版本號，執行 `scripts/check_site.py` 驗證後推送 `main`，手機瀏覽器即自動提示更新並完整保留各使用者書籤與進度。

@@ -1,4 +1,5 @@
-"""Batch generate normalized 64kbps mono MP3 audio from data/*.json using local VoxCPM2 Golden Anchors."""
+"""Batch generate normalized 64kbps mono MP3 audio from v3.0 data/*.json using local VoxCPM2 Golden Anchors."""
+import argparse
 import hashlib
 import json
 import os
@@ -34,29 +35,47 @@ FFMPEG = "C:/Users/ashbe/AppData/Local/Microsoft/WinGet/Links/ffmpeg.exe"
 
 
 def spoken_clean(text: str) -> str:
-    """Normalize engineering abbreviations & numbers for natural American English TTS."""
-    t = text.strip()
+    """Normalize engineering abbreviations & numbers for crisp American English TTS (never emit '...')."""
+    t = text.strip().replace("...", ", ").replace("—", ", ")
     repl = [
         (r"\bR&D\b", "R and D"),
         (r"\bLOTO\b", "lockout tagout"),
         (r"\bESD\b", "E S D"),
         (r"\bPLC\b", "P L C"),
         (r"\bDVM\b", "D V M"),
+        (r"\bDMM\b", "D M M"),
+        (r"\bSOPs\b", "S O Ps"),
         (r"\bSOP\b", "S O P"),
+        (r"\bFSE\b", "F S E"),
+        (r"\bMTBA\b", "M T B A"),
+        (r"\bCDA\b", "C D A"),
+        (r"\bAOI\b", "A O I"),
+        (r"\bOCD\b", "O C D"),
+        (r"\bPCB\b", "P C B"),
+        (r"\bP/N\b", "part number"),
+        (r"\bAC\b", "A C"),
+        (r"\bDC\b", "D C"),
         (r"\b2D\b", "2 D"),
         (r"\b3D\b", "3 D"),
+        (r"\b24V\b", "twenty-four volts"),
+        (r"\b23\.5V\b", "twenty-three point five volts"),
+        (r"\b24\.5V\b", "twenty-four point five volts"),
+        (r"\b0V\b", "zero volts"),
         (r"\b0\.01\b", "zero point zero one"),
         (r"\b0\.5\b", "zero point five"),
+        (r"\b0\.6\b", "zero point six"),
         (r"\b0\.8\b", "zero point eight"),
         (r"\b0\.25\b", "zero point two five"),
         (r"\b99\.75\b", "ninety-nine point seven five"),
         (r"\b99\.7\b", "ninety-nine point seven"),
         (r"\b95\b", "ninety-five"),
         (r"\b99\b", "ninety-nine"),
+        (r"\bMPa\b", "megapascals"),
+        (r"N·m", "newton-meters"),
     ]
     for pat, sub in repl:
         t = re.sub(pat, sub, t)
-    return t
+    return re.sub(r"\s+", " ", t).strip()
 
 
 def fill_slots(text: str, slots: list) -> str:
@@ -67,63 +86,85 @@ def fill_slots(text: str, slots: list) -> str:
 
 
 def collect_clips() -> list[tuple[str, str, str]]:
-    """Return list of (audio_id, voice_key, spoken_text)."""
+    """Collect every (audio_id, voice_key, spoken_text) referenced by manifest.json."""
+    manifest = json.loads((DATA_DIR / "manifest.json").read_text(encoding="utf-8"))
     clips: dict[str, tuple[str, str]] = {}
 
-    # 1. Weeks
-    for wf in sorted((DATA_DIR / "weeks").glob("*.json")):
-        w = json.loads(wf.read_text(encoding="utf-8"))
-        for o in w.get("ontoMap", []):
-            clips[o["audioId"]] = ("teacher_f", spoken_clean(o["spokenEn"]))
+    # 1. Industry Map
+    ind_file = PROJ / manifest["modules"]["industry"]
+    if ind_file.exists():
+        ind = json.loads(ind_file.read_text(encoding="utf-8"))
+        for dom in ind.get("domains", []):
+            clips[dom["audioId"]] = ("teacher_f", spoken_clean(dom["spokenEn"]))
+
+    # 2. All 12 Weeks (vocab word + example, frames, spoken)
+    for wmeta in manifest["modules"]["weeks"]:
+        if not wmeta.get("ready"):
+            continue
+        w = json.loads((PROJ / wmeta["file"]).read_text(encoding="utf-8"))
         for v in w.get("vocab", []):
-            # Single-word drill: say the word clearly twice with a crisp pause so zero-beginners hear it clearly!
-            word = v["en"].strip()
+            word = spoken_clean(v["en"])
             cap = word[0].upper() + word[1:]
             clips[v["audioWord"]] = ("teacher_f", f"{cap}. {cap}.")
             clips[v["audioEx"]] = ("teacher_f", spoken_clean(v["exampleEn"]))
         for f in w.get("frames", []):
             for ex in f.get("examples", []):
                 clips[ex["audioId"]] = ("teacher_f", spoken_clean(ex["en"]))
+        for s in w.get("spoken", []):
+            clips[s["audioId"]] = ("teacher_f", spoken_clean(s["en"]))
         for r in w.get("rescuePhrases", []):
             clips[r["audioId"]] = ("teacher_f", spoken_clean(r["en"]))
 
-    # 2. Interview (Male Interviewer asks questions, Female Teacher models Lv1/Lv2/Lv3 answers)
-    for ivf in sorted((DATA_DIR / "interview").glob("*.json")):
-        iv = json.loads(ivf.read_text(encoding="utf-8"))
-        for q in iv.get("questions", []):
-            clips[q["questionAudio"]] = ("interviewer_m", spoken_clean(q["questionEn"]))
-            slots = q.get("customSlots", [])
-            for lv in q.get("levels", []):
-                filled = fill_slots(lv["en"], slots)
-                clips[lv["audio"]] = ("teacher_f", spoken_clean(filled))
+    # 3. Interview (Male Interviewer asks Q01-Q32, Female Teacher models Lv1/Lv2/Lv3)
+    iv = json.loads((PROJ / manifest["modules"]["interview"]).read_text(encoding="utf-8"))
+    for q in iv.get("questions", []):
+        clips[q["questionAudio"]] = ("interviewer_m", spoken_clean(q["questionEn"]))
+        slots = q.get("customSlots", [])
+        for lv in q.get("levels", []):
+            filled = fill_slots(lv["en"], slots)
+            clips[lv["audio"]] = ("teacher_f", spoken_clean(filled))
 
-    # 3. SOP (Male Interviewer asks follow-ups, Female Teacher models answers)
-    for sf_path in sorted((DATA_DIR / "sop").glob("*.json")):
-        sd = json.loads(sf_path.read_text(encoding="utf-8"))
-        for proc in sd.get("procedures", []):
-            for fu in proc.get("followUps", []):
-                clips[fu["qAudio"]] = ("interviewer_m", spoken_clean(fu["qEn"]))
-                clips[fu["aAudio"]] = ("teacher_f", spoken_clean(fu["aEn"]))
+    # 4. SOP 6 Labs (Male Interviewer asks follow-ups, Female Teacher answers)
+    sd = json.loads((PROJ / manifest["modules"]["sop"]).read_text(encoding="utf-8"))
+    for proc in sd.get("procedures", []):
+        for fu in proc.get("followUps", []):
+            clips[fu["qAudio"]] = ("interviewer_m", spoken_clean(fu["qEn"]))
+            clips[fu["aAudio"]] = ("teacher_f", spoken_clean(fu["aEn"]))
 
     return [(aid, vkey, txt) for aid, (vkey, txt) in sorted(clips.items())]
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry-run", action="store_true", help="Count clips without running GPU inference")
+    parser.add_argument("--steps", type=int, default=10, help="VoxCPM2 inference_timesteps (official default 10)")
+    parser.add_argument("--prune", action="store_true", help="Remove orphaned MP3s no longer referenced by v3.0")
+    args = parser.parse_args()
+
     anchors = json.loads((ANCHOR_DIR / "anchors.json").read_text(encoding="utf-8"))
     cache = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else {}
     clips = collect_clips()
+    valid_ids = {aid for aid, _, _ in clips}
 
     todo = []
     for aid, vkey, txt in clips:
         h = hashlib.sha256(f"{vkey}|{anchors[vkey]['wav']}|{txt}".encode("utf-8")).hexdigest()[:16]
         mp3_path = MP3_DIR / f"{aid}.mp3"
-        if mp3_path.exists() and cache.get(aid) == h and mp3_path.stat().st_size > 1000:
+        if mp3_path.exists() and cache.get(aid) == h and mp3_path.stat().st_size > 1500:
             continue
         todo.append((aid, vkey, txt, h))
 
-    print(f"Total clips: {len(clips)} | To generate: {len(todo)}")
-    if not todo:
-        print("All audio clips up to date.")
+    orphans = [p for p in MP3_DIR.glob("*.mp3") if p.stem not in valid_ids]
+    print(f"Total clips: {len(clips)} | Cached OK: {len(clips) - len(todo)} | To generate: {len(todo)} | Orphans: {len(orphans)}", flush=True)
+
+    if args.prune and orphans:
+        for p in orphans:
+            p.unlink(missing_ok=True)
+            cache.pop(p.stem, None)
+        STATE_FILE.write_text(json.dumps(cache, indent=2) + "\n", encoding="utf-8")
+        print(f"Pruned {len(orphans)} orphaned MP3s.", flush=True)
+
+    if args.dry_run or not todo:
         return
 
     from voxcpm import VoxCPM
@@ -135,20 +176,21 @@ def main():
         optimize=False,
         device="cuda",
     )
-    print(f"Loaded VoxCPM2 in {time.perf_counter() - t0:.2f}s")
+    print(f"Loaded VoxCPM2 in {time.perf_counter() - t0:.2f}s (steps={args.steps})", flush=True)
     sr = model.tts_model.sample_rate
+    t_batch = time.perf_counter()
 
     for idx, (aid, vkey, txt, h) in enumerate(todo, 1):
         anc = anchors[vkey]
         t1 = time.perf_counter()
-        seed = (anc["seed"] + int(h[:6], 16) % 10000)
+        seed = anc["seed"] + int(h[:6], 16) % 10000
         wav = model.generate(
             text=txt,
             prompt_wav_path=anc["wav"],
             prompt_text=anc["transcript"].rstrip() + " ",
             reference_wav_path=anc["wav"],
             cfg_value=1.85,
-            inference_timesteps=15,
+            inference_timesteps=args.steps,
             normalize=False,
             denoise=False,
             retry_badcase=True,
@@ -169,10 +211,13 @@ def main():
         kb = mp3_path.stat().st_size / 1024
         cache[aid] = h
         STATE_FILE.write_text(json.dumps(cache, indent=2) + "\n", encoding="utf-8")
-        print(f"[{idx:02d}/{len(todo):02d}] {aid:22s} ({vkey:13s}) | {dur:5.2f}s | {kb:5.1f}KB | gen={time.perf_counter()-t1:.1f}s")
+        if idx % 10 == 0 or idx <= 5 or idx == len(todo):
+            elapsed = time.perf_counter() - t_batch
+            eta = (elapsed / idx) * (len(todo) - idx)
+            print(f"[{idx:03d}/{len(todo):03d}] {aid:18s} ({vkey:13s}) | {dur:4.1f}s | {kb:5.1f}KB | gen={time.perf_counter()-t1:.1f}s | ETA={eta/60:.1f}m", flush=True)
 
     total_kb = sum(p.stat().st_size for p in MP3_DIR.glob("*.mp3")) / 1024
-    print(f"DONE: {len(clips)} MP3 clips total ({total_kb/1024:.2f} MB)")
+    print(f"DONE: {len(clips)} MP3 clips total ({total_kb/1024:.2f} MB) in {(time.perf_counter()-t_batch)/60:.1f} min", flush=True)
 
 
 if __name__ == "__main__":
