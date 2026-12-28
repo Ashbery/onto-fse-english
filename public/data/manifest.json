@@ -1,11 +1,11 @@
 {
   "schemaVersion": 3,
-  "version": "5.0.0",
+  "version": "5.1.0",
   "updatedAt": "2026-12-29",
-  "title": "半導體設備 FSE 英文實戰手冊",
+  "title": "半導體設備英文手冊",
   "shortTitle": "FSE 英文手冊",
-  "subtitle": "零基礎 12 週全能版｜300 核心詞庫 × 發音音節 × 記單字法 × 8 套圖解文法 × 辦公室溝通 × 一面 32 題 × 6 套 SOP",
-  "releaseNotes": "v5.0 全面淘汰手刻原生 CSS 與手繪醜 SVG！正式以 React 19 + Vite 6 + Tailwind v4 + shadcn/ui + Magic UI + Motion Primitives + React Bits + Motion 物理彈簧動效 + Vaul 原生底抽屜 + Sonner 吐司 + Lucide 專業圖示 + Canvas Confetti + 4 張實繪 3D 工作室級設備與辦公插圖徹底重建，並嚴格遵照 emilkowalski/skills 動效與行動端手感規範。",
+  "subtitle": "300 常用詞、發音與音節、記單字方法、8 個常用句型、辦公室溝通、面試 32 題與 6 份 SOP",
+  "releaseNotes": "v5.1 全面去 AI 味：精簡主介面拿掉多餘 3D 宣傳圖、流光邊框、星星圖示、歸零數字看板與口號文案，改為乾淨分組目錄與平實白話介面，保留全部開源互動動效與 4 張實景看圖認字插圖。",
   "voices": {
     "teacher_f": {
       "label": "美式女老師",

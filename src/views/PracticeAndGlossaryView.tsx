@@ -6,8 +6,8 @@ import {
   RefreshCw,
   RotateCw,
   Search,
-  Sparkles,
   Trash2,
+  Zap,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { toast } from 'sonner';
@@ -201,16 +201,16 @@ export function PracticeView({
         </Button>
       </div>
 
-      <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">互動練習與看圖點字中心</h1>
+      <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">練習與看圖認字</h1>
 
       <SegmentedTabs
         layoutGroup="practice-main-tab"
         value={tab}
         onChange={(t) => onGo(`#/practice/${t}`)}
         items={[
-          { id: 'pictures', label: '看圖點字' },
-          { id: 'match', label: '配對遊戲' },
-          { id: 'listen', label: '聽音辨詞' },
+          { id: 'pictures', label: '看圖認字' },
+          { id: 'match', label: '詞彙配對' },
+          { id: 'listen', label: '聽音選字' },
           { id: 'cards', label: '72 閃卡' },
         ]}
       />
@@ -281,8 +281,8 @@ export function PracticeView({
               {matchState.matchedIds.length === 6 ? (
                 <div className="flex flex-col gap-3 py-2">
                   <AlertBox tone="ok">
-                    <strong className="font-semibold text-[var(--ok)]">全部消滅！</strong>共花{' '}
-                    <strong>{matchState.finishedSec} 秒</strong>、嘗試 {matchState.moves} 次。
+                    <strong className="font-semibold text-[var(--ok)]">完成。</strong>共花{' '}
+                    <strong>{matchState.finishedSec} 秒</strong>，點擊 {matchState.moves} 次。
                   </AlertBox>
                   <Button
                     type="button"
@@ -290,8 +290,8 @@ export function PracticeView({
                     size="lg"
                     onClick={() => setMatchState(buildMatchRound(data.all300, matchState.cat))}
                   >
-                    <Sparkles className="size-4" />
-                    <span>再玩一局（隨機新詞）</span>
+                    <RefreshCw className="size-4" />
+                    <span>再來一局</span>
                   </Button>
                 </div>
               ) : (
@@ -490,7 +490,7 @@ export function PracticeView({
                   </div>
                   <Button type="button" variant="primary" size="lg" onClick={() => setFcFlipped(true)}>
                     <RotateCw className="size-4" />
-                    <span>3D 翻轉看答案</span>
+                    <span>看答案</span>
                   </Button>
                 </Card>
 
@@ -637,15 +637,15 @@ export function GlossaryView({
           <span>主頁</span>
         </Button>
         <Button type="button" variant="soft" size="sm" onClick={() => onGo('#/practice/match')}>
-          <Sparkles className="size-4" />
-          <span>配對練詞</span>
+          <Zap className="size-4" />
+          <span>配對練習</span>
         </Button>
       </div>
 
       <div>
-        <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">300 核心詞全書總庫</h1>
+        <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">300 常用詞表</h1>
         <p className="mt-1 mb-0 text-[13.5px] text-[var(--ink-2)]">
-          涵蓋半導體製程、光學機電、辦公室、會議郵件與海外出差，點字展開例句與記憶法。
+          涵蓋製程、光學機電、辦公室、會議郵件與出差，點字展開例句與記憶法。
         </p>
       </div>
 

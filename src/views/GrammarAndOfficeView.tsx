@@ -76,7 +76,7 @@ export function GrammarView({
       if (next.every((v, i) => v === i)) {
         celebrateWin();
         audioEngine.play(lesson.builder.audioId, lesson.builder.tokens.join(' '), false);
-        toast.success('拼對了！句型結構完全正確');
+        toast.success('答對了');
       } else {
         setShakeCount((c) => c + 1);
       }
@@ -154,10 +154,10 @@ export function GrammarView({
       <ClickSpark sparkColor={['#0D7377', '#2DD4BF', '#15803D']} sparkSize={11} sparkRadius={22} sparkCount={8}>
         <Card className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-2">
-            <Badge variant="ok">
-              <Puzzle className="size-3.5" />
-              <span>互動積木造句</span>
-            </Badge>
+            <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--ink)]">
+              <Puzzle className="size-4 text-[var(--accent)]" />
+              <span>排排看造句</span>
+            </span>
             <Button type="button" variant="secondary" size="sm" onClick={() => setPicked([])}>
               <RotateCcw className="size-3.5" />
               <span>重排</span>
@@ -180,7 +180,7 @@ export function GrammarView({
             )}
           >
             {picked.length === 0 ? (
-              <span className="text-[13px] text-[var(--ink-3)]">依序點下方詞塊，積木會自動飛入拼句…</span>
+              <span className="text-[13px] text-[var(--ink-3)]">依序點下方單字排成完整句子</span>
             ) : (
               picked.map((tidx) => (
                 <motion.button
@@ -232,14 +232,14 @@ export function GrammarView({
 
           {isSolved && (
             <AlertBox tone="ok">
-              <strong className="font-semibold text-[var(--ok)]">拼對了！</strong>
-              這句結構完全正確，跟著女老師唸一遍：
+              <strong className="font-semibold text-[var(--ok)]">答對了。</strong>
+              點下方聽完整句子：
               <AudioBar
                 audioId={lesson.builder.audioId}
                 fallbackText={lesson.builder.tokens.join(' ')}
                 showLoop={false}
                 compact
-                label="聽完整正確句"
+                label="聽完整句子"
               />
             </AlertBox>
           )}

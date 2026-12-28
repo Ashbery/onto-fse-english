@@ -1,4 +1,4 @@
-const CACHE_NAME = 'onto-fse-textbook-v5.0.0';
+const CACHE_NAME = 'onto-fse-textbook-v5.1.0';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

@@ -32,9 +32,9 @@ export function CatalogView({
       </div>
 
       <div>
-        <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">12 週主線課程館</h1>
+        <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">12 週課程</h1>
         <p className="mt-1 mb-0 text-[13.5px] text-[var(--ink-2)]">
-          按 4 階段分頁閱讀，每週拆成 12 詞、句骨、口語與 4 題小測。
+          分 4 階段，每週含 12 個單字、常用句型、口語與 4 題測驗。
         </p>
       </div>
 
@@ -164,10 +164,9 @@ export function IndustryView({
         >
           <Card className="border-[var(--accent-border)]">
             <div className="flex items-center justify-between gap-2">
-              <Badge variant="accent">站點詳解</Badge>
-              <span className="font-mono text-[12px] font-semibold text-[var(--accent)]">{activeDom.syllables}</span>
+              <h2 className="m-0 text-[17px] font-semibold text-[var(--ink)]">{activeDom.category}</h2>
+              <span className="shrink-0 font-mono text-[12px] font-semibold text-[var(--accent)]">{activeDom.syllables}</span>
             </div>
-            <h2 className="mt-2 mb-1 text-[17px] font-semibold text-[var(--ink)]">{activeDom.category}</h2>
             <div className="text-[12.5px] text-[var(--ink-3)]">{activeDom.examples}</div>
             <p className="mt-2.5 mb-0 text-[14px] leading-relaxed text-[var(--ink)]">{activeDom.zh}</p>
             <div className="mt-2.5 rounded-xl bg-[var(--surface-tint)] px-3.5 py-2.5 text-[13.5px] text-[var(--ink-2)]">

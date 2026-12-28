@@ -5,6 +5,7 @@ import {
   BookOpen,
   Brain,
   FileCheck2,
+  Headphones,
   Home,
   Image as ImageIcon,
   Layers,
@@ -12,7 +13,6 @@ import {
   Mic,
   Puzzle,
   Search,
-  Sparkles,
   Volume2,
   Zap,
 } from 'lucide-react';
@@ -295,8 +295,8 @@ export default function App() {
         const pct = getChapterPct(getActiveProfile(next).data, 'phonics', 3);
         next = recordLastRead(next, {
           route: `#/phonics/${r.sub || 'syllables'}`,
-          title: '發音與音節特訓館',
-          subtitle: '拆音節拍點・26 字母・8 大雷區',
+          title: '發音與音節',
+          subtitle: '26 字母發音、拆音節、常見唸錯字',
           progressPct: pct,
         });
       } else if (r.view === 'memory') {
@@ -304,8 +304,8 @@ export default function App() {
         const pct = getChapterPct(getActiveProfile(next).data, 'memory', 3);
         next = recordLastRead(next, {
           route: `#/memory/${r.sub || 'methods'}`,
-          title: '科學記單字教學館',
-          subtitle: '4 大記憶法・16 字根積木・12 組反義詞',
+          title: '記單字方法',
+          subtitle: '16 組字根字首、12 組反義詞',
           progressPct: pct,
         });
       } else if (r.view === 'grammar') {
@@ -315,7 +315,7 @@ export default function App() {
         const pct = getChapterPct(getActiveProfile(next).data, 'grammar', data.grammar.lessons.length);
         next = recordLastRead(next, {
           route: `#/grammar/${idx}`,
-          title: `圖解文法｜${l.short}`,
+          title: `常用句型｜${l.short}`,
           subtitle: l.title,
           progressPct: pct,
         });
@@ -324,8 +324,8 @@ export default function App() {
         const pct = getChapterPct(getActiveProfile(next).data, 'office', 4);
         next = recordLastRead(next, {
           route: r.sub === 'emails' ? '#/office/emails' : `#/office/${r.sub}/${r.idx}`,
-          title: '辦公室與日常溝通館',
-          subtitle: '辦公室・視訊會議・英文信件・生活出差',
+          title: '辦公室與日常英文',
+          subtitle: '日常對話、視訊會議、英文信、出差',
           progressPct: pct,
         });
       } else if (r.view === 'week') {
@@ -465,31 +465,31 @@ export default function App() {
 
   const sidebarGroups = [
     {
-      label: '基礎功四大專館',
+      label: '基礎',
       items: [
-        { hash: '#/phonics/syllables', label: '發音與音節特訓', icon: Volume2, active: route.view === 'phonics' },
-        { hash: '#/memory/methods', label: '科學記單字法', icon: Brain, active: route.view === 'memory' },
-        { hash: '#/grammar/0', label: '8 套圖解文法', icon: Puzzle, active: route.view === 'grammar' },
-        { hash: '#/office/office/0', label: '辦公室與生活口語', icon: Mail, active: route.view === 'office' },
+        { hash: '#/phonics/syllables', label: '發音與音節', icon: Volume2, active: route.view === 'phonics' },
+        { hash: '#/memory/methods', label: '記單字方法', icon: Brain, active: route.view === 'memory' },
+        { hash: '#/grammar/0', label: '常用句型', icon: Puzzle, active: route.view === 'grammar' },
+        { hash: '#/office/office/0', label: '辦公室與出差', icon: Mail, active: route.view === 'office' },
       ],
     },
     {
-      label: '詞庫與互動練習',
+      label: '詞庫與練習',
       items: [
-        { hash: '#/glossary', label: '300 核心詞總庫', icon: Search, active: route.view === 'glossary' },
-        { hash: '#/practice/pictures', label: '3D 看圖點字實驗室', icon: ImageIcon, active: route.view === 'practice' && route.sub === 'pictures' },
-        { hash: '#/practice/match', label: '配對消消樂遊戲', icon: Zap, active: route.view === 'practice' && route.sub === 'match' },
-        { hash: '#/practice/listen', label: '聽音辨詞挑戰', icon: Sparkles, active: route.view === 'practice' && route.sub === 'listen' },
-        { hash: '#/practice/cards', label: '72 張 3D 閃卡', icon: Layers, active: route.view === 'practice' && route.sub === 'cards' },
+        { hash: '#/glossary', label: '300 常用詞表', icon: Search, active: route.view === 'glossary' },
+        { hash: '#/practice/pictures', label: '看圖認字', icon: ImageIcon, active: route.view === 'practice' && route.sub === 'pictures' },
+        { hash: '#/practice/match', label: '詞彙配對', icon: Zap, active: route.view === 'practice' && route.sub === 'match' },
+        { hash: '#/practice/listen', label: '聽音選字', icon: Headphones, active: route.view === 'practice' && route.sub === 'listen' },
+        { hash: '#/practice/cards', label: '72 張閃卡', icon: Layers, active: route.view === 'practice' && route.sub === 'cards' },
       ],
     },
     {
-      label: '12 週與面試實戰',
+      label: '課程與面試',
       items: [
-        { hash: '#/industry', label: '半導體產業地圖', icon: Layers, active: route.view === 'industry' },
-        { hash: '#/catalog', label: '12 週主線課程', icon: BookOpen, active: route.view === 'catalog' || route.view === 'week' },
-        { hash: '#/interview/0', label: '外商一面 32 題', icon: Mic, active: route.view === 'interview' },
-        { hash: '#/sop/0', label: '英文 SOP 6 套', icon: FileCheck2, active: route.view === 'sop' },
+        { hash: '#/industry', label: '半導體產業概念', icon: Layers, active: route.view === 'industry' },
+        { hash: '#/catalog', label: '12 週課程', icon: BookOpen, active: route.view === 'catalog' || route.view === 'week' },
+        { hash: '#/interview/0', label: '面試 32 題', icon: Mic, active: route.view === 'interview' },
+        { hash: '#/sop/0', label: '英文 SOP 6 份', icon: FileCheck2, active: route.view === 'sop' },
       ],
     },
   ];
@@ -578,7 +578,7 @@ export default function App() {
           </nav>
 
           <div className="border-t border-[var(--border)] px-4 py-3 font-mono text-[11.5px] text-[var(--ink-3)]">
-            v{data?.manifest.version || '5.0.0'} · 882 雙聲線音檔
+            v{data?.manifest.version || '5.1.0'} · 882 段語音
           </div>
         </aside>
 
@@ -593,8 +593,8 @@ export default function App() {
                   onClick={() => go('#/home')}
                   className="flex items-center gap-2 min-w-0 cursor-pointer"
                 >
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-ink)] shadow-xs">
-                    <Sparkles className="size-4" />
+                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-ink)]">
+                    <BookOpen className="size-4" />
                   </span>
                   <span className="truncate text-[15px] font-semibold text-[var(--ink)]">FSE 英文手冊</span>
                 </button>
@@ -716,7 +716,7 @@ export default function App() {
                       initialTab={route.sub}
                       bookmarked={isBookmarked(pdata, 'ch_phonics')}
                       onToggleBookmark={() =>
-                        handleToggleBookmark('ch_phonics', '#/phonics/syllables', '發音與音節特訓館', '基礎特訓')
+                        handleToggleBookmark('ch_phonics', '#/phonics/syllables', '發音與音節', '基礎')
                       }
                       onGo={go}
                     />
@@ -727,7 +727,7 @@ export default function App() {
                       initialTab={route.sub}
                       bookmarked={isBookmarked(pdata, 'ch_memory')}
                       onToggleBookmark={() =>
-                        handleToggleBookmark('ch_memory', '#/memory/methods', '科學記單字教學館', '記憶方法')
+                        handleToggleBookmark('ch_memory', '#/memory/methods', '記單字方法', '基礎')
                       }
                       onGo={go}
                     />
@@ -740,7 +740,7 @@ export default function App() {
                       bookmarked={isBookmarked(pdata, `gram_${route.idx}`)}
                       onToggleBookmark={() => {
                         const l = data.grammar.lessons[Math.min(route.idx, data.grammar.lessons.length - 1)];
-                        handleToggleBookmark(`gram_${route.idx}`, `#/grammar/${route.idx}`, `圖解文法：${l.short}`, '圖解文法');
+                        handleToggleBookmark(`gram_${route.idx}`, `#/grammar/${route.idx}`, `常用句型：${l.short}`, '基礎');
                       }}
                       onGo={go}
                     />
@@ -753,7 +753,7 @@ export default function App() {
                       scaffold={pdata.scaffold}
                       bookmarked={isBookmarked(pdata, `off_${route.sub}`)}
                       onToggleBookmark={() =>
-                        handleToggleBookmark(`off_${route.sub}`, `#/office/${route.sub}`, '辦公室與日常溝通館', '職場口語')
+                        handleToggleBookmark(`off_${route.sub}`, `#/office/${route.sub}`, '辦公室與日常英文', '基礎')
                       }
                       onGo={go}
                     />
@@ -871,9 +871,9 @@ export default function App() {
         {(
           [
             { id: 'home', hash: '#/home', label: '主頁', icon: Home, badge: 0 },
-            { id: 'learn', hash: '#/catalog', label: '課程館', icon: BookOpen, badge: 0 },
-            { id: 'practice', hash: '#/practice/pictures', label: '互動練', icon: Zap, badge: dueCount },
-            { id: 'interview', hash: '#/interview/0', label: '面試SOP', icon: Mic, badge: 0 },
+            { id: 'learn', hash: '#/catalog', label: '課程', icon: BookOpen, badge: 0 },
+            { id: 'practice', hash: '#/practice/pictures', label: '練習', icon: Zap, badge: dueCount },
+            { id: 'interview', hash: '#/interview/0', label: '面試', icon: Mic, badge: 0 },
           ] as const
         ).map((tab) => {
           const Icon = tab.icon;

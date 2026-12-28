@@ -32,9 +32,9 @@ export function ProfileDrawer({
   }, [active.id, active.name]);
 
   const looks: { id: LookId; name: string; desc: string; icon: React.ReactNode; swatch: string }[] = [
-    { id: 'field', name: '無塵室白', desc: '高清晰青白', icon: <Sun className="size-4" />, swatch: '#0D7377' },
-    { id: 'paper', name: '護眼紙本', desc: '溫潤低反光', icon: <BookOpen className="size-4" />, swatch: '#B85D14' },
-    { id: 'night', name: '深夜暗色', desc: 'AAA 低眩光', icon: <Moon className="size-4" />, swatch: '#2DD4BF' },
+    { id: 'field', name: '淺白', desc: '標準淺色', icon: <Sun className="size-4" />, swatch: '#0D7377' },
+    { id: 'paper', name: '米紙', desc: '暖色低反光', icon: <BookOpen className="size-4" />, swatch: '#B85D14' },
+    { id: 'night', name: '深色', desc: '夜間閱讀', icon: <Moon className="size-4" />, swatch: '#2DD4BF' },
   ];
 
   return (

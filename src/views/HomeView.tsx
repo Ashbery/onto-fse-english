@@ -4,33 +4,26 @@ import {
   Bookmark,
   BookOpen,
   Brain,
+  ChevronRight,
   Image as ImageIcon,
+  Layers,
   Mail,
   Mic,
-  MonitorSmartphone,
   Puzzle,
   Search,
-  Sparkles,
   Volume2,
+  Zap,
 } from 'lucide-react';
-import { motion } from 'motion/react';
-import { BlurFade } from '@/components/magicui/blur-fade';
-import { BorderBeam } from '@/components/magicui/border-beam';
-import { NumberTicker } from '@/components/magicui/number-ticker';
-import { ShimmerButton } from '@/components/magicui/shimmer-button';
-import { AnimatedCircularProgressBar } from '@/components/magicui/animated-circular-progress-bar';
-import { Badge, Button, Card, ProgressBar } from '@/components/ui/primitives';
+import { Button, Card, ProgressBar } from '@/components/ui/primitives';
 import { cn } from '@/lib/utils';
-import { formatRelativeTime, getDueCards, getStreakDays } from '@/lib/profiles';
+import { formatRelativeTime, getDueCards } from '@/lib/profiles';
 import type { AllCurriculumData, ProfileRecord, ProfileStore } from '@/lib/types';
 
 export function HomeView({
   data,
-  store,
   profile,
   overallPct,
   onGo,
-  onOpenProfile,
   onRemoveBookmark,
 }: {
   data: AllCurriculumData;
@@ -46,236 +39,117 @@ export function HomeView({
   const bms = d.bookmarks || [];
   const due = getDueCards(d, data.flashcards.cards).length;
   const mistakes = Object.keys(d.mistakes || {}).length;
-  const streak = getStreakDays(d);
 
-  const tiles = [
+  const sections = [
     {
-      route: '#/practice/pictures',
-      icon: ImageIcon,
-      tone: 'bg-[var(--warm-soft)] text-[var(--warm)] border-[var(--warm-border)]',
-      title: '看圖點字與遊戲',
-      desc: '3 張 3D 實景圖・配對・聽音',
-      meta: '互動推薦',
+      heading: '基礎',
+      rows: [
+        { route: '#/phonics/syllables', icon: Volume2, title: '發音與音節', desc: '26 字母、拆音節、常見唸錯字', meta: '3 單元' },
+        { route: '#/memory/methods', icon: Brain, title: '記單字方法', desc: '字根字首拆字、成對反義詞', meta: '16 字根' },
+        { route: '#/grammar/0', icon: Puzzle, title: '常用句型', desc: '8 個基本句型與排句練習', meta: '8 課' },
+        { route: '#/office/office/0', icon: Mail, title: '辦公室與出差', desc: '日常對話、開會、英文信範本', meta: '24 句＋6 信' },
+      ],
     },
     {
-      route: '#/phonics',
-      icon: Volume2,
-      tone: 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent-border)]',
-      title: '發音與音節',
-      desc: 'A–Z 發音・拍點器・8 大雷區',
-      meta: '零基礎起點',
+      heading: '詞庫與練習',
+      rows: [
+        { route: '#/glossary', icon: Search, title: '300 常用詞表', desc: '依主題搜尋、聽發音、看例句', meta: '300 詞' },
+        { route: '#/practice/pictures', icon: ImageIcon, title: '看圖認字', desc: '手工具、機台零件、辦公桌物品', meta: '3 組圖' },
+        { route: '#/practice/match', icon: Zap, title: '配對、聽力與閃卡', desc: '中英配對、聽音選字、待複習閃卡', meta: `${due} 張` },
+      ],
     },
     {
-      route: '#/memory',
-      icon: Brain,
-      tone: 'bg-[var(--ok-soft)] text-[var(--ok)] border-[var(--ok-border)]',
-      title: '科學記單字',
-      desc: '16 字根積木・12 組反義速記',
-      meta: '背 1 抵 4',
-    },
-    {
-      route: '#/grammar/0',
-      icon: Puzzle,
-      tone: 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent-border)]',
-      title: '圖解文法館',
-      desc: '8 套結構藍圖＋積木飛躍造句',
-      meta: '動手拼句',
-    },
-    {
-      route: '#/glossary',
-      icon: Search,
-      tone: 'bg-[var(--ok-soft)] text-[var(--ok)] border-[var(--ok-border)]',
-      title: '300 詞總庫',
-      desc: '產業・辦公・出差即時搜聽',
-      meta: '300 核心詞',
-    },
-    {
-      route: '#/office/office',
-      icon: Mail,
-      tone: 'bg-[var(--warm-soft)] text-[var(--warm)] border-[var(--warm-border)]',
-      title: '辦公室溝通',
-      desc: '日常・Teams 會議・6 套信件',
-      meta: '職場必備',
-    },
-    {
-      route: '#/catalog',
-      icon: BookOpen,
-      tone: 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent-border)]',
-      title: '12 週主線課',
-      desc: '4 階段分頁・零壓力循序破關',
-      meta: `${overallPct}% 完成`,
-    },
-    {
-      route: '#/interview/0',
-      icon: Mic,
-      tone: 'bg-[var(--warm-soft)] text-[var(--warm)] border-[var(--warm-border)]',
-      title: '面試 32 題＋SOP',
-      desc: '男主管提問＋6 套英文 SOP',
-      meta: '雙聲線實戰',
+      heading: '課程與面試',
+      rows: [
+        { route: '#/catalog', icon: BookOpen, title: '12 週課程', desc: '依 4 個階段從零學完', meta: `${overallPct}%` },
+        { route: '#/industry', icon: Layers, title: '半導體產業概念', desc: '製程、檢測、量測與廠內縮寫', meta: '4 站' },
+        { route: '#/interview/0', icon: Mic, title: '面試 32 題與 SOP', desc: '主管英文提問、6 份英文程序練習', meta: '32 題' },
+      ],
     },
   ];
 
   return (
-    <div className="flex flex-col gap-5">
-      {/* Device & Active User Bar */}
-      <div className="flex items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface-tint)]/80 px-3.5 py-2.5 text-[13px] text-[var(--ink-2)]">
-        <div className="flex items-center gap-2 min-w-0">
-          <MonitorSmartphone className="size-4 shrink-0 text-[var(--accent)]" />
-          <span className="truncate">
-            <strong className="font-semibold text-[var(--ink)]">{profile.name}</strong> · {store.deviceLabel}
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={onOpenProfile}
-          className="shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[12px] font-semibold text-[var(--ink)] whitespace-nowrap cursor-pointer btn-3d-surface"
-        >
-          切換人／外觀
-        </button>
+    <div className="flex flex-col gap-6">
+      {/* Clean Page Title (no redundant device banner, no eyebrow slop) */}
+      <div>
+        <h1 className="m-0 text-[24px] font-semibold leading-tight text-[var(--ink)]">
+          半導體設備英文手冊
+        </h1>
+        <p className="mt-1.5 mb-0 text-[14px] text-[var(--ink-2)]">
+          發音、常用詞、職場對話與面試口說。
+        </p>
       </div>
 
-      {/* Hero Title */}
-      <BlurFade delay={0.02} duration={0.32} offset={6}>
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="m-0 text-[24px] font-semibold leading-tight text-[var(--ink)]">
-              半導體 FSE 英文實戰手冊
-            </h1>
-            <p className="mt-1.5 mb-0 text-[14px] leading-relaxed text-[var(--ink-2)]">
-              零基礎無痛起步：先點 3D 實景圖聽音，再玩互動練習與雙聲線面試。
-            </p>
-          </div>
-          <div className="hidden shrink-0 sm:block">
-            <AnimatedCircularProgressBar
-              value={overallPct}
-              max={100}
-              min={0}
-              gaugePrimaryColor="var(--accent)"
-              gaugeSecondaryColor="var(--border)"
-              className="size-16 text-[13px] text-[var(--ink)]"
-            />
-          </div>
-        </div>
-      </BlurFade>
-
-      {/* Active Resume / First-Run Hero Card with Magic UI BorderBeam & ShimmerButton */}
-      <BlurFade delay={0.08} duration={0.35} offset={8}>
-        <Card className="overflow-hidden border-[var(--accent-border)] p-4 sm:p-5">
-          <BorderBeam
-            size={90}
-            duration={10}
-            colorFrom="#0D7377"
-            colorTo="#2DD4BF"
-            borderWidth={1.5}
-          />
-
-          <div className="flex items-center justify-between gap-2">
-            <Badge variant="accent">
-              <Bookmark className="size-3 fill-current" />
-              <span>{lr ? '上次閱讀書籤' : '推薦起點'}</span>
-            </Badge>
-            <span className="font-mono text-[12px] text-[var(--ink-3)] whitespace-nowrap">
-              {lr ? formatRelativeTime(lr.updatedAt) : '300 詞 · 882 真人音檔'}
-            </span>
-          </div>
-
-          {lr ? (
-            <div className="mt-3 flex flex-col gap-3">
-              <div>
-                <h2 className="m-0 text-[18px] font-semibold leading-snug text-[var(--ink)]">{lr.title}</h2>
-                <p className="mt-1 mb-0 line-clamp-2 text-[13.5px] text-[var(--ink-2)]">{lr.subtitle}</p>
-              </div>
-              <ProgressBar value={lr.progressPct} />
-              <ShimmerButton
-                type="button"
-                background="var(--accent)"
-                shimmerColor="#99F6E4"
-                borderRadius="12px"
-                onClick={() => onGo(lr.route)}
-                className="min-h-[48px] w-full text-[15px] font-semibold"
-              >
-                <span className="inline-flex items-center gap-2 text-[var(--accent-ink)]">
-                  <span>繼續上次進度（{lr.progressPct}%）</span>
-                  <ArrowRight className="size-4" />
-                </span>
-              </ShimmerButton>
+      {/* Focused Continue / Start Card (clean elevation, zero neon beams, zero promo fluff) */}
+      <Card className="p-4 sm:p-5">
+        {lr ? (
+          <div className="flex flex-col gap-3">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="m-0 text-[17px] font-semibold leading-snug text-[var(--ink)]">{lr.title}</h2>
+              <span className="shrink-0 font-mono text-[12px] text-[var(--ink-3)] whitespace-nowrap">
+                {formatRelativeTime(lr.updatedAt)}
+              </span>
             </div>
-          ) : (
-            <div className="mt-3 flex flex-col gap-3">
-              <div>
-                <h2 className="m-0 text-[18px] font-semibold leading-snug text-[var(--ink)]">
-                  點 3D 實景圖聽發音，無痛起步
-                </h2>
-                <p className="mt-1 mb-0 text-[13.5px] text-[var(--ink-2)]">
-                  自動替「{profile.name}」保留上次位置與個人書籤。
-                </p>
-              </div>
-
-              {/* Real Studio 3D Preview Strip (tappable!) */}
-              <button
-                type="button"
-                onClick={() => onGo('#/practice/pictures')}
-                className="group relative aspect-[16/7] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[#F4F6F8] cursor-pointer"
-              >
-                <img
-                  src="./images/pic_machine.webp"
-                  alt="半導體光學檢測機台 3D 實景互動預覽"
-                  className="size-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                />
-                <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-[#0F1C1E]/85 px-2.5 py-1 text-[11.5px] font-semibold text-white backdrop-blur-xs">
-                  <Sparkles className="size-3 text-[#2DD4BF]" />
-                  點進 3D 互動圖解
-                </span>
-              </button>
-
-              <div className="grid grid-cols-2 gap-2">
-                <ShimmerButton
-                  type="button"
-                  background="var(--accent)"
-                  shimmerColor="#99F6E4"
-                  borderRadius="12px"
-                  onClick={() => onGo('#/practice/pictures')}
-                  className="min-h-[46px] w-full px-3 text-[14px] font-semibold"
-                >
-                  <span className="inline-flex items-center gap-1.5 text-[var(--accent-ink)]">
-                    <ImageIcon className="size-4" />
-                    <span>看圖點字</span>
-                  </span>
-                </ShimmerButton>
-                <Button type="button" variant="secondary" onClick={() => onGo('#/phonics')}>
-                  <Volume2 className="size-4 text-[var(--accent)]" />
-                  <span>學發音音節</span>
-                </Button>
-              </div>
+            <p className="m-0 line-clamp-2 text-[13.5px] text-[var(--ink-2)]">{lr.subtitle}</p>
+            <ProgressBar value={lr.progressPct} />
+            <Button type="button" variant="primary" size="lg" className="w-full" onClick={() => onGo(lr.route)}>
+              <span>繼續上次進度（{lr.progressPct}%）</span>
+              <ArrowRight className="size-4" />
+            </Button>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3.5">
+            <div>
+              <h2 className="m-0 text-[17px] font-semibold leading-snug text-[var(--ink)]">從發音開始第一課</h2>
+              <p className="mt-1 mb-0 text-[13.5px] text-[var(--ink-2)]">
+                先學會看音節唸字，再照 12 週進度走。進度會存在這台裝置上。
+              </p>
             </div>
+            <div className="grid grid-cols-2 gap-2">
+              <Button type="button" variant="primary" onClick={() => onGo('#/phonics/syllables')}>
+                <span>開始學發音</span>
+                <ArrowRight className="size-4" />
+              </Button>
+              <Button type="button" variant="secondary" onClick={() => onGo('#/catalog')}>
+                <span>看 12 週課表</span>
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {/* Quiet inline utility links (replaces AI 4-box KPI dashboard with zeros) */}
+        <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[var(--border)] pt-3 text-[13px] text-[var(--ink-2)]">
+          <button
+            type="button"
+            onClick={() => onGo('#/practice/cards')}
+            className="inline-flex items-center gap-1 font-medium text-[var(--accent)] cursor-pointer"
+          >
+            <span>待複習閃卡</span>
+            <span className="font-mono font-semibold">{due}</span>
+          </button>
+          {mistakes > 0 && (
+            <button
+              type="button"
+              onClick={() => onGo('#/practice/cards')}
+              className="inline-flex items-center gap-1 font-medium text-[var(--warm)] cursor-pointer"
+            >
+              <span>錯題本</span>
+              <span className="font-mono font-semibold">{mistakes}</span>
+            </button>
           )}
-        </Card>
-      </BlurFade>
-
-      {/* Animated NumberTicker KPI Strip */}
-      <div className="grid grid-cols-4 divide-x divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface)] py-3 text-center">
-        {[
-          { val: streak, lbl: '練習天數' },
-          { val: bms.length, lbl: '我的書籤' },
-          { val: due, lbl: '待刷閃卡' },
-          { val: mistakes, lbl: '錯題待清' },
-        ].map((k) => (
-          <div key={k.lbl} className="flex flex-col items-center gap-0.5 px-1">
-            <span className="font-mono text-[18px] font-bold text-[var(--ink)]">
-              <NumberTicker value={k.val} className="text-[var(--ink)] dark:text-[var(--ink)]" />
+          {bms.length > 0 && (
+            <span className="text-[var(--ink-3)]">
+              書籤 <strong className="font-mono font-semibold text-[var(--ink-2)]">{bms.length}</strong>
             </span>
-            <span className="text-[11.5px] text-[var(--ink-2)] whitespace-nowrap">{k.lbl}</span>
-          </div>
-        ))}
-      </div>
+          )}
+          <span className="ml-auto font-mono text-[12px] text-[var(--ink-3)]">共 300 詞</span>
+        </div>
+      </Card>
 
-      {/* Personal Bookmarks */}
+      {/* Personal Bookmarks (shown only when saved) */}
       {bms.length > 0 && (
         <section className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <h2 className="m-0 text-[15px] font-semibold text-[var(--ink)]">我的書籤收藏</h2>
-            <span className="font-mono text-[12px] text-[var(--ink-3)]">{bms.length} 個</span>
-          </div>
+          <h2 className="m-0 text-[14px] font-semibold text-[var(--ink-2)]">已收藏書籤</h2>
           <Card className="divide-y divide-[var(--border)] p-0">
             {bms.map((b) => (
               <div key={b.id} className="flex items-center justify-between gap-2 px-3.5 py-2.5">
@@ -284,14 +158,14 @@ export function HomeView({
                   onClick={() => onGo(b.route)}
                   className="min-w-0 flex-1 text-left cursor-pointer"
                 >
-                  <div className="text-[11.5px] font-semibold text-[var(--accent)]">{b.category}</div>
+                  <div className="text-[11.5px] font-medium text-[var(--ink-3)]">{b.category}</div>
                   <div className="truncate text-[14px] font-semibold text-[var(--ink)]">{b.title}</div>
                 </button>
                 <button
                   type="button"
                   aria-label="移除書籤"
                   onClick={() => onRemoveBookmark(b.id, b.route, b.title, b.category)}
-                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] cursor-pointer"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl text-[var(--accent)] cursor-pointer"
                 >
                   <Bookmark className="size-4 fill-current" />
                 </button>
@@ -301,35 +175,40 @@ export function HomeView({
         </section>
       )}
 
-      {/* 8 Studio Learning Portals Bento Grid */}
-      <section className="flex flex-col gap-2.5">
-        <h2 className="m-0 text-[15px] font-semibold text-[var(--ink)]">選擇今天要練的專館</h2>
-        <div className="grid grid-cols-2 gap-2.5">
-          {tiles.map((t) => {
-            const Icon = t.icon;
-            return (
-              <motion.button
-                key={t.route}
-                type="button"
-                whileTap={{ scale: 0.97 }}
-                onClick={() => onGo(t.route)}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 text-left cursor-pointer hover-lift btn-3d-surface"
-              >
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className={cn('inline-flex size-9 items-center justify-center rounded-xl border', t.tone)}>
+      {/* Calm Grouped Directory List (Native iOS / Apple Books style — ZERO lazy AI icon-card bento wall) */}
+      {sections.map((sec) => (
+        <section key={sec.heading} className="flex flex-col gap-2">
+          <h2 className="m-0 px-1 text-[13.5px] font-semibold text-[var(--ink-2)]">{sec.heading}</h2>
+          <Card className="divide-y divide-[var(--border)] overflow-hidden p-0">
+            {sec.rows.map((row) => {
+              const Icon = row.icon;
+              return (
+                <button
+                  key={row.route}
+                  type="button"
+                  onClick={() => onGo(row.route)}
+                  className={cn(
+                    'flex w-full items-center gap-3 px-4 py-3.5 text-left cursor-pointer transition-colors duration-150',
+                    'active:bg-[var(--surface-tint)] hover:bg-[var(--surface-tint)]/55'
+                  )}
+                >
+                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-tint)] text-[var(--accent)]">
                     <Icon className="size-[18px]" />
                   </span>
-                  <span className="text-[11px] font-medium text-[var(--ink-3)] whitespace-nowrap">{t.meta}</span>
-                </div>
-                <div className="mt-3">
-                  <div className="text-[15px] font-semibold text-[var(--ink)] whitespace-nowrap">{t.title}</div>
-                  <div className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-[var(--ink-2)]">{t.desc}</div>
-                </div>
-              </motion.button>
-            );
-          })}
-        </div>
-      </section>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[15px] font-semibold leading-snug text-[var(--ink)]">{row.title}</div>
+                    <div className="mt-0.5 truncate text-[12.5px] text-[var(--ink-2)]">{row.desc}</div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1 text-[12px] text-[var(--ink-3)] whitespace-nowrap">
+                    <span className="font-mono">{row.meta}</span>
+                    <ChevronRight className="size-4 opacity-70" />
+                  </div>
+                </button>
+              );
+            })}
+          </Card>
+        </section>
+      ))}
     </div>
   );
 }

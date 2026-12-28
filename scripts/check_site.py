@@ -26,7 +26,7 @@ def need_audio(aid: str, ctx: str, check_declared: bool = False):
 
 
 manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
-assert manifest.get("version") == "5.0.0", f"unexpected version: {manifest.get('version')}"
+assert manifest.get("version") == "5.1.0", f"unexpected version: {manifest.get('version')}"
 
 # 1. Industry
 ind = json.loads((PUB / manifest["modules"]["industry"]).read_text(encoding="utf-8"))

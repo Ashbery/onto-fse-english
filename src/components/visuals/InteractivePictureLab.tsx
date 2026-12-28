@@ -10,7 +10,7 @@ import {
   Layers,
   MessageSquareHeart,
   ShieldAlert,
-  Sparkles,
+  TextQuote,
   Volume2,
   Wrench,
 } from 'lucide-react';
@@ -42,8 +42,8 @@ export const PICTURE_SCENES: Record<
   }
 > = {
   tools: {
-    title: '無塵室手工具與安全裝備',
-    subtitle: '直接點圖上發光圓點，立刻聽發音與現場說明',
+    title: '常用手工具與安全裝備',
+    subtitle: '點圖上編號聽英文發音與說明',
     image: './images/pic_tools.webp',
     defaultKey: 'torque',
     spots: [
@@ -56,8 +56,8 @@ export const PICTURE_SCENES: Record<
     ],
   },
   machine: {
-    title: '半導體光學檢測量測機台解剖',
-    subtitle: '點擊機台內部任一精密模組，學會外商核心設備術語',
+    title: '光學檢測機台內部零件',
+    subtitle: '點機台零件聽英文發音與說明',
     image: './images/pic_machine.webp',
     defaultKey: 'wafer',
     spots: [
@@ -70,8 +70,8 @@ export const PICTURE_SCENES: Record<
     ],
   },
   office: {
-    title: '外商辦公室與視訊會議桌面',
-    subtitle: '點桌面上每個日常物件，記熟外商每天必講的辦公室英文',
+    title: '辦公室與開會桌面物品',
+    subtitle: '點桌面物品聽英文發音與用法',
     image: './images/pic_office.webp',
     defaultKey: 'mute',
     spots: [
@@ -111,7 +111,6 @@ export function InteractivePictureLab({
               <div className="truncate text-[14px] font-semibold text-[var(--ink)]">{scene.title}</div>
               <div className="truncate text-[12px] text-[var(--ink-2)]">{scene.subtitle}</div>
             </div>
-            <Badge variant="accent">實景互動</Badge>
           </div>
 
           <div className="relative aspect-video w-full overflow-hidden bg-[#F4F6F8] select-none">
@@ -195,23 +194,23 @@ export function InteractivePictureLab({
           transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
         >
           <Card className="border-[var(--accent-border)]">
-            <div className="flex items-center justify-between gap-2">
-              <Badge variant="accent">已選取物件</Badge>
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-[22px] font-bold leading-tight text-[var(--ink)]">{current.en}</div>
+                <div className="mt-1.5 inline-block rounded-lg border border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-1 font-mono text-[13px] font-semibold text-[var(--accent)]">
+                  {current.syl}
+                </div>
+              </div>
               <AudioBar
                 audioId={current.audio}
                 fallbackText={current.en}
                 showLoop={false}
                 compact
-                label="再聽一次"
+                label="聽發音"
               />
             </div>
-            <div className="mt-2 text-[24px] font-bold leading-tight text-[var(--ink)]">{current.en}</div>
-            <div className="mt-1.5 inline-block rounded-lg border border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-1 font-mono text-[13px] font-semibold text-[var(--accent)]">
-              {current.syl}
-            </div>
             <div className="mt-2.5 text-[16px] font-semibold text-[var(--ink)]">{current.zh}</div>
-            <div className="mt-2.5 rounded-xl bg-[var(--surface-tint)] px-3.5 py-2.5 text-[14px] leading-relaxed text-[var(--ink-2)]">
-              <strong className="font-semibold text-[var(--ink)]">現場實戰：</strong>
+            <div className="mt-2 rounded-xl bg-[var(--surface-tint)] px-3.5 py-2.5 text-[14px] leading-relaxed text-[var(--ink-2)]">
               {current.tip}
             </div>
           </Card>
@@ -241,8 +240,7 @@ export function FabLineStudioVisual({
   return (
     <Card className="overflow-hidden p-0">
       <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface-tint)]/65 px-3.5 py-2.5">
-        <span className="text-[13.5px] font-semibold text-[var(--ink)]">晶圓廠 4 大設備站點實景圖</span>
-        <Badge variant="accent">點擊站點</Badge>
+        <span className="text-[13.5px] font-semibold text-[var(--ink)]">晶圓廠 4 個主要站點</span>
       </div>
       <div className="relative aspect-video w-full overflow-hidden bg-[#F4F6F8] select-none">
         <img
@@ -364,9 +362,8 @@ export function WordRootLegoVisual() {
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[var(--ink)]">
           <Layers className="size-4 text-[var(--accent)]" />
-          字根積木拆解示範
+          拆字範例
         </span>
-        <Badge variant="ok">背 1 抵 4</Badge>
       </div>
       <div className="grid grid-cols-3 gap-2">
         <div className="rounded-xl border border-[var(--warm-border)] bg-[var(--warm-soft)] p-2.5 text-center">
@@ -403,7 +400,7 @@ export function GrammarBlueprint({ diagram }: { diagram: string }) {
     }
   > = {
     gram_svo: {
-      icon: <Sparkles className="size-4 text-[var(--accent)]" />,
+      icon: <TextQuote className="size-4 text-[var(--accent)]" />,
       caption: '永遠把「動詞」放中間，三格湊齊就是標準短句',
       nodes: [
         { tag: '1. 誰 (S)', text: 'I / We', tone: 'accent' },
@@ -486,7 +483,7 @@ export function GrammarBlueprint({ diagram }: { diagram: string }) {
     <Card className="flex flex-col gap-3">
       <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ink-2)]">
         {cfg.icon}
-        <span>句型結構視覺藍圖</span>
+        <span>句型順序</span>
       </div>
       <div className={cn('grid gap-2', cfg.nodes.length === 2 ? 'grid-cols-2' : 'grid-cols-3')}>
         {cfg.nodes.map((node, i) => (

@@ -50,10 +50,7 @@ export function PhonicsView({
       </div>
 
       <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">{ph.title}</h1>
-      <AlertBox tone="accent">
-        <strong className="mr-1.5 font-semibold text-[var(--accent)]">核心心法</strong>
-        {ph.oneLine}
-      </AlertBox>
+      <p className="m-0 text-[13.5px] leading-relaxed text-[var(--ink-2)]">{ph.oneLine}</p>
 
       <SegmentedTabs
         layoutGroup="phonics-subtab"
@@ -73,8 +70,8 @@ export function PhonicsView({
           <div className="grid grid-cols-2 gap-2.5">
             {ph.syllableRules.map((r) => (
               <Card key={r.no} className="p-3.5">
-                <Badge variant="accent" className="font-mono">
-                  招式 {r.no}
+                <Badge variant="default" className="font-mono">
+                  規則 {r.no}
                 </Badge>
                 <div className="mt-2 text-[14.5px] font-semibold text-[var(--ink)]">{r.title}</div>
                 <div className="mt-1 text-[12.5px] leading-snug text-[var(--ink-2)]">{r.short}</div>
@@ -83,9 +80,9 @@ export function PhonicsView({
           </div>
 
           <div className="mt-1">
-            <h2 className="m-0 text-[16px] font-semibold text-[var(--ink)]">動手點按：音節重音拍點器</h2>
+            <h2 className="m-0 text-[16px] font-semibold text-[var(--ink)]">點音節聽重音</h2>
             <p className="mt-1 mb-0 text-[13px] text-[var(--ink-2)]">
-              點每個音節積木感受重音彈跳，再按發音鈕跟著女老師唸兩遍。
+              深色方塊是重音。點一下跟著女老師唸兩遍。
             </p>
           </div>
 
@@ -261,10 +258,7 @@ export function MemoryView({
       </div>
 
       <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">{mem.title}</h1>
-      <AlertBox tone="accent">
-        <strong className="mr-1.5 font-semibold text-[var(--accent)]">背詞捷徑</strong>
-        {mem.oneLine}
-      </AlertBox>
+      <p className="m-0 text-[13.5px] leading-relaxed text-[var(--ink-2)]">{mem.oneLine}</p>
 
       <SegmentedTabs
         layoutGroup="memory-subtab"
@@ -286,14 +280,13 @@ export function MemoryView({
                 <strong className="text-[15.5px] text-[var(--ink)]">
                   {m.no}. {m.name}
                 </strong>
-                <Badge variant="accent">必學</Badge>
               </div>
               <div className="mt-1 text-[13.5px] font-semibold text-[var(--accent)]">{m.short}</div>
               <p className="mt-1.5 mb-0 text-[13.5px] leading-relaxed text-[var(--ink-2)]">{m.how}</p>
             </Card>
           ))}
           <Button type="button" variant="primary" size="lg" onClick={() => onGo('#/practice/match')}>
-            馬上玩「中英配對消消樂」驗收記憶
+            去做中英配對練習
           </Button>
         </div>
       )}
