@@ -1,24 +1,29 @@
 {
-  "schemaVersion": 2,
-  "version": "3.0.0",
+  "schemaVersion": 3,
+  "version": "4.0.0",
   "updatedAt": "2026-12-29",
   "title": "半導體設備 FSE 英文實戰手冊",
-  "shortTitle": "半導體FSE英文",
-  "subtitle": "零基礎 12 週通用教材｜檢測量測設備專業英文 × 外商一面 32 題 × 英文 SOP 6 套 × 日常職場口語",
-  "releaseNotes": "v3.0 正式完整版：全面改為「半導體設備與製程控制產業通用教材」（涵蓋檢測、量測、微影與自動化設備，Onto / KLA / ASML / AMAT / Lam / TEL / Camtek 皆可套用），完整開放全 12 週零基礎課程（144 核心詞、25 條積木句骨、36 句日常與職場口語、48 題解析小測）、完整外商面試 32 題三階演練、6 份英文 SOP 速讀實驗室、7 張 SVG 原理圖解、144 詞全書速查與 72 張科學閃卡。",
+  "shortTitle": "FSE 英文手冊",
+  "subtitle": "零基礎 12 週全能版｜300 核心詞庫 × 發音音節 × 記單字法 × 8 套圖解文法 × 辦公室溝通 × 一面 32 題 × 6 套 SOP",
+  "releaseNotes": "v4.0 全面視覺減壓＋互動學習升級：補齊 9 套 GitHub 行動端 CJK 排版／微互動／視覺圖解／英語教學 Skill（總計 22 倉 188 份 SKILL.md），徹底根除手機斷詞亂換行與文字牆；新增發音與音節特訓館、科學記單字館、8 套圖解文法＋互動積木造句、辦公室／會議／Email／生活溝通館、300 核心詞庫、3 張可點擊看圖點字圖解與中英配對／聽音辨詞遊戲，並補齊全部雙聲線 VoxCPM2 語音。",
   "voices": {
     "teacher_f": {
       "label": "美式女老師",
-      "role": "單字音節、積木句骨、日常口語與示範回答"
+      "role": "單字音節、發音、文法例句、辦公室口語與面試示範"
     },
     "interviewer_m": {
       "label": "美式男主管",
-      "role": "模擬外商主管一面提問與英文 SOP 現場追問"
+      "role": "模擬外商主管一面 32 題提問與英文 SOP 追問"
     }
   },
   "modules": {
     "industry": "data/industry.json",
     "roadmap": "data/roadmap.json",
+    "phonics": "data/phonics.json",
+    "memory": "data/memory.json",
+    "grammar": "data/grammar.json",
+    "office": "data/office.json",
+    "vocabExtra": "data/vocab_extra.json",
     "weeks": [
       { "id": "w01", "week": 1, "file": "data/weeks/w01.json", "ready": true },
       { "id": "w02", "week": 2, "file": "data/weeks/w02.json", "ready": true },

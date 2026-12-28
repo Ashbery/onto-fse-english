@@ -1,0 +1,150 @@
+{
+  "title": "零基礎圖解文法館",
+  "oneLine": "不用背學校考試文法！現場工程、辦公室郵件與外商面試 90% 只用到這 8 套視覺句型，看圖 10 秒懂，再動手拼一次就記牢。",
+  "lessons": [
+    {
+      "id": "g01",
+      "short": "1. 黃金三格 SVO",
+      "title": "黃金三格：主詞 ＋ 動詞 ＋ 受詞",
+      "diagram": "gram_svo",
+      "rule": "英文語序跟中文一樣！零基礎只要每句湊齊這 3 格，對方就 100% 聽懂。",
+      "pitfall": "別把中文「我機台檢查了」直翻成 I the machine checked；永遠把動詞放中間！",
+      "examples": [
+        { "en": "I check the sensor.", "zh": "我檢查感測器。", "audioId": "gram_g01_e1" },
+        { "en": "We inspect the wafer.", "zh": "我們檢測晶圓。", "audioId": "gram_g01_e2" },
+        { "en": "The engineer updates the report.", "zh": "工程師更新報告。", "audioId": "gram_g01_e3" }
+      ],
+      "builder": {
+        "zhPrompt": "請拼出：「我確認了安全狀態。」",
+        "tokens": ["I", "confirm", "the safety state."],
+        "audioId": "gram_g01_b1"
+      }
+    },
+    {
+      "id": "g02",
+      "short": "2. 三大必用時態",
+      "title": "三大必用時態：現在・過去・未來",
+      "diagram": "gram_tense",
+      "rule": "職場溝通只要分清 3 個時間點：平常做什麼用原形；修完了加 -ed；待會要做加 will。",
+      "pitfall": "講昨天修好的案子別一直用原形！加上 -ed（checked / replaced / improved）立刻顯得專業。",
+      "examples": [
+        { "en": "I support equipment installation.", "zh": "（現在日常）我負責支援設備裝機。", "audioId": "gram_g02_e1" },
+        { "en": "I replaced the valve and verified the fix.", "zh": "（過去完成）我換了電磁閥並驗證修好了。", "audioId": "gram_g02_e2" },
+        { "en": "I will send you the report today.", "zh": "（未來承諾）我今天會把報告寄給您。", "audioId": "gram_g02_e3" }
+      ],
+      "builder": {
+        "zhPrompt": "請拼出：「我三十分鐘後會向您更新進度。」",
+        "tokens": ["I", "will update", "you", "in thirty minutes."],
+        "audioId": "gram_g02_b1"
+      }
+    },
+    {
+      "id": "g03",
+      "short": "3. 順序連接詞",
+      "title": "順序連接：First → Then → Finally",
+      "diagram": "gram_seq",
+      "rule": "不會造長句沒關係！用這 4 個路標字把短句串起來，聽起來就像邏輯超強的資深工程師。",
+      "pitfall": "別每一句都用 and... and... and...，換成 First / Then / Finally 立刻清爽十倍。",
+      "examples": [
+        { "en": "First, I power off the tool.", "zh": "首先，我關閉機台電源。", "audioId": "gram_g03_e1" },
+        { "en": "Then, I replace the circuit board.", "zh": "接著，我更換電路板。", "audioId": "gram_g03_e2" },
+        { "en": "Finally, I run a functional test.", "zh": "最後，我執行功能測試。", "audioId": "gram_g03_e3" }
+      ],
+      "builder": {
+        "zhPrompt": "請拼出：「首先，我查紀錄。最後，我驗證結果。」",
+        "tokens": ["First,", "I check the logs.", "Finally,", "I verify the result."],
+        "audioId": "gram_g03_b1"
+      }
+    },
+    {
+      "id": "g04",
+      "short": "4. 條件排錯 If 句",
+      "title": "條件排錯：If 狀況發生, 處置動作",
+      "diagram": "gram_if",
+      "rule": "國際簡明技術英文（ASD-STE100）黃金法則：先把「如果發生什麼」講在前面，加逗號，再講要做什麼！",
+      "pitfall": "中文常加「就」或「那麼」，英文寫了 If 後面絕對不可再寫 so！",
+      "examples": [
+        { "en": "If the alarm repeats, check the log.", "zh": "如果警報重複發生，檢查紀錄檔。", "audioId": "gram_g04_e1" },
+        { "en": "If a thread is damaged, stop immediately.", "zh": "如果螺牙受損，立刻停手。", "audioId": "gram_g04_e2" },
+        { "en": "If you need help, please message me.", "zh": "如果您需要幫忙，請傳訊息給我。", "audioId": "gram_g04_e3" }
+      ],
+      "builder": {
+        "zhPrompt": "請拼出：「如果致動器沒動，檢查氣源。」",
+        "tokens": ["If the actuator", "does not move,", "check", "the air supply."],
+        "audioId": "gram_g04_b1"
+      }
+    },
+    {
+      "id": "g05",
+      "short": "5. 禮貌請求三階",
+      "title": "禮貌請求：Can → Could → Would",
+      "diagram": "gram_polite",
+      "rule": "對同事用 Can you、對客戶與主管用 Could you please（最安全萬用！），比直接命令柔和專業十倍。",
+      "pitfall": "千萬別對客戶或面試官說 Give me... / Repeat!；前面加上 Could you please 立刻變禮貌。",
+      "examples": [
+        { "en": "Can you share the screen?", "zh": "（對熟同事）可以分享一下螢幕嗎？", "audioId": "gram_g05_e1" },
+        { "en": "Could you please confirm the schedule?", "zh": "（通用最穩）請問可以確認一下時程嗎？", "audioId": "gram_g05_e2" },
+        { "en": "Could you please repeat the last question?", "zh": "（對面試官）可以請您再重複剛才的問題嗎？", "audioId": "gram_g05_e3" }
+      ],
+      "builder": {
+        "zhPrompt": "請拼出：「請問您可以分享這份檔案嗎？」",
+        "tokens": ["Could you", "please", "share", "this file?"],
+        "audioId": "gram_g05_b1"
+      }
+    },
+    {
+      "id": "g06",
+      "short": "6. 安全祈使與禁止",
+      "title": "安全指令：動詞原形 ｜ Do not / Never",
+      "diagram": "gram_cmd",
+      "rule": "看英文 SOP 最常遇到的句型！沒有主詞、直接用原形動詞開頭代表「你必須執行」，前面加 Do not / Never 代表紅線禁令。",
+      "pitfall": "Never 後面直接接原形動詞（Never bypass），不要多加 don't！",
+      "examples": [
+        { "en": "Confirm power-off before opening the cover.", "zh": "開蓋前確認斷電。", "audioId": "gram_g06_e1" },
+        { "en": "Do not release the tool without validation.", "zh": "未驗證前不要放行機台。", "audioId": "gram_g06_e2" },
+        { "en": "Never bypass a safety interlock.", "zh": "絕不可繞過安全連鎖開關。", "audioId": "gram_g06_e3" }
+      ],
+      "builder": {
+        "zhPrompt": "請拼出：「在沒有驗證前不要放行機台。」",
+        "tokens": ["Do not", "release", "the tool", "without validation."],
+        "audioId": "gram_g06_b1"
+      }
+    },
+    {
+      "id": "g07",
+      "short": "7. SOP 被動語態",
+      "title": "SOP 被動：物品 ＋ is / must be ＋ 狀態",
+      "diagram": "gram_passive",
+      "rule": "SOP 跟工單報告很愛用被動語態強調「零件的狀態」：is seated（已裝妥）、must be verified（必須被驗證）。",
+      "pitfall": "看到 is / are / must be 後面加 -ed 別慌，把它想成「處於…完成狀態」就秒懂！",
+      "examples": [
+        { "en": "The cover is properly seated.", "zh": "保護蓋已經妥善貼合到位。", "audioId": "gram_g07_e1" },
+        { "en": "Calibration must be verified after repair.", "zh": "維修後必須完成校正驗證。", "audioId": "gram_g07_e2" },
+        { "en": "The replacement board is installed.", "zh": "備品電路板已經安裝好了。", "audioId": "gram_g07_e3" }
+      ],
+      "builder": {
+        "zhPrompt": "請拼出：「校正必須在驗收前完成驗證。」",
+        "tokens": ["Calibration", "must be", "verified", "before acceptance."],
+        "audioId": "gram_g07_b1"
+      }
+    },
+    {
+      "id": "g08",
+      "short": "8. 數字公差與範圍",
+      "title": "數據範圍：within・over・below・from...to",
+      "diagram": "gram_range",
+      "rule": "工程師講數據只要熟記這 4 個介系詞，精度、良率、誤判率與改善幅度全部講得清清楚楚。",
+      "pitfall": "說「從 95% 升到 99.7%」要用 from 95 percent to 99.7 percent，別漏掉 to！",
+      "examples": [
+        { "en": "Keep error within 0.01 millimeters.", "zh": "將誤差維持在 0.01 毫米以內。", "audioId": "gram_g08_e1" },
+        { "en": "The misjudgment rate is below 0.5 percent.", "zh": "誤判率低於 0.5%。", "audioId": "gram_g08_e2" },
+        { "en": "Yield improved from 95 percent to over 99.7 percent.", "zh": "良率從 95% 提升到 99.7% 以上。", "audioId": "gram_g08_e3" }
+      ],
+      "builder": {
+        "zhPrompt": "請拼出：「誤差維持在 0.01 毫米以內。」",
+        "tokens": ["Error stays", "within", "0.01", "millimeters."],
+        "audioId": "gram_g08_b1"
+      }
+    }
+  ]
+}

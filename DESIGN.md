@@ -1,28 +1,24 @@
-# DESIGN.md — 半導體設備 FSE 英文實戰手冊 (v3.0)
+# DESIGN.md — 半導體設備 FSE 英文實戰手冊 (v4.0)
 
-> Grounded in: `impeccable` (`mode-read`, `layout`, `craft-floor`), `frontend-design`, `refactoring-ui`, `better-layout`, `better-typography`, `teach-me-everything`, `study-guide`, `adhd-design-expert`, `ui-ux-pro-max`, `mobile-ux-optimizer`, and `pwa-expert`.
+> Grounded in **22 curated GitHub Skill repos (188 `SKILL.md` files)** on `H:\AgentSkills\textbook-web-pack\`, centered on:
+> `qiaomu-design` (`chinese-typography.md` + `apple-fluid-interfaces.md`), `mobile-design-system-cjk`, `interaction-design-skills`, `wshobson-ui-design`, `visual-explainer`, `svg-research-figure`, `ste100-simple-english`, `english-100-skills`, `impeccable`, `ui-ux-pro-max-skill`, `jakubkrehel/skills`, `teach-me-everything`, and `study-guide`.
 
-## 1. Visual World & Anti-Slop Commitments
-- **Identity:** Editorial Semiconductor Field Guide (inspired by `teach-me-everything` Field Guide + `study-guide` calm emerald-paper notes) — industry-generalized across Semiconductor Inspection, Metrology, Lithography, Process & Automation FSE roles (referencing Onto, KLA, ASML, AMAT, Lam, TEL, Camtek as examples).
-- **Refuse:** SaaS card-kit walls (no 40 identical cards stacked on one endless page), generic terracotta cream, emoji UI icons, thick left-border stripes, gradient text, or unlabeled controls.
-- **3 Reader Looks (saved independently per user profile):**
-  - `field` (**書卷青綠**, default): Ground `#F6F9F7`, Surface `#FFFFFF`, Ink `#142622`, Secondary `#4A615B`, Primary Accent `#0D6E6E`, Warm Accent `#9A4D09`, Danger `#B42318`.
-  - `paper` (**暖紙筆記**): Ground `#FAF7F0`, Surface `#FFFFFF`, Ink `#19222B`, Primary Accent `#1D4E7A`.
-  - `night` (**深色夜讀**): Ground `#0E151B`, Surface `#151F29`, Ink `#E6EEF5`, Secondary `#9FB2C4`, Primary Accent `#4FD1C5`, Warm Accent `#F4B350`.
+## 1. CJK Typography & Anti-Awkward-Wrap Redlines (`chinese-typography.md` + `mobile-design-system-cjk`)
+- **Native Traditional Chinese Font Stack:** Zero bloated CJK webfonts (`Noto Sans TC` removed); pairs lightweight `IBM Plex Sans` + `IBM Plex Mono` with crisp native `PingFang TC` / `Hiragino Sans CNS` / `Microsoft JhengHei`.
+- **Zero Negative Tracking & Clean Weights:** `letter-spacing: 0` across all Chinese text; headings use crisp `font-weight: 600` (no pseudo-bold `700` blur); `line-break: strict`.
+- **Golden Mobile Copy Budget:** Every Week card uses `W01` badge + `≤11 char` single-line title + 2-line clamped summary + single-row `nowrap` tag/duration strip — impossible to split `自/介`, `陷/阱`, or `4/題小測` on 360px–390px screens.
+- **No Floating Header-Covering Update Banner:** Update strip renders cleanly inline under the slim topbar with single-line ellipsis truncation and `nowrap` CTA.
+- **Dark Mode AAA Contrast:** Night look body text uses `#EDF3F8` on `#0E151B` (≥7:1 AAA contrast for dense Chinese strokes).
 
-## 2. Typography Scale (`better-typography` + `refactoring-ui`)
-- **Display / Chapter Headings:** `Newsreader` + `Noto Sans TC`, tight leading `1.24`, `-0.02em`, `text-wrap: balance`.
-- **Body & Bilingual Reading:** `IBM Plex Sans` + `Noto Sans TC`, `1rem`–`1.15rem`, unitless leading `1.65`, `max-width: 680px` (`~66ch`), `text-wrap: pretty`.
-- **Tabular Data / Timers / Torque Specs:** `IBM Plex Mono`, `font-variant-numeric: tabular-nums`.
-- **Mobile Inputs & Selects:** `1rem` (`16px` minimum to prevent iOS Safari zoom).
-
-## 3. Spatial & Information Architecture (`better-layout` + `adhd-design-expert` + `ui-ux-pro-max`)
-- **No giant single-page text wall:** Clean **Home Cover & Resume Bookmark** → **12-Week Categorized Shelf** → **Focused Single-Item Stepper** (plus 1-tap Overview list toggle) and `← 上一週 / 下一週 →` book footer.
-- **Browser Back History:** Hash routing (`#/home`, `#/industry`, `#/catalog`, `#/week/w01/vocab/0`, `#/glossary`, `#/interview/0`, `#/sop/0`, `#/review`) so Android back & iPhone swipe-back work natively, with seamless fallback redirects for v2 bookmarks.
-- **Responsive Dual Shell:**
-  - Mobile (`< 920px`): Slim sticky bar (`scroll-padding-block-start: 112px`), 4-tab bottom thumb nav (`min-height: 52px`, `safe-area-inset-bottom`).
-  - Desktop/Tablet (`≥ 920px`): Fixed left Book TOC sidebar (`272px`) covering Home, Industry Map, 144-Word Glossary, Weeks 1–12, Interview 32 Qs, SOP 6 Labs, and Flashcards.
-- **Multi-User & Device Profiles + Bookmarks:**
-  - Device auto-detected (`iPhone / iPad / Android 手機 / Windows 電腦 / Mac 電腦`).
-  - Multiple independent user profiles per device; every profile isolates `lastRead`, `bookmarks[]`, `look`, `scaffold`, `speed`, `srs`, `mistakes`, `quizDone`, `visitedChapters`, and local-only `customSlots`.
-- **Visual Clarity:** 7 inline geometric SVG concept diagrams (`svgIndustryPipeline`, `svgLegoFormula`, `svgEsdLoto`, `svgSensorActuator`, `svgYieldTrap`, `svgOpticalFlow`, `svgSopBlueprint`) + `一句話看懂` lead + dashed `白話說明` callouts.
+## 2. Visual-First & Interactive Learning Architecture (`visual-explainer` + `interaction-design-skills` + `apple-fluid-interfaces`)
+- **20 Theme-Aware SVG Illustrations:**
+  - **3 Interactive Clickable Picture Dictionaries** (Tools & Safety, Semiconductor Tool Anatomy, Office & Meeting Desk — tap any illustrated item to hear studio audio & see syllable breakdown).
+  - **8 Visual Grammar Blueprints** (SVO, 3 Tenses Timeline, Sequence Flow, If-Condition, Politeness Ladder, Safety Imperative/Ban, SOP Passive State, Tolerance Range Ruler).
+  - **Phonics Stress Wave + Word-Root Lego Diagram + 7 Industry/Troubleshooting/SOP Diagrams**.
+- **4 Hands-On Interactive Micro-Games:**
+  1. Interactive Syllable Tapper (tap each syllable block to highlight stress beat)
+  2. Sentence Lego Tap-Builder (assemble scrambled English workplace/SOP sentences with instant verification & audio)
+  3. Match Pairs Game (6-pair EN↔ZH matching challenge drawn from 300 words)
+  4. Listen & Pick Audio Challenge (hear American female teacher first, pick the right word & meaning)
+- **Tactile Micro-Interactions:** 100ms `:active { transform: scale(0.97); }` on all buttons/cards, `@media (hover: hover)` scoped hovers, bottom-sheet scroll-lock (`body.sheet-open`), and `prefers-reduced-motion` support.
+- **4-Phase Tabbed Curriculum:** 12 weeks split into 4 crisp phase tabs (3 airy visual cards per view) instead of a crowded 12-row vertical text wall.

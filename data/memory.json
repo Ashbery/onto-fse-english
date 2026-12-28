@@ -1,0 +1,62 @@
+{
+  "title": "科學記單字教學館",
+  "oneLine": "零基礎千萬別從 A 到 Z 死抄單字！用「字根積木＋成對反義＋情境例句＋間隔重複」4 招，背 1 個詞根直接記住一整串行業英文。",
+  "methods": [
+    {
+      "no": "1",
+      "name": "字根積木拆字法",
+      "short": "把長單字拆成「字首＋主體＋字尾」",
+      "how": "像樂高一樣看懂結構：re-（再一次）＋ install（安裝）＝ reinstall（重裝）；mis-（錯）＋ judgment（判斷）＝ misjudgment（誤判）。"
+    },
+    {
+      "no": "2",
+      "name": "成對反義記憶法",
+      "short": "一次打包兩個相反詞，記憶效率翻倍",
+      "how": "大腦最容易記「對比」：uptime ↔ downtime、tighten ↔ loosen、power-on ↔ power-off、mute ↔ unmute。"
+    },
+    {
+      "no": "3",
+      "name": "聲畫雙重編碼",
+      "short": "先看圖＋聽音跟唸，最後才看拼字",
+      "how": "用耳朵記住節奏（me-TRO-lo-gy），搭配看圖點字與現場比喻，比默背字母快 3 倍。"
+    },
+    {
+      "no": "4",
+      "name": "1-3-7 天科學複習",
+      "short": "快忘記前才看一眼，立刻轉成長期記憶",
+      "how": "每天刷 10 張本手冊的科學閃卡＋玩一局 60 秒配對消消樂，系統自動在遺忘曲線臨界點提醒你。"
+    }
+  ],
+  "roots": [
+    { "part": "re-", "kind": "字首", "meaning": "再一次、重新、回來", "words": ["reinstall 重裝", "reproduce 重現", "repeat 重複", "reschedule 改期", "reply 回覆"] },
+    { "part": "pre-", "kind": "字首", "meaning": "事前、預先", "words": ["pre-condition 前置條件", "preventive 預防的", "prepare 準備", "pre-check 事前檢查"] },
+    { "part": "dis- / un-", "kind": "字首", "meaning": "否定、取消、反向", "words": ["disconnect 斷開", "unmute 解除靜音", "unstable 不穩定", "unplanned 非計畫的"] },
+    { "part": "inter-", "kind": "字首", "meaning": "互相、之間", "words": ["interlock 安全連鎖", "intermittent 間歇的", "interrupt 插話打斷", "interface 介面"] },
+    { "part": "sub-", "kind": "字首", "meaning": "次級、子系統、下方", "words": ["subsystem 子系統", "substrate 封裝基板", "submit 提交報告"] },
+    { "part": "mis-", "kind": "字首", "meaning": "錯誤的", "words": ["misjudgment 誤判", "mismatch 不相符", "misunderstanding 誤解"] },
+    { "part": "over-", "kind": "字首", "meaning": "過度、超出、翻過", "words": ["overtime 加班", "overkill 過殺誤判", "handover 交接", "overview 總覽"] },
+    { "part": "micro- / nano-", "kind": "字首", "meaning": "微米 / 奈米（極微小）", "words": ["micrometer 測微器", "microscope 顯微鏡", "nanometer 奈米"] },
+    { "part": "auto-", "kind": "字首", "meaning": "自動的", "words": ["automation 自動化", "auto-focus 自動對焦", "auto-align 自動對位"] },
+    { "part": "-tion / -sion", "kind": "字尾", "meaning": "名詞（動作或狀態）", "words": ["installation 裝機", "inspection 檢測", "calibration 校正", "deviation 偏差"] },
+    { "part": "-ment", "kind": "字尾", "meaning": "名詞（工具或結果）", "words": ["equipment 設備", "alignment 對位", "measurement 量測", "attachment 郵件附檔"] },
+    { "part": "-able / -ible", "kind": "字尾", "meaning": "形容詞（可以…的）", "words": ["transferable 可移轉", "reliable 可靠的", "acceptable 可接受", "flexible 彈性的"] },
+    { "part": "-ity", "kind": "字尾", "meaning": "名詞（性質／能力）", "words": ["repeatability 重複性", "continuity 導通性", "priority 優先順序", "stability 穩定性"] },
+    { "part": "-er / -or", "kind": "字尾", "meaning": "執行者／零件／儀器", "words": ["sensor 感測器", "actuator 致動器", "connector 接頭", "fastener 緊固件"] },
+    { "part": "-logy / -meter", "kind": "字根", "meaning": "學科／量測儀表", "words": ["metrology 量測學", "multimeter 三用電表", "micrometer 測微器"] },
+    { "part": "spec- / vis-", "kind": "字根", "meaning": "看、觀察、視覺", "words": ["inspect 檢測", "specification 規格", "vision 視覺", "visible 目視可見"] }
+  ],
+  "antonyms": [
+    { "a": "uptime", "aZh": "稼動運行", "b": "downtime", "bZh": "停機時間", "audioA": "w06_v12_word", "audioB": "w09_v01_word" },
+    { "a": "tighten", "aZh": "鎖緊", "b": "loosen", "bZh": "轉鬆", "audioA": "w07_v06_word", "audioB": "ex_verb_loosen_w" },
+    { "a": "power-on", "aZh": "送電開機", "b": "power-off", "bZh": "斷電關機", "audioA": "w08_v03_word", "audioB": "w08_v03_word" },
+    { "a": "connect", "aZh": "接上線材", "b": "disconnect", "bZh": "拔除線材", "audioA": "ex_verb_connect_w", "audioB": "ex_verb_disconnect_w" },
+    { "a": "install", "aZh": "安裝上去", "b": "remove", "bZh": "拆卸下來", "audioA": "ex_verb_install_w", "audioB": "ex_verb_remove_w" },
+    { "a": "mute", "aZh": "靜音", "b": "unmute", "bZh": "開麥克風", "audioA": "ex_mtg_mute_w", "audioB": "ex_mtg_unmute_w" },
+    { "a": "check-in", "aZh": "報到入住", "b": "check-out", "bZh": "退房結帳", "audioA": "w09_v08_word", "audioB": "ex_trv_checkout_w" },
+    { "a": "false call", "aZh": "過殺（好判壞）", "b": "escape", "bZh": "漏檢（壞漏抓）", "audioA": "w11_v04_word", "audioB": "w11_v05_word" },
+    { "a": "strength", "aZh": "優點強項", "b": "weakness", "bZh": "待改進弱點", "audioA": "w10_v05_word", "audioB": "w10_v06_word" },
+    { "a": "sensor", "aZh": "感測器（眼）", "b": "actuator", "bZh": "致動器（手腳）", "audioA": "w01_v11_word", "audioB": "w06_v01_word" },
+    { "a": "on schedule", "aZh": "如期進度", "b": "delay", "bZh": "延遲落後", "audioA": "w09_v11_word", "audioB": "ex_trv_delay_w" },
+    { "a": "approve", "aZh": "核准放行", "b": "cancel", "bZh": "取消中止", "audioA": "ex_off_approve_w", "audioB": "ex_mtg_cancel_w" }
+  ]
+}

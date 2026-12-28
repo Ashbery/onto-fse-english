@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'onto-fse-textbook-';
-const CACHE_NAME = 'onto-fse-textbook-v3.0.0';
+const CACHE_NAME = 'onto-fse-textbook-v4.0.0';
 
 const APP_SHELL = [
   './',
@@ -16,6 +16,11 @@ const APP_SHELL = [
   './data/manifest.json',
   './data/industry.json',
   './data/roadmap.json',
+  './data/phonics.json',
+  './data/memory.json',
+  './data/grammar.json',
+  './data/office.json',
+  './data/vocab_extra.json',
   './data/weeks/w01.json',
   './data/weeks/w02.json',
   './data/weeks/w03.json',
@@ -63,7 +68,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for MP3 clips & icons
   if (url.pathname.includes('/audio/mp3/') || url.pathname.includes('/icons/')) {
     event.respondWith(
       caches.match(req).then((cached) => {
@@ -80,7 +84,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first (with offline cache fallback) for HTML, CSS, JS, JSON
   event.respondWith(
     fetch(req)
       .then((res) => {

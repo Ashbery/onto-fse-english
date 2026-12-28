@@ -1,0 +1,142 @@
+{
+  "title": "發音與音節特訓館",
+  "oneLine": "不用背音標也能唸對！學會「拆音節、找大寫重音、避開靜音地雷」3 招，再長的英文單字都能自己切開唸。",
+  "syllableRules": [
+    {
+      "no": "1",
+      "title": "找母音，數節拍",
+      "short": "A E I O U 決定一個字有幾拍",
+      "detail": "每個母音群就是 1 個音節（就像打拍子）。字尾不發音的 e 不算拍。",
+      "example": "in-spec-tion（3 拍） · me-trol-o-gy（4 拍）"
+    },
+    {
+      "no": "2",
+      "title": "大寫重音唸響亮",
+      "short": "本手冊大寫音節就是重音",
+      "detail": "英文跟中文四聲不同，靠「強弱拍」分辨意思！大寫那拍拉長稍微高一點，其餘輕輕帶過。",
+      "example": "me-TRO-lo-gy（別唸 ME-tro-lo-gy）"
+    },
+    {
+      "no": "3",
+      "title": "黃金字尾定重音",
+      "short": "-tion / -ity 重音固定在前一拍",
+      "detail": "看到 -tion（唸「筍」）或 -ity（唸「提」），重音 99% 落在它正前面那一拍！",
+      "example": "ca-li-BRAY-shun · re-pee-ta-BI-li-tee"
+    },
+    {
+      "no": "4",
+      "title": "避開 4 個靜音地雷",
+      "short": "wr- / pn- / -gn- / -st- 有不發音字母",
+      "detail": "別逐個字母硬唸！wrench（w 靜音）、pneumatic（p 靜音）、alignment（g 靜音）、receipt（p 靜音）。",
+      "example": "wrench → RENCH · receipt → re-SEET"
+    }
+  ],
+  "alphabet": [
+    { "letter": "A", "sound": "/æ/ 愛、/eɪ/ 欸", "tip": "嘴巴張大發「愛」或直接唸字母 A", "sample": "align", "zh": "對位" },
+    { "letter": "B", "sound": "/b/ ㄅ", "tip": "雙唇緊閉再彈開", "sample": "board", "zh": "板卡" },
+    { "letter": "C", "sound": "/k/ ㄎ、/s/ ㄙ", "tip": "接 e/i/y 唸 s，其餘多唸 k", "sample": "clean", "zh": "清潔" },
+    { "letter": "D", "sound": "/d/ ㄉ", "tip": "舌尖點上牙齦後輕彈", "sample": "data", "zh": "數據" },
+    { "letter": "E", "sound": "/ɛ/ ㄝ、/iː/ 伊", "tip": "短音像「ㄝ」，長音像「伊」", "sample": "edge", "zh": "邊緣" },
+    { "letter": "F", "sound": "/f/ ㄈ", "tip": "上門牙輕碰下嘴唇吹氣", "sample": "focus", "zh": "對焦" },
+    { "letter": "G", "sound": "/g/ ㄍ、/dʒ/ ㄐ", "tip": "多唸「ㄍ」，在 e/i 前常唸「ㄐ」", "sample": "gauge", "zh": "量規" },
+    { "letter": "H", "sound": "/h/ ㄏ", "tip": "輕輕哈氣；honest 開頭不發音", "sample": "handover", "zh": "交接" },
+    { "letter": "I", "sound": "/ɪ/ 依、/aɪ/ 愛", "tip": "短音輕短「依」，長音「愛」", "sample": "inspect", "zh": "檢測" },
+    { "letter": "J", "sound": "/dʒ/ ㄐ", "tip": "嘴唇微噘發濁音「爵」", "sample": "job", "zh": "作業" },
+    { "letter": "K", "sound": "/k/ ㄎ", "tip": "乾淨送氣；kn- 開頭 k 不發音", "sample": "key", "zh": "扳手/鑰匙" },
+    { "letter": "L", "sound": "/l/ ㄌ", "tip": "舌尖頂住上排門牙後方！別捲舌", "sample": "level", "zh": "水平" },
+    { "letter": "M", "sound": "/m/ ㄇ", "tip": "收尾也要把雙唇閉起來喔", "sample": "meter", "zh": "電表" },
+    { "letter": "N", "sound": "/n/ ㄋ", "tip": "收尾舌尖頂上牙齦，別唸成 ng", "sample": "note", "zh": "備註" },
+    { "letter": "O", "sound": "/ɑ/ 啊、/oʊ/ 歐", "tip": "美式短 o 像「啊」，長 o 像「歐」", "sample": "optics", "zh": "光學" },
+    { "letter": "P", "sound": "/p/ ㄆ", "tip": "雙唇爆破；pn- 如 pneumatic 不發音", "sample": "power", "zh": "電源" },
+    { "letter": "Q", "sound": "/kw/ 虧", "tip": "幾乎都配 u 唸「虧 kw」", "sample": "quality", "zh": "品質" },
+    { "letter": "R", "sound": "/r/ ㄦ", "tip": "舌頭往後微捲不碰上顎，嘴唇略圓", "sample": "repair", "zh": "維修" },
+    { "letter": "S", "sound": "/s/ ㄙ、/z/ ㄗ", "tip": "上下牙靠攏吐氣；兩母音間常唸 z", "sample": "sensor", "zh": "感測器" },
+    { "letter": "T", "sound": "/t/ ㄊ", "tip": "美式兩母音間常軟化成輕彈 d 音", "sample": "torque", "zh": "扭力" },
+    { "letter": "U", "sound": "/ʌ/ 呃、/juː/ 優", "tip": "短音輕短「呃」（如 up）", "sample": "uptime", "zh": "稼動時間" },
+    { "letter": "V", "sound": "/v/ 咬唇濁音", "tip": "上門牙輕咬下嘴唇震動！絕非 w", "sample": "verify", "zh": "驗證" },
+    { "letter": "W", "sound": "/w/ ㄨ", "tip": "雙唇嘟圓再打開；wr- 不發音", "sample": "wafer", "zh": "晶圓" },
+    { "letter": "X", "sound": "/ks/ 克司", "tip": "像 k+s 連唸（hex、fix）", "sample": "hex", "zh": "六角" },
+    { "letter": "Y", "sound": "/j/ 耶、/i/ 伊", "tip": "字首唸「耶」，字尾常唸「伊」", "sample": "yield", "zh": "良率" },
+    { "letter": "Z", "sound": "/z/ ㄗ震動", "tip": "像蜜蜂嗡嗡聲，喉嚨要震動", "sample": "zero", "zh": "歸零" }
+  ],
+  "traps": [
+    {
+      "id": "t01",
+      "pair": "torque",
+      "wrong": "誤唸：透-Q (tor-que)",
+      "right": "正解：TORK（單音節，押韻 fork）",
+      "mouth": "嘴唇微圓唸「托」，舌捲 r 再輕點 k，只有 1 拍！",
+      "audio": "w01_v12_word"
+    },
+    {
+      "id": "t02",
+      "pair": "metrology",
+      "wrong": "誤唸：meter-logy / 氣象學",
+      "right": "正解：me-TRO-lo-gy（重音在第 2 拍 TRO）",
+      "mouth": "輕輕唸 me，第二拍張大嘴唸 TRO，後面 lo-gy 輕帶過。",
+      "audio": "w01_v04_word"
+    },
+    {
+      "id": "t03",
+      "pair": "recipe vs receipt",
+      "wrong": "誤混：配方跟收據全唸成 re-saip",
+      "right": "配方 RE-si-pee（3 拍）｜收據 re-SEET（p 不發音）",
+      "mouth": "機台配方字尾一定要唸出「皮 pee」；報帳收據直接忽略 p 唸「瑞-席特」。",
+      "audio": "w05_v08_word"
+    },
+    {
+      "id": "t04",
+      "pair": "V vs W（verify / valve）",
+      "wrong": "誤唸：把 verify 唸成 we-ri-fy",
+      "right": "正解：上門牙輕碰下唇、喉嚨震動（VE-ri-fai）",
+      "mouth": "唸 V 時手摸喉嚨會震動；唸 W（wafer）則是雙唇嘟圓，牙齒絕不碰嘴唇。",
+      "audio": "w01_v09_word"
+    },
+    {
+      "id": "t05",
+      "pair": "TH（thread / threshold）",
+      "wrong": "誤唸：把 thread 唸成 s-read",
+      "right": "正解：舌尖輕輕伸出上下門牙間吐氣（THRED）",
+      "mouth": "只要讓舌尖露出 2 毫米輕吐氣，立刻脫離台式 s 音！",
+      "audio": "w07_v05_word"
+    },
+    {
+      "id": "t06",
+      "pair": "pneumatic / alignment",
+      "wrong": "誤唸：把靜音 p 或 g 硬唸出來",
+      "right": "正解：nyoo-MA-tik（p 靜音）｜a-LAIN-ment（g 靜音）",
+      "mouth": "pn- 直接從 n 起音；-gn- 直接忽略 g 唸長母音 AI。",
+      "audio": "w04_v03_word"
+    },
+    {
+      "id": "t07",
+      "pair": "fastener / wrench",
+      "wrong": "誤唸：把 t 或 w 硬唸出來",
+      "right": "正解：FA-se-ner（t 靜音）｜RENCH（w 靜音）",
+      "mouth": "fastener 就像 listen 一樣 t 不發音；wr- 開頭通通從 r 開始捲舌。",
+      "audio": "w07_v04_word"
+    },
+    {
+      "id": "t08",
+      "pair": "colleague vs college",
+      "wrong": "誤唸：把同事說成大學",
+      "right": "同事 KO-leeg（尾音長 eeg）｜大學 KO-lij（尾音短 lij）",
+      "mouth": "同事的字尾要拉長唸「里格」，就不會讓老外以為你在講念大學！",
+      "audio": "w03_v10_word"
+    }
+  ],
+  "syllableDrills": [
+    { "en": "installation", "parts": ["in", "sta", "LAY", "shun"], "stress": 2, "zh": "裝機", "audio": "w01_v01_word" },
+    { "en": "metrology", "parts": ["me", "TRO", "lo", "gy"], "stress": 1, "zh": "量測", "audio": "w01_v04_word" },
+    { "en": "calibration", "parts": ["ka", "li", "BRAY", "shun"], "stress": 2, "zh": "校正", "audio": "w01_v05_word" },
+    { "en": "procedure", "parts": ["pro", "SEE", "jer"], "stress": 1, "zh": "作業程序", "audio": "w01_v06_word" },
+    { "en": "repeatability", "parts": ["re", "pee", "ta", "BI", "li", "tee"], "stress": 3, "zh": "重複性", "audio": "w05_v10_word" },
+    { "en": "intermittent", "parts": ["in", "ter", "MI", "tent"], "stress": 2, "zh": "間歇性的", "audio": "w06_v08_word" },
+    { "en": "solenoid", "parts": ["SO", "le", "noid"], "stress": 0, "zh": "電磁線圈", "audio": "w06_v02_word" },
+    { "en": "deviation", "parts": ["dee", "vee", "AY", "shun"], "stress": 2, "zh": "偏差", "audio": "w07_v08_word" },
+    { "en": "preventive", "parts": ["pre", "VEN", "tiv"], "stress": 1, "zh": "預防性的", "audio": "w08_v06_word" },
+    { "en": "itinerary", "parts": ["ai", "TI", "ne", "rair", "ee"], "stress": 1, "zh": "差旅行程表", "audio": "w09_v07_word" },
+    { "en": "transferable", "parts": ["trans", "FER", "a", "bul"], "stress": 1, "zh": "可移轉的", "audio": "w10_v03_word" },
+    { "en": "necessarily", "parts": ["ne", "se", "SAIR", "i", "lee"], "stress": 2, "zh": "必然地", "audio": "w11_v01_word" }
+  ]
+}
