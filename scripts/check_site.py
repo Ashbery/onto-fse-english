@@ -1,11 +1,12 @@
-"""Automated quality gate for Semiconductor Equipment FSE Mobile Web Textbook v4.0."""
+"""Automated quality gate for Semiconductor Equipment FSE Mobile Web Textbook v5.0."""
 import json
 import sys
 from pathlib import Path
 
 PROJ = Path("H:/Projects/onto-fse-english")
-DATA = PROJ / "data"
-MP3 = PROJ / "audio" / "mp3"
+PUB = PROJ / "public"
+DATA = PUB / "data"
+MP3 = PUB / "audio" / "mp3"
 
 errors = []
 warnings = []
@@ -25,10 +26,10 @@ def need_audio(aid: str, ctx: str, check_declared: bool = False):
 
 
 manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
-assert manifest.get("version") == "4.0.0", f"unexpected version: {manifest.get('version')}"
+assert manifest.get("version") == "5.0.0", f"unexpected version: {manifest.get('version')}"
 
 # 1. Industry
-ind = json.loads((PROJ / manifest["modules"]["industry"]).read_text(encoding="utf-8"))
+ind = json.loads((PUB / manifest["modules"]["industry"]).read_text(encoding="utf-8"))
 for d in ind["domains"]:
     declared_audio.add(d["audioId"])
     need_audio(d["audioId"], f"industry.{d['id']}")
@@ -36,7 +37,7 @@ for d in ind["domains"]:
 # 2. All 12 Weeks
 counts = {"vocab": 0, "frames": 0, "spoken": 0, "quiz": 0}
 for wmeta in manifest["modules"]["weeks"]:
-    w = json.loads((PROJ / wmeta["file"]).read_text(encoding="utf-8"))
+    w = json.loads((PUB / wmeta["file"]).read_text(encoding="utf-8"))
     counts["vocab"] += len(w["vocab"])
     counts["frames"] += len(w["frames"])
     counts["spoken"] += len(w["spoken"])
@@ -58,7 +59,7 @@ for wmeta in manifest["modules"]["weeks"]:
             errors.append(f"{w['id']}.quiz.{q['id']} invalid options")
 
 # 3. Extra 156 Vocab -> Total 300 Words!
-vex = json.loads((PROJ / manifest["modules"]["vocabExtra"]).read_text(encoding="utf-8"))
+vex = json.loads((PUB / manifest["modules"]["vocabExtra"]).read_text(encoding="utf-8"))
 extra_words = vex["words"]
 assert counts["vocab"] + len(extra_words) == 300, f"expected 300 total words, got {counts['vocab'] + len(extra_words)}"
 for v in extra_words:
@@ -67,7 +68,7 @@ for v in extra_words:
     need_audio(v["audioEx"], f"vocabExtra.{v['id']}.e")
 
 # 4. Grammar 8 Visual Lessons
-gr = json.loads((PROJ / manifest["modules"]["grammar"]).read_text(encoding="utf-8"))
+gr = json.loads((PUB / manifest["modules"]["grammar"]).read_text(encoding="utf-8"))
 assert len(gr["lessons"]) == 8
 for l in gr["lessons"]:
     for ex in l["examples"]:
@@ -77,7 +78,7 @@ for l in gr["lessons"]:
     need_audio(l["builder"]["audioId"], f"grammar.{l['id']}.builder")
 
 # 5. Office & Daily Communication
-off = json.loads((PROJ / manifest["modules"]["office"]).read_text(encoding="utf-8"))
+off = json.loads((PUB / manifest["modules"]["office"]).read_text(encoding="utf-8"))
 off_items = sum(len(s["items"]) for s in off["sections"])
 for s in off["sections"]:
     for it in s["items"]:
@@ -85,7 +86,7 @@ for s in off["sections"]:
         need_audio(it["audioId"], f"office.{it['id']}")
 
 # 6. Interview 32 Qs
-iv = json.loads((PROJ / manifest["modules"]["interview"]).read_text(encoding="utf-8"))
+iv = json.loads((PUB / manifest["modules"]["interview"]).read_text(encoding="utf-8"))
 assert len(iv["questions"]) == 32
 for q in iv["questions"]:
     declared_audio.add(q["questionAudio"])
@@ -95,7 +96,7 @@ for q in iv["questions"]:
         need_audio(lv["audio"], f"interview.{q['id']}.lv{lv['lv']}")
 
 # 7. SOP 6 Labs
-sop = json.loads((PROJ / manifest["modules"]["sop"]).read_text(encoding="utf-8"))
+sop = json.loads((PUB / manifest["modules"]["sop"]).read_text(encoding="utf-8"))
 assert len(sop["procedures"]) == 6
 for proc in sop["procedures"]:
     for fu in proc["followUps"]:
@@ -104,39 +105,41 @@ for proc in sop["procedures"]:
         need_audio(fu["aAudio"], f"sop.{proc['id']}.{fu['id']}.a")
 
 # 8. Cross-check Phonics, Memory, Flashcards references
-ph = json.loads((PROJ / manifest["modules"]["phonics"]).read_text(encoding="utf-8"))
+ph = json.loads((PUB / manifest["modules"]["phonics"]).read_text(encoding="utf-8"))
 for t in ph["traps"]:
     need_audio(t["audio"], f"phonics.trap.{t['id']}", check_declared=True)
 for sd in ph["syllableDrills"]:
     need_audio(sd["audio"], f"phonics.drill.{sd['en']}", check_declared=True)
 
-mem = json.loads((PROJ / manifest["modules"]["memory"]).read_text(encoding="utf-8"))
+mem = json.loads((PUB / manifest["modules"]["memory"]).read_text(encoding="utf-8"))
 for a in mem["antonyms"]:
     need_audio(a["audioA"], f"memory.ant.{a['a']}", check_declared=True)
     need_audio(a["audioB"], f"memory.ant.{a['b']}", check_declared=True)
 
-fc = json.loads((PROJ / manifest["modules"]["flashcards"]).read_text(encoding="utf-8"))
+fc = json.loads((PUB / manifest["modules"]["flashcards"]).read_text(encoding="utf-8"))
 for c in fc["cards"]:
     if c.get("audio"):
         need_audio(c["audio"], f"flashcard.{c['id']}", check_declared=True)
 
 # 9. Check Roadmap shortTitle CJK length guard (<= 11 chars so 360px phones NEVER wrap awkwardly!)
-rm = json.loads((PROJ / manifest["modules"]["roadmap"]).read_text(encoding="utf-8"))
+rm = json.loads((PUB / manifest["modules"]["roadmap"]).read_text(encoding="utf-8"))
 for phs in rm["phases"]:
     for wk in phs["weeks"]:
         if len(wk.get("shortTitle", "")) > 11:
             errors.append(f"WEEK SHORT TITLE TOO LONG ({len(wk['shortTitle'])}): {wk['shortTitle']}")
 
 for req in (
-    "index.html", "manifest.webmanifest", "sw.js", "DESIGN.md", "README.md",
-    "css/app.css", "js/app.js", "js/profiles.js", "js/diagrams.js", "js/icons.js",
-    "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
+    "index.html", "package.json", "vite.config.ts", "DESIGN.md", "README.md",
+    "public/manifest.webmanifest", "public/sw.js",
+    "public/images/pic_tools.webp", "public/images/pic_machine.webp",
+    "public/images/pic_office.webp", "public/images/pic_fab.webp",
+    "public/icons/icon-192.png", "public/icons/icon-512.png", "public/icons/apple-touch-icon.png",
 ):
     if not (PROJ / req).exists():
         errors.append(f"MISSING FILE: {req}")
 
 print(
-    f"v4.0 Audit: 300 vocab ({counts['vocab']}+{len(extra_words)}) | 8 visual grammar | "
+    f"v5.0 Audit: 300 vocab ({counts['vocab']}+{len(extra_words)}) | 8 visual grammar | "
     f"{off_items} office/meeting/daily + {len(off['emails'])} email templates | "
     f"{len(ph['alphabet'])} phonics A-Z + {len(ph['syllableDrills'])} syllable drills | "
     f"{len(mem['roots'])} roots + {len(mem['antonyms'])} antonyms | "

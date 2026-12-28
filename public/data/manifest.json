@@ -1,11 +1,11 @@
 {
   "schemaVersion": 3,
-  "version": "4.0.0",
+  "version": "5.0.0",
   "updatedAt": "2026-12-29",
   "title": "半導體設備 FSE 英文實戰手冊",
   "shortTitle": "FSE 英文手冊",
   "subtitle": "零基礎 12 週全能版｜300 核心詞庫 × 發音音節 × 記單字法 × 8 套圖解文法 × 辦公室溝通 × 一面 32 題 × 6 套 SOP",
-  "releaseNotes": "v4.0 全面視覺減壓＋互動學習升級：補齊 9 套 GitHub 行動端 CJK 排版／微互動／視覺圖解／英語教學 Skill（總計 22 倉 188 份 SKILL.md），徹底根除手機斷詞亂換行與文字牆；新增發音與音節特訓館、科學記單字館、8 套圖解文法＋互動積木造句、辦公室／會議／Email／生活溝通館、300 核心詞庫、3 張可點擊看圖點字圖解與中英配對／聽音辨詞遊戲，並補齊全部雙聲線 VoxCPM2 語音。",
+  "releaseNotes": "v5.0 全面淘汰手刻原生 CSS 與手繪醜 SVG！正式以 React 19 + Vite 6 + Tailwind v4 + shadcn/ui + Magic UI + Motion Primitives + React Bits + Motion 物理彈簧動效 + Vaul 原生底抽屜 + Sonner 吐司 + Lucide 專業圖示 + Canvas Confetti + 4 張實繪 3D 工作室級設備與辦公插圖徹底重建，並嚴格遵照 emilkowalski/skills 動效與行動端手感規範。",
   "voices": {
     "teacher_f": {
       "label": "美式女老師",

@@ -10,9 +10,9 @@ from pathlib import Path
 import soundfile as sf
 
 PROJ = Path("H:/Projects/onto-fse-english")
-DATA_DIR = PROJ / "data"
+DATA_DIR = PROJ / "public" / "data"
 ANCHOR_DIR = PROJ / "scripts" / "anchors"
-MP3_DIR = PROJ / "audio" / "mp3"
+MP3_DIR = PROJ / "public" / "audio" / "mp3"
 CACHE_DIR = Path("H:/Temp/voxcpm-test/cache")
 STATE_FILE = PROJ / "scripts" / ".audio_build_cache.json"
 

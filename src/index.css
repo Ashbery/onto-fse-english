@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-tint: var(--surface-tint);
+  --color-border: var(--border);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-ink);
+  --color-muted-foreground: var(--ink-2);
+
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  --animate-rippling: rippling var(--duration) ease-out;
+}
+
+@keyframes shimmer-slide {
+  to {
+    transform: translate(calc(100cqw - 100%), 0);
+  }
+}
+
+@keyframes spin-around {
+  0% {
+    transform: translateZ(0) rotate(0);
+  }
+  15%, 35% {
+    transform: translateZ(0) rotate(90deg);
+  }
+  65%, 85% {
+    transform: translateZ(0) rotate(270deg);
+  }
+  100% {
+    transform: translateZ(0) rotate(360deg);
+  }
+}
+
+@keyframes rippling {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes eq-bar {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes pin-pulse {
+  0% { transform: scale(1); opacity: 0.72; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+
+/* ============================================================
+   3 Curated Themes (Field Cleanroom / Warm Paper / AAA Night)
+   Strictly honoring chinese-typography.md & emil-design-eng
+   ============================================================ */
+:root,
+html[data-look="field"] {
+  --bg: #F5F7F6;
+  --surface: #FFFFFF;
+  --surface-tint: #ECF2F0;
+  --border: #DCE5E2;
+  --ink: #0F1C1E;
+  --ink-2: #4A6064;
+  --ink-3: #6B8286;
+  --accent: #0D7377;
+  --accent-deep: #09565A;
+  --accent-soft: #E3F3F2;
+  --accent-border: #B5DFDC;
+  --accent-ink: #FFFFFF;
+  --warm: #C26518;
+  --warm-deep: #964C0E;
+  --warm-soft: #FEF3E7;
+  --warm-border: #F5CBA0;
+  --danger: #C53030;
+  --danger-soft: #FEECEC;
+  --danger-border: #F6BDBD;
+  --ok: #15803D;
+  --ok-deep: #116230;
+  --ok-soft: #E9F9EF;
+  --ok-border: #A7E5BF;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html[data-look="paper"] {
+  --bg: #FAF6EE;
+  --surface: #FFFDF9;
+  --surface-tint: #F2ECE0;
+  --border: #E5DCCB;
+  --ink: #231D15;
+  --ink-2: #5D5244;
+  --ink-3: #7E7262;
+  --accent: #1B635E;
+  --accent-deep: #124A46;
+  --accent-soft: #E6F2F0;
+  --accent-border: #B9DBD6;
+  --accent-ink: #FFFFFF;
+  --warm: #B85D14;
+  --warm-deep: #8D450B;
+  --warm-soft: #FBF0DF;
+  --warm-border: #EAC497;
+  --danger: #BA3030;
+  --danger-soft: #FCECEC;
+  --danger-border: #F1BDBD;
+  --ok: #217346;
+  --ok-deep: #185734;
+  --ok-soft: #E9F6EE;
+  --ok-border: #B3DEC2;
+}
+
+html[data-look="night"] {
+  --bg: #0B1117;
+  --surface: #131B24;
+  --surface-tint: #1B2734;
+  --border: #263545;
+  --ink: #EDF3F8;
+  --ink-2: #9EB1C3;
+  --ink-3: #768B9E;
+  --accent: #2DD4BF;
+  --accent-deep: #149E8E;
+  --accent-soft: #102B2D;
+  --accent-border: #1F5756;
+  --accent-ink: #071919;
+  --warm: #F59E42;
+  --warm-deep: #C97A24;
+  --warm-soft: #2B1F11;
+  --warm-border: #5E4020;
+  --danger: #F87171;
+  --danger-soft: #2D1517;
+  --danger-border: #63282C;
+  --ok: #4ADE80;
+  --ok-deep: #22A556;
+  --ok-soft: #12291C;
+  --ok-border: #235938;
+}
+
+/* ============================================================
+   Mobile-Native Platform Layer (emilkowalski/mobile-native)
+   ============================================================ */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  color-scheme: light;
+  overflow-x: clip;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-look="night"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.66;
+  letter-spacing: 0;
+  line-break: strict;
+  overflow-x: clip;
+  overscroll-behavior: none;
+}
+
+button, [role="button"], .tappable {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input, textarea, select {
+  font-size: 16px; /* Prevents iOS Safari unwanted auto-zoom */
+}
+
+/* Duolingo-inspired crisp tactile 3D push button (100ms ease-out per emil-design-eng) */
+.btn-3d {
+  box-shadow: 0 3px 0 0 var(--accent-deep);
+  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out), background-color 140ms ease;
+}
+.btn-3d:active:not(:disabled) {
+  transform: translateY(2px) scale(0.985);
+  box-shadow: 0 1px 0 0 var(--accent-deep);
+}
+
+.btn-3d-surface {
+  box-shadow: 0 3px 0 0 var(--border);
+  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out), border-color 140ms ease, background-color 140ms ease;
+}
+.btn-3d-surface:active:not(:disabled) {
+  transform: translateY(2px) scale(0.985);
+  box-shadow: 0 1px 0 0 var(--border);
+}
+
+.btn-3d-warm {
+  box-shadow: 0 3px 0 0 var(--warm-deep);
+  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out);
+}
+.btn-3d-warm:active:not(:disabled) {
+  transform: translateY(2px) scale(0.985);
+  box-shadow: 0 1px 0 0 var(--warm-deep);
+}
+
+.btn-3d-ok {
+  box-shadow: 0 3px 0 0 var(--ok-deep);
+  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out);
+}
+.btn-3d-ok:active:not(:disabled) {
+  transform: translateY(2px) scale(0.985);
+  box-shadow: 0 1px 0 0 var(--ok-deep);
+}
+
+/* Strictly hover-gated elevation so touch screens NEVER stick in hover state */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition: transform 180ms var(--ease-out), border-color 160ms ease, box-shadow 180ms var(--ease-out);
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-border);
+    box-shadow: 0 10px 26px -12px rgba(13, 115, 119, 0.22);
+  }
+}
+
+.eq-bar {
+  display: inline-block;
+  width: 3px;
+  height: 13px;
+  border-radius: 99px;
+  background: currentColor;
+  transform-origin: bottom center;
+  animation: eq-bar 680ms ease-in-out infinite;
+}
+
+.pin-ring {
+  animation: pin-pulse 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Real reduced-motion discipline (oil-motion-effect & emil-design-eng):
+   strip positional/scale/loop motion while keeping gentle opacity transitions */
+@media (prefers-reduced-motion: reduce) {
+  .pin-ring, .eq-bar {
+    animation: none !important;
+  }
+  .btn-3d:active:not(:disabled),
+  .btn-3d-surface:active:not(:disabled),
+  .btn-3d-warm:active:not(:disabled),
+  .btn-3d-ok:active:not(:disabled),
+  .hover-lift:hover {
+    transform: none !important;
+  }
+}

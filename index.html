@@ -1,103 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant" data-look="field">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0D6E6E" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="FSE英文手冊" />
-  <meta name="description" content="零基礎 12 週半導體設備 FSE 英文實戰手冊：300 核心詞、發音音節、科學記單字、8 套圖解文法、辦公室溝通、外商一面 32 題與互動練習。" />
-  <title>FSE 英文實戰手冊｜半導體設備 × 辦公室 × 面試</title>
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
-  <!-- Strictly per chinese-typography.md: lightweight Latin/Mono webfonts only; CJK uses crisp native PingFang TC / JhengHei stack -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/app.css" />
-</head>
-<body>
-  <!-- Desktop / Tablet Left Book TOC Sidebar (hidden on mobile < 920px) -->
-  <aside id="sidebar" class="sidebar" aria-label="教材目錄"></aside>
-
-  <!-- Main Shell -->
-  <div class="shell">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="topbar-row">
-          <button id="btn-top-left" class="brand-btn" type="button" aria-label="回到主頁">
-            <span class="brand-dot" aria-hidden="true"></span>
-            <span class="brand-text" id="top-title">FSE 英文手冊</span>
-          </button>
-          <div class="topbar-actions">
-            <button id="btn-speed" class="chip-ctrl mono" type="button" aria-label="切換播放語速">0.85x</button>
-            <button id="btn-profile-open" class="profile-pill" type="button" aria-label="切換使用者與外觀設定">
-              <span id="top-avatar" class="avatar-dot"></span>
-              <span id="top-username" class="profile-pill-name">學習者 A</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Clean inline single-row update bar (NEVER floats over header or wraps awkwardly!) -->
-        <div id="update-banner" class="update-strip" hidden role="status" aria-live="polite">
-          <span id="update-banner-text" class="update-msg">新版教材已就緒，進度會保留</span>
-          <button id="btn-apply-update" class="btn-update-now" type="button">立即更新</button>
-        </div>
-
-        <!-- 4-Stage Scaffolding bar (shown only on active reading views) -->
-        <div id="scaffold-wrap" class="scaffold-wrap" hidden>
-          <div class="scaffold-bar" role="radiogroup" aria-label="學習輔助強度切換">
-            <button class="scaffold-opt" data-scaffold="full" role="radio" aria-checked="true" type="button">全輔助</button>
-            <button class="scaffold-opt" data-scaffold="bilingual" role="radio" aria-checked="false" type="button">中英</button>
-            <button class="scaffold-opt" data-scaffold="en_only" role="radio" aria-checked="false" type="button">遮中文</button>
-            <button class="scaffold-opt" data-scaffold="blind" role="radio" aria-checked="false" type="button">盲測</button>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <main id="app" class="reading-col" tabindex="-1">
-      <div class="loading-box">載入中…</div>
-    </main>
-  </div>
-
-  <!-- Profile, Device & Reader Look Bottom Sheet -->
-  <div id="profile-modal" class="sheet-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
-    <div class="sheet-drawer">
-      <div class="sheet-handle" aria-hidden="true"></div>
-      <div class="drawer-head">
-        <h2 id="profile-modal-title" style="margin:0;font-size:1.08rem;font-weight:600">使用者檔案與閱讀外觀</h2>
-        <button id="btn-profile-close" class="icon-btn" type="button" aria-label="關閉視窗"></button>
-      </div>
-      <div id="profile-modal-body" class="drawer-body"></div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
-
-  <!-- Mobile Fixed Bottom 4-Tab Thumb Navigation (48dp+ touch targets + safe-area) -->
-  <nav class="bottom-nav" aria-label="主導覽列">
-    <button class="nav-btn active" data-nav="home" type="button">
-      <span class="nav-ic" data-icon="home"></span>
-      <span>主頁</span>
-    </button>
-    <button class="nav-btn" data-nav="learn" type="button">
-      <span class="nav-ic" data-icon="book"></span>
-      <span>課程館</span>
-    </button>
-    <button class="nav-btn" data-nav="practice" type="button">
-      <span class="nav-ic" data-icon="spark"></span>
-      <span>互動練</span>
-    </button>
-    <button class="nav-btn" data-nav="interview" type="button">
-      <span class="nav-ic" data-icon="mic"></span>
-      <span>面試SOP</span>
-      <span id="nav-due-badge" class="nav-badge" hidden>0</span>
-    </button>
-  </nav>
-
-  <script type="module" src="./js/app.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F5F7F6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="FSE英文手冊" />
+    <meta
+      name="description"
+      content="零基礎 12 週半導體設備 FSE 英文實戰手冊：300 核心詞、發音音節、科學記單字、8 套圖解文法、辦公室溝通、外商一面 32 題與互動練習。"
+    />
+    <title>FSE 英文實戰手冊｜半導體設備 × 辦公室 × 面試</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
