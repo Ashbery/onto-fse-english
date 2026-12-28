@@ -1,0 +1,6 @@
+# Local GPU anchor wavs (48kHz raw anchors stay local; only tiny normalized MP3s ship to GitHub Pages)
+scripts/anchors/*.wav
+scripts/.audio_build_cache.json
+__pycache__/
+*.pyc
+.DS_Store

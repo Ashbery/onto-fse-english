@@ -1,0 +1,22 @@
+{
+  "cards": [
+    { "id": "c01", "layer": "L1", "layerName": "認詞聽音", "front": "metrology", "frontHint": "me-TRO-lo-gy（聽音想中文）", "back": "量測（精準量厚度、線寬與 3D 尺寸）", "note": "Onto 核心強項；別和氣象 meteorology 搞混。", "audio": "w01_v04_word" },
+    { "id": "c02", "layer": "L1", "layerName": "認詞聽音", "front": "inspection", "frontHint": "in-SPEK-shun", "back": "檢測（抓晶圓／封裝外觀與 2D/3D 缺陷）", "note": "Dragonfly、Firefly 屬於這一類。", "audio": "w01_v03_word" },
+    { "id": "c03", "layer": "L1", "layerName": "認詞聽音", "front": "installation", "frontHint": "in-sta-LAY-shun", "back": "裝機、設備安裝", "note": "Ramp FSE 主力戰場。", "audio": "w01_v01_word" },
+    { "id": "c04", "layer": "L1", "layerName": "認詞聽音", "front": "troubleshooting", "frontHint": "TRU-bul-shoo-ting", "back": "故障排除、系統化查修", "note": "trouble（問題）+ shooting（解決）。", "audio": "w01_v02_word" },
+    { "id": "c05", "layer": "L1", "layerName": "認詞聽音", "front": "calibration", "frontHint": "ka-li-BRAY-shun", "back": "校正（對準量測基準）", "note": "驗收前必做的關鍵檢查。", "audio": "w01_v05_word" },
+    { "id": "c06", "layer": "L1", "layerName": "認詞聽音", "front": "procedure", "frontHint": "pro-SEE-jer", "back": "標準作業程序（SOP 文件）", "note": "一面常考現場即讀即答英文 Procedure。", "audio": "w01_v06_word" },
+    { "id": "c07", "layer": "L1", "layerName": "認詞聽音", "front": "torque", "frontHint": "TORK（單音節！）", "back": "扭力（規定鎖附力道，單位如 N·m）", "note": "與 fork 押韻，絕不亂猜數值。", "audio": "w01_v12_word" },
+    { "id": "c08", "layer": "L1", "layerName": "認詞聽音", "front": "verify", "frontHint": "VE-ri-fai（上牙碰下唇）", "back": "驗證（修好後重測確認穩定）", "note": "比 check 更有工程專業感。", "audio": "w01_v09_word" },
+    { "id": "c09", "layer": "L1", "layerName": "認詞聽音", "front": "acceptance", "frontHint": "ak-SEP-tans", "back": "客戶驗收（達標簽收）", "note": "acceptance criteria = 驗收標準。", "audio": "w01_v08_word" },
+    { "id": "c10", "layer": "L1", "layerName": "認詞聽音", "front": "yield", "frontHint": "YEELD（長音）", "back": "良率（合格比例）", "note": "英文口語必備詞。", "audio": "w01_v10_word" },
+    { "id": "c11", "layer": "L2", "layerName": "句骨理解", "front": "主管講太快沒聽懂，怎麼禮貌請他放慢？", "frontHint": "先在心裡講出英文再翻卡", "back": "Could you say that a little more slowly?", "note": "大方請對方放慢，遠勝於聽不懂硬猜。", "audio": "w01_r02" },
+    { "id": "c12", "layer": "L2", "layerName": "句骨理解", "front": "怎麼用一句話表達「我不會為了省時間跳過安全檢查」？", "frontHint": "套用 I would not...", "back": "I would not skip safety checks to save time.", "note": "外商面試高分安全金句。", "audio": "w01_f04_e1" },
+    { "id": "c13", "layer": "L2", "layerName": "句骨理解", "front": "還沒碰過某台特定機台，最誠實又專業的說法？", "frontHint": "套用 I have not worked on...", "back": "I have not worked on that exact tool yet, but I can follow the approved procedure carefully.", "note": "絕不吹牛，強調可按 SOP 迅速上手。", "audio": "w01_f05_e1" },
+    { "id": "c14", "layer": "L2", "layerName": "句骨理解", "front": "英文 SOP 實測拿到文件時，眼睛最先掃哪 4 個框？", "frontHint": "四框速讀法口訣", "back": "1. Purpose（做什麼） 2. Safety（安全前檢） 3. Tools/Spec（工具與扭力） 4. Stop Condition（何時停手）", "note": "零基礎免逐字翻，抓這 4 框就能答 P01–P05。", "audio": "sop_p02_a" },
+    { "id": "c15", "layer": "L2", "layerName": "句骨理解", "front": "為什麼 3D 厚度檢測不穩時，只調軟體參數沒用？", "frontHint": "想一個核心原因", "back": "參數只能改門檻，無法消除影像本身對比不足（low contrast）的根本問題。", "note": "所以必須改看 Live Mode 檢查光學條件。", "audio": "int_q07_lv1" },
+    { "id": "c16", "layer": "L3", "layerName": "面試陷阱", "front": "陷阱題：99.75% 檢測良率，等於 0.25% 誤判率嗎？", "frontHint": "小心！別直覺答 Yes", "back": "不一定（Not necessarily）。良率與誤判率是不同指標，不能直接互相換算。", "note": "真不良品也會拉低良率，漏檢則不會反映在良率下降裡。", "audio": "int_q11_lv1" },
+    { "id": "c17", "layer": "L3", "layerName": "面試陷阱", "front": "陷阱題：鎖保護蓋時遇到螺牙受損或達不到扭力，該硬鎖嗎？", "frontHint": "SOP Stop Condition", "back": "立刻停手（Stop immediately）並回報，不可硬鎖或猜測扭力。", "note": "遵守 Stop Condition 是外商安全底線。", "audio": "sop_p04_a" },
+    { "id": "c18", "layer": "L3", "layerName": "面試陷阱", "front": "陷阱題：跟主管談 R&D 協作換光學稜鏡時，哪句話千萬別說？", "frontHint": "分工誠實界線", "back": "絕不說「I designed the prism by myself」；應誠實說明你負責現場重現、蒐證、協作與驗證。", "note": "面試官一追問設計細節就會穿幫，誠實分工反而加分。", "audio": "int_q07_lv2" }
+  ]
+}

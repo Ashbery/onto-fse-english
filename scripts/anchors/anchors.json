@@ -1,0 +1,16 @@
+{
+  "teacher_f": {
+    "wav": "H:\\Projects\\onto-fse-english\\scripts\\anchors\\teacher_f_48k.wav",
+    "transcript": "Welcome to your daily practice. Take a breath, listen carefully, and repeat each short phrase after me. You can build real confidence one clear step at a time.",
+    "seed": 202601,
+    "duration_s": 11.04,
+    "peak": 0.841
+  },
+  "interviewer_m": {
+    "wav": "H:\\Projects\\onto-fse-english\\scripts\\anchors\\interviewer_m_48k.wav",
+    "transcript": "Good afternoon. Thanks for joining today. I would like to learn about your equipment installation experience, how you troubleshoot technical issues, and how you follow safety procedures.",
+    "seed": 202612,
+    "duration_s": 10.88,
+    "peak": 0.841
+  }
+}
