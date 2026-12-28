@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0-unit1",
+  "version": "2.0.0-unit1",
   "updatedAt": "2026-12-29",
-  "title": "Onto FSE 零基礎英文實戰教材",
-  "subtitle": "從零開始 12 週上手｜半導體檢測量測專業英文 × 主管一面口說 × 英文 SOP 速讀",
-  "releaseNotes": "Unit 1 樣板首版：完整第 1 週零基礎破冰教材、Onto 四大產品線地圖、3 題三階面試實戰、2 份英文 SOP 速讀實驗室、18 張科學閃卡與雙聲線（女老師＋男面試官）本機 VoxCPM2 真人感語音。",
+  "title": "Onto FSE 零基礎英文實戰手冊",
+  "subtitle": "書卷式分頁互動教材｜多使用者書籤進度 × SVG 原理圖解 × 雙聲線 VoxCPM2 語音",
+  "releaseNotes": "v2.0 依全套設計 Skill 重構：獨立分頁主題目錄＋單則專注閱讀（徹底告別單頁文字牆）、5 張精準 SVG 概念圖解、多使用者與裝置識別獨立檔案、主頁上次閱讀書籤與收藏書籤、三種閱讀配色外觀（書卷青綠／暖紙筆記／深色夜讀）。",
   "voices": {
     "teacher_f": {
       "label": "美式女老師",

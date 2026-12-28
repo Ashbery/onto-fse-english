@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'onto-fse-textbook-';
-const CACHE_NAME = 'onto-fse-textbook-v1.0.1-unit1';
+const CACHE_NAME = 'onto-fse-textbook-v2.0.0-unit1';
 
 const APP_SHELL = [
   './',
@@ -7,7 +7,8 @@ const APP_SHELL = [
   './manifest.webmanifest',
   './css/app.css',
   './js/app.js',
-  './js/srs.js',
+  './js/profiles.js',
+  './js/diagrams.js',
   './js/icons.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -41,9 +42,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -52,7 +51,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for MP3 audio clips & icons (instant replay + zero repeat mobile data)
+  // Cache-first for MP3 clips & icons
   if (url.pathname.includes('/audio/mp3/') || url.pathname.includes('/icons/')) {
     event.respondWith(
       caches.match(req).then((cached) => {
@@ -69,8 +68,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first (with instant offline cache fallback) for HTML, CSS, JS, and JSON textbook data
-  // so textbook updates always arrive immediately on mobile when online, while staying 100% offline-capable!
+  // Network-first (with offline cache fallback) for HTML, CSS, JS, JSON
   event.respondWith(
     fetch(req)
       .then((res) => {
