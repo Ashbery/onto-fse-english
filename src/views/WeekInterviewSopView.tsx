@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, List, Play, RotateCcw, Square } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, List, Play, RotateCcw, Square, Volume2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
-import { celebrateWin } from '@/lib/audio';
+import { audioEngine, celebrateWin } from '@/lib/audio';
 import {
   AlertBox,
   AudioBar,
@@ -11,8 +11,10 @@ import {
   BookmarkButton,
   Button,
   Card,
+  LiveWaveform,
   ProgressBar,
   SegmentedTabs,
+  useAudioState,
 } from '@/components/ui/primitives';
 import { SopFourBoxBadge } from '@/components/visuals/InteractivePictureLab';
 import type { AllCurriculumData, ProfileData, ScaffoldMode, WeekData } from '@/lib/types';
@@ -54,7 +56,7 @@ export function WeekView({
       <div className="flex items-center justify-between gap-2">
         <Button type="button" variant="secondary" size="sm" onClick={() => onGo('#/catalog')}>
           <ArrowLeft className="size-4" />
-          <span>12 週目錄</span>
+          <span>12 週課程</span>
         </Button>
         <div className="flex items-center gap-2">
           {tab === 'vocab' && (
@@ -69,7 +71,7 @@ export function WeekView({
 
       <div>
         <div className="flex items-center gap-2">
-          <Badge variant="accent" className="font-mono">
+          <Badge variant="accent" className="font-mono tabular-nums">
             W{String(week.week).padStart(2, '0')}
           </Badge>
           <span className="text-[12.5px] text-[var(--ink-2)]">{week.phase}</span>
@@ -112,7 +114,7 @@ export function WeekView({
                   <div className="font-mono text-[12px] text-[var(--accent)]">{v.syllables}</div>
                   <div className="text-[13px] text-[var(--ink-2)]">{v.zh}</div>
                 </div>
-                <Badge variant="default">
+                <Badge variant="default" className="tabular-nums">
                   {i + 1}/{week.vocab.length}
                 </Badge>
               </button>
@@ -133,13 +135,13 @@ export function WeekView({
                     </span>
                   </div>
                   <div>
-                    <div className="text-[26px] font-bold leading-tight text-[var(--ink)]">{v.en}</div>
-                    <div className="mt-1.5 inline-block rounded-lg border border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-1 font-mono text-[13px] font-semibold text-[var(--accent)]">
+                    <div className="text-[26px] font-semibold leading-tight text-[var(--ink)]">{v.en}</div>
+                    <div className="mt-1.5 inline-block rounded-md bg-[var(--surface-tint)] px-2.5 py-1 font-mono text-[13px] font-semibold text-[var(--accent)]">
                       {v.syllables}
                     </div>
                   </div>
                   <div className="text-[16px] font-semibold text-[var(--ink)]">{v.zh}</div>
-                  <AudioBar audioId={v.audioWord} fallbackText={v.en} label="女老師慢速讀詞" />
+                  <AudioBar audioId={v.audioWord} fallbackText={v.en} label="聽發音" />
                   {v.mouthTip && (
                     <div className="rounded-xl bg-[var(--surface-tint)] px-3.5 py-2.5 text-[13.5px] text-[var(--ink-2)]">
                       <strong className="font-semibold text-[var(--ink)]">發音口訣：</strong>
@@ -202,7 +204,7 @@ export function WeekView({
                     {safeIdx + 1} / {week.frames.length}
                   </span>
                 </div>
-                <div className="rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)]/60 p-3.5 font-mono text-[15px] font-semibold leading-relaxed text-[var(--ink)]">
+                <div className="border-t border-[var(--border)] pt-3 font-mono text-[15.5px] font-semibold leading-relaxed text-[var(--accent)]">
                   {f.pattern}
                 </div>
                 <div className="text-[14.5px] font-medium text-[var(--ink-2)]">{f.zh}</div>
@@ -313,10 +315,22 @@ export function WeekView({
                   {prev && <Badge variant={prev.ok ? 'ok' : 'warm'}>{prev.ok ? '已答對' : '已收錯題本'}</Badge>}
                 </div>
                 <div className="text-[15px] font-semibold leading-snug text-[var(--ink)]">{q.prompt}</div>
-                <div className="flex flex-col gap-2">
+                <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
                   {q.options.map((opt, oi) => {
                     const isCorrect = oi === q.correct;
                     const picked = prev?.picked;
+                    const rowCls =
+                      picked !== undefined && isCorrect
+                        ? 'bg-[var(--ok-soft)]/55'
+                        : picked === oi
+                          ? 'bg-[var(--warm-soft)]/55'
+                          : '';
+                    const circleCls =
+                      picked !== undefined && isCorrect
+                        ? 'bg-[var(--ok)] text-[var(--ok-ink)]'
+                        : picked === oi
+                          ? 'bg-[var(--warm)] text-[var(--warm-ink)]'
+                          : 'bg-[var(--surface-tint)] text-[var(--ink)]';
                     return (
                       <button
                         key={oi}
@@ -326,21 +340,17 @@ export function WeekView({
                           onRecordQuiz(qKey, oi, ok, q.prompt, q.options[q.correct].text, q.options[q.correct].explain);
                           if (ok) {
                             celebrateWin();
-                            toast.success('答對了！');
+                            toast.success('答對了', { id: 'week-quiz' });
                           } else {
-                            toast.info('已自動加入錯題本');
+                            toast.info('已自動加入錯題本', { id: 'week-quiz' });
                           }
                         }}
                         className={cn(
-                          'flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-[13.5px] cursor-pointer btn-3d-surface',
-                          picked !== undefined && isCorrect
-                            ? 'border-[var(--ok)] bg-[var(--ok-soft)]'
-                            : picked === oi
-                              ? 'border-[var(--warm)] bg-[var(--warm-soft)]'
-                              : 'border-[var(--border)] bg-[var(--surface)]'
+                          'flex min-h-[48px] w-full items-start gap-2.5 px-2 py-3 text-left text-[13.5px] cursor-pointer transition-transform duration-100 ease-out active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100',
+                          rowCls
                         )}
                       >
-                        <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-tint)] font-mono text-[12px] font-bold">
+                        <span className={cn('mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-[12px] font-semibold', circleCls)}>
                           {['A', 'B', 'C', 'D'][oi]}
                         </span>
                         <span className="leading-snug text-[var(--ink)]">{opt.text}</span>
@@ -349,7 +359,7 @@ export function WeekView({
                   })}
                 </div>
                 {prev !== undefined && (
-                  <AlertBox tone={prev.ok ? 'ok' : 'warm'}>
+                  <AlertBox tone={prev.ok ? 'ok' : 'warm'} inline>
                     <strong className="font-semibold">{prev.ok ? '解析：' : '正解解析：'}</strong>
                     {q.options[prev.picked]?.explain || q.options[q.correct].explain}
                   </AlertBox>
@@ -396,6 +406,7 @@ export function InterviewView({
   const [listMode, setListMode] = useState(false);
   const [sec, setSec] = useState(0);
   const [running, setRunning] = useState(false);
+  const audioSnap = useAudioState();
 
   useEffect(() => {
     setRunning(false);
@@ -409,22 +420,26 @@ export function InterviewView({
   }, [running]);
 
   const lv = q.levels.find((l) => l.lv === tier) || q.levels[0];
+  let defaultEn = lv.en;
   let resolvedEn = lv.en;
   for (const s of q.customSlots || []) {
+    defaultEn = defaultEn.split(`{{${s.key}}}`).join(s.defaultVal);
     const val = (profileData.customSlots?.[s.key] || s.defaultVal).trim() || s.defaultVal;
     resolvedEn = resolvedEn.split(`{{${s.key}}}`).join(val);
   }
+  const isCustomized = resolvedEn !== defaultEn;
+  const ttsPlaying = audioSnap.activeId === `__tts_${resolvedEn}`;
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-2">
-        <Button type="button" variant="secondary" size="sm" onClick={() => onGo('#/home')}>
+        <Button type="button" variant="secondary" size="sm" className="lg:hidden" onClick={() => onGo('#/home')}>
           <ArrowLeft className="size-4" />
           <span>主頁</span>
         </Button>
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2">
           <Button type="button" variant="soft" size="sm" onClick={() => onGo('#/sop/0')}>
-            <span>英文 SOP 6 套</span>
+            <span>英文 SOP 6 份</span>
           </Button>
           <Button type="button" variant="secondary" size="sm" onClick={() => setListMode((v) => !v)}>
             <List className="size-4" />
@@ -446,11 +461,11 @@ export function InterviewView({
                 setListMode(false);
                 onGo(`#/interview/${i}`);
               }}
-              className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
+              className="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-mono text-[12px] font-bold text-[var(--accent)]">{item.id}</span>
+                  <span className="font-mono text-[12px] font-semibold text-[var(--accent)]">{item.id}</span>
                   <Badge variant={item.isTrap ? 'warm' : 'default'}>{item.badge}</Badge>
                 </div>
                 <div className="mt-1 truncate text-[14px] font-semibold text-[var(--ink)]">{item.questionEn}</div>
@@ -473,7 +488,7 @@ export function InterviewView({
                 </Badge>
                 <Badge variant={q.isTrap ? 'warm' : 'default'}>{q.badge}</Badge>
               </div>
-              <span className="inline-flex items-center gap-1 font-mono text-[12px] text-[var(--ink-3)]">
+              <span className="inline-flex items-center gap-1 font-mono text-[12px] text-[var(--ink-3)] tabular-nums">
                 <Clock className="size-3.5" />
                 目標 {q.targetSeconds}s
               </span>
@@ -485,7 +500,7 @@ export function InterviewView({
               voice="interviewer_m"
               fallbackText={q.questionEn}
               showLoop={false}
-              label="男主管模擬發問"
+              label="男主管提問"
             />
           </Card>
 
@@ -496,7 +511,7 @@ export function InterviewView({
               value={String(tier) as '1' | '2' | '3'}
               onChange={(v) => setTier(Number(v) as 1 | 2 | 3)}
               items={[
-                { id: '1', label: 'Lv.1 救命版' },
+                { id: '1', label: 'Lv.1 精簡版' },
                 { id: '2', label: 'Lv.2 實戰版' },
                 { id: '3', label: 'Lv.3 完整版' },
               ]}
@@ -504,15 +519,39 @@ export function InterviewView({
 
             <div className="text-[12.5px] font-medium text-[var(--accent)]">{lv.desc}</div>
             <BilingualBlock en={resolvedEn} zh={lv.zh} cueZh={q.questionZh} scaffold={scaffold} />
-            <AudioBar audioId={lv.audio} voice="teacher_f" fallbackText={resolvedEn} label="女老師答題示範" />
+
+            {isCustomized ? (
+              <div className="flex flex-col gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    type="button"
+                    variant={ttsPlaying ? 'primary' : 'soft'}
+                    onClick={() => (ttsPlaying ? audioEngine.stop() : audioEngine.speakText(resolvedEn))}
+                  >
+                    {ttsPlaying ? <LiveWaveform /> : <Volume2 className="size-4" />}
+                    <span>{ttsPlaying ? '停止播放' : '聽改寫後朗讀'}</span>
+                  </Button>
+                  <span className="text-[12px] text-[var(--ink-2)]">已套用自訂內容（系統語音朗讀）</span>
+                </div>
+                <AudioBar
+                  audioId={lv.audio}
+                  voice="teacher_f"
+                  fallbackText={defaultEn}
+                  compact
+                  label="聽原版示範音檔"
+                />
+              </div>
+            ) : (
+              <AudioBar audioId={lv.audio} voice="teacher_f" fallbackText={resolvedEn} label="聽原版示範音檔" />
+            )}
 
             {/* Live Answer Timer */}
-            <div className="flex items-center justify-between gap-2 rounded-xl bg-[var(--surface-tint)] px-3.5 py-2.5">
+            <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
               <div>
                 <div className="text-[11.5px] text-[var(--ink-2)]">模擬口說計時器</div>
                 <div
                   className={cn(
-                    'font-mono text-[20px] font-bold',
+                    'font-mono text-[20px] font-semibold tabular-nums',
                     sec > q.targetSeconds ? 'text-[var(--warm)]' : 'text-[var(--accent)]'
                   )}
                 >
@@ -532,7 +571,8 @@ export function InterviewView({
                 <Button
                   type="button"
                   variant="secondary"
-                  size="sm"
+                  size="icon"
+                  aria-label="重置計時器"
                   onClick={() => {
                     setRunning(false);
                     setSec(0);
@@ -545,24 +585,46 @@ export function InterviewView({
 
             {/* Custom Local Slots */}
             {q.customSlots.length > 0 && (
-              <div className="flex flex-col gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
-                <div className="text-[12px] font-semibold text-[var(--ink-2)]">自訂我的本機案例槽（僅存手機本地）</div>
-                {q.customSlots.map((slot) => (
-                  <label key={slot.key} className="flex flex-col gap-1 text-[12px] text-[var(--ink-2)]">
-                    <span>{slot.label}</span>
-                    <input
-                      value={profileData.customSlots?.[slot.key] ?? ''}
-                      placeholder={slot.defaultVal}
-                      onChange={(e) => onSaveSlot(slot.key, e.target.value)}
-                      className="min-h-[42px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-[16px] text-[var(--ink)]"
-                    />
-                  </label>
-                ))}
+              <div className="flex flex-col gap-2.5 border-t border-[var(--border)] pt-3">
+                <div className="flex flex-wrap items-center justify-between gap-1 text-[12px] font-semibold text-[var(--ink-2)]">
+                  <span>自訂我的案例內容（僅存本機）</span>
+                </div>
+                {q.customSlots.map((slot) => {
+                  const usedInLevels = q.levels
+                    .filter((l) => l.en.includes(`{{${slot.key}}}`))
+                    .map((l) => `Lv.${l.lv}`);
+                  const activeHere = usedInLevels.includes(`Lv.${tier}`);
+                  return (
+                    <label key={slot.key} className="flex flex-col gap-1 text-[12px] text-[var(--ink-2)]">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span>{slot.label}</span>
+                        {usedInLevels.length > 0 && (
+                          <span
+                            className={cn(
+                              'rounded-md px-1.5 py-0.5 text-[11px] font-semibold',
+                              activeHere
+                                ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                                : 'bg-[var(--surface-tint)] text-[var(--ink-3)]'
+                            )}
+                          >
+                            套用於 {usedInLevels.join(' / ')}
+                          </span>
+                        )}
+                      </div>
+                      <input
+                        value={profileData.customSlots?.[slot.key] ?? ''}
+                        placeholder={slot.defaultVal}
+                        onChange={(e) => onSaveSlot(slot.key, e.target.value)}
+                        className="min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-[16px] text-[var(--ink)] placeholder:text-[var(--ink-2)]"
+                      />
+                    </label>
+                  );
+                })}
               </div>
             )}
 
-            <AlertBox tone={q.isTrap ? 'warm' : 'accent'}>
-              <strong className="font-semibold">面試攻略：</strong>
+            <AlertBox tone={q.isTrap ? 'warm' : 'accent'} inline>
+              <strong className="font-semibold">作答要點：</strong>
               {q.tip}
             </AlertBox>
           </Card>
@@ -577,7 +639,7 @@ export function InterviewView({
               <ArrowLeft className="size-4" />
               <span>上一題</span>
             </Button>
-            <span className="font-mono text-[13px] font-semibold text-[var(--ink-2)]">
+            <span className="font-mono text-[13px] font-semibold text-[var(--ink-2)] tabular-nums">
               {safeIdx + 1} / {iv.questions.length}
             </span>
             <Button
@@ -615,11 +677,11 @@ export function SopView({
   const safeIdx = Math.max(0, Math.min(idx, sop.procedures.length - 1));
   const proc = sop.procedures[safeIdx];
 
-  const boxTone = {
-    info: 'border-[var(--border)] bg-[var(--surface)]',
-    spec: 'border-[var(--accent-border)] bg-[var(--accent-soft)]/35',
-    warn: 'border-[var(--warm-border)] bg-[var(--warm-soft)]/55',
-    danger: 'border-[var(--danger-border)] bg-[var(--danger-soft)]/60',
+  const boxHeadTone = {
+    info: { dot: 'bg-[var(--ink-3)]', label: 'text-[var(--ink)]' },
+    spec: { dot: 'bg-[var(--accent)]', label: 'text-[var(--accent)]' },
+    warn: { dot: 'bg-[var(--warm)]', label: 'text-[var(--warm)]' },
+    danger: { dot: 'bg-[var(--danger)]', label: 'text-[var(--danger)]' },
   };
 
   return (
@@ -627,12 +689,12 @@ export function SopView({
       <div className="flex items-center justify-between gap-2">
         <Button type="button" variant="secondary" size="sm" onClick={() => onGo('#/interview/0')}>
           <ArrowLeft className="size-4" />
-          <span>回一面 32 題</span>
+          <span>面試 32 題</span>
         </Button>
         <BookmarkButton active={bookmarked} onClick={onToggleBookmark} />
       </div>
 
-      <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">英文 SOP 四框速讀演練</h1>
+      <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">英文 SOP 6 份</h1>
       <AlertBox tone="accent">{sop.methodTip}</AlertBox>
 
       {/* Procedure Selector Ribbon */}
@@ -643,7 +705,7 @@ export function SopView({
             type="button"
             onClick={() => onGo(`#/sop/${i}`)}
             className={cn(
-              'min-h-[38px] shrink-0 rounded-full border px-3.5 text-[13px] font-semibold whitespace-nowrap cursor-pointer',
+              'min-h-[44px] shrink-0 rounded-full border px-3.5 text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
               i === safeIdx
                 ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
                 : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-2)]'
@@ -654,18 +716,19 @@ export function SopView({
         ))}
       </div>
 
-      <Card className="flex flex-col gap-3">
-        <div>
+      <Card className="overflow-hidden p-0">
+        <div className="border-b border-[var(--border)] p-4">
           <div className="font-mono text-[12.5px] font-semibold text-[var(--accent)]">{proc.title}</div>
           <h2 className="mt-1 mb-0 text-[17px] font-semibold text-[var(--ink)]">{proc.titleZh}</h2>
         </div>
 
-        <div className="flex flex-col gap-2.5">
+        <div className="divide-y divide-[var(--border)]">
           {proc.boxes.map((b) => (
-            <div key={b.boxNo} className={cn('rounded-2xl border p-3.5', boxTone[b.kind])}>
-              <div className="mb-1.5 flex items-center gap-2 text-[13.5px] font-semibold text-[var(--ink)]">
+            <div key={b.boxNo} className="p-4">
+              <div className={cn('mb-1.5 flex items-center gap-2 text-[13.5px] font-semibold', boxHeadTone[b.kind].label)}>
+                <span aria-hidden="true" className={cn('size-2 shrink-0 rounded-full', boxHeadTone[b.kind].dot)} />
                 <SopFourBoxBadge kind={b.kind} />
-                <span>
+                <span className="tabular-nums">
                   {b.boxNo}. {b.tag}
                 </span>
               </div>

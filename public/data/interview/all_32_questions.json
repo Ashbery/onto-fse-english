@@ -18,7 +18,7 @@
         { "key": "install_count", "label": "裝機台數（例如 more than ten）", "defaultVal": "more than ten" }
       ],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版（15 秒）", "desc": "先穩穩唸完這 3 句就能大方開場。", "en": "Good afternoon. Thank you for this opportunity. I am a field service engineer for semiconductor equipment. I do installation, troubleshooting, and customer support.", "zh": "午安，謝謝給我這個機會。我是半導體設備的現場服務工程師。我負責裝機、故障排除與客戶支援。", "audio": "int_q01_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版（15 秒）", "desc": "先穩穩唸完這 3 句就能大方開場。", "en": "Good afternoon. Thank you for this opportunity. I am a field service engineer for semiconductor equipment. I do installation, troubleshooting, and customer support.", "zh": "午安，謝謝給我這個機會。我是半導體設備的現場服務工程師。我負責裝機、故障排除與客戶支援。", "audio": "int_q01_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版（35 秒）", "desc": "補上機器視覺與裝機數量。", "en": "Good afternoon. Thank you for giving me this opportunity. I currently work as a field service engineer supporting semiconductor equipment. My work covers installation, troubleshooting, machine vision, and customer acceptance. I have supported {{install_count}} equipment installations.", "zh": "午安，謝謝給我這個機會。我目前擔任半導體設備現場服務工程師，工作涵蓋裝機、排錯、機器視覺與客戶驗收，並支援過多台設備裝機。", "audio": "int_q01_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版（60 秒）", "desc": "串聯量化代表案並帶出應徵動機。", "en": "Good afternoon. Thank you for giving me this opportunity. I am currently a field service engineer supporting semiconductor back-end equipment. My work includes installation, commissioning, troubleshooting, machine vision, and customer support. I have supported {{install_count}} installations and customer acceptances. One key result was improving a 3D inspection process from about 95 percent yield to over 99.7 percent. I enjoy solving technical problems, and I would like to bring my field experience to {{target_company}}.", "zh": "午安，謝謝給我這個機會。我目前是半導體後段設備現場服務工程師，負責裝機、調機、排錯、機器視覺與客戶支援。我參與過多台裝機與驗收，其中一項代表成果是將 3D 檢測良率從約 95% 提升到 99.7% 以上。我喜歡解決技術問題，希望能把現場經驗帶進貴公司。", "audio": "int_q01_lv3" }
       ],
@@ -34,7 +34,7 @@
         { "key": "target_company", "label": "目標公司名稱", "defaultVal": "your company" }
       ],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "兩句講清楚「想深耕＋經驗相符」。", "en": "I want to grow in advanced semiconductor equipment. My field installation and troubleshooting experience matches this FSE role well.", "zh": "我希望在先進半導體設備領域成長，而我的現場裝機與排錯經驗非常符合這個 FSE 職位。", "audio": "int_q02_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "兩句講清楚「想深耕＋經驗相符」。", "en": "I want to grow in advanced semiconductor equipment. My field installation and troubleshooting experience matches this FSE role well.", "zh": "我希望在先進半導體設備領域成長，而我的現場裝機與排錯經驗非常符合這個 FSE 職位。", "audio": "int_q02_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "點出製程控制與量測檢測領域價值。", "en": "I want to specialize in high-precision semiconductor process control equipment at {{target_company}}. I already enjoy hands-on installation, machine vision, and customer support, so this role fits both my background and long-term career goal.", "zh": "我希望在貴公司專精高精密半導體製程控制設備。我原本就喜歡動手裝機、機器視覺與客戶支援，這個職位非常契合我的背景與長期目標。", "audio": "int_q02_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "結合產業趨勢與即戰力價值。", "en": "Advanced packaging and wafer process control are growing rapidly, and {{target_company}} plays a critical role in protecting fab yield. With my hands-on background in equipment installation, 2D and 3D vision troubleshooting, and customer acceptance, I can ramp up smoothly while building deeper expertise on advanced semiconductor platforms.", "zh": "先進封裝與晶圓製程控制正快速成長，貴公司在守住晶圓廠良率扮演關鍵角色。憑藉我在設備裝機、2D/3D 視覺排錯與客戶驗收的實戰背景，我能順利上手並在高階半導體設備平台持續深耕。", "audio": "int_q02_lv3" }
       ],
@@ -48,7 +48,7 @@
       "questionAudio": "int_q03_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "感謝過去＋向前成長，絕不抱怨。", "en": "I learned a lot in my current role. Now I want a bigger technical challenge in advanced semiconductor equipment.", "zh": "我在現職學到很多，現在希望能往更先進的半導體設備接受更大技術挑戰。", "audio": "int_q03_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "感謝過去＋向前成長，絕不抱怨。", "en": "I learned a lot in my current role. Now I want a bigger technical challenge in advanced semiconductor equipment.", "zh": "我在現職學到很多，現在希望能往更先進的半導體設備接受更大技術挑戰。", "audio": "int_q03_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "強調從單純支援跨向更精密系統與國際團隊。", "en": "I appreciate the hands-on foundation I built in my current company. Now I want to move into higher-precision inspection and metrology platforms and work in an international engineering environment.", "zh": "我感謝現職讓我累積紮實的現場基礎，現在希望能往更高精密度的檢測量測平台與國際工程環境發展。", "audio": "int_q03_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "正向轉職敘事滿分版。", "en": "I truly appreciate my current role because it gave me solid field experience in installations, vision issues, and customer communication. At this stage of my career, I am looking for a stronger technical platform with global standards and structured training where I can contribute and keep growing long term.", "zh": "我非常感謝現職給予我裝機、視覺排錯與客戶溝通的紮實歷練。在職涯這個階段，我希望能加入具備國際標準與系統化培訓的更強技術平台，長期貢獻並持續成長。", "audio": "int_q03_lv3" }
       ],
@@ -62,7 +62,7 @@
       "questionAudio": "int_q04_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "列舉三大核心動作最清楚。", "en": "My main responsibilities are equipment installation, troubleshooting, and customer acceptance support.", "zh": "我的主要職責是設備裝機、故障排除以及客戶驗收支援。", "audio": "int_q04_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "列舉三大核心動作最清楚。", "en": "My main responsibilities are equipment installation, troubleshooting, and customer acceptance support.", "zh": "我的主要職責是設備裝機、故障排除以及客戶驗收支援。", "audio": "int_q04_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "補上視覺校正與跨部門回報。", "en": "My main responsibilities include on-site installation, subsystem commissioning, vision calibration, troubleshooting mechanical and PLC issues, and working with R&D until customer acceptance is completed.", "zh": "我的主要職責包含現場裝機、子系統調試、視覺校正、排查機構與 PLC 異常，以及與研發協作直到完成客戶驗收。", "audio": "int_q04_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "按裝機生命週期條理陳述。", "en": "I handle the full field lifecycle from site readiness checks and hardware setup to system initialization, vision alignment, and customer sign-off. After handover, I also support preventive maintenance, alarm troubleshooting, and field evidence collection for R&D upgrades.", "zh": "我負責完整的現場生命週期，從廠務確認、硬體架設、系統初始化、視覺對位到客戶簽收。交機後我也支援預防保養、警報排錯，並替研發升級蒐集現場證據。", "audio": "int_q04_lv3" }
       ],
@@ -76,7 +76,7 @@
       "questionAudio": "int_q05_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "點出「相近經驗＋照 SOP 學」。", "en": "My core installation and troubleshooting skills are transferable. I follow official procedures and learn fast with hands-on practice.", "zh": "我的裝機與排錯核心能力可以移轉。我會依官方程序操作，透過實作快速學會。", "audio": "int_q05_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "點出「相近經驗＋照 SOP 學」。", "en": "My core installation and troubleshooting skills are transferable. I follow official procedures and learn fast with hands-on practice.", "zh": "我的裝機與排錯核心能力可以移轉。我會依官方程序操作，透過實作快速學會。", "audio": "int_q05_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "具體說出上手三步驟。", "en": "Although each equipment model is different, the fundamentals of safety, optics, sensors, and systematic troubleshooting are transferable. I would study the official manuals, shadow senior engineers, and build clear checklists during training.", "zh": "雖然各機型不同，但安全、光學、感測與系統化排錯的底層原理相通。受訓時我會研讀原廠手冊、跟著資深前輩實作，並整理清楚的點檢筆記。", "audio": "int_q05_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "展現工程結構化學習力。", "en": "My background in semiconductor back-end equipment, 3D vision inspection, and PLC troubleshooting gives me strong transferable fundamentals. To ramp up quickly on a new platform, I break the tool down into safety, subsystems, signal flow, and calibration specs, then verify each step under mentor guidance using approved procedures.", "zh": "我在半導體後段設備、3D 視覺檢測與 PLC 排錯的背景讓我具備紮實的可移轉基礎。面對新平台，我會把機台拆成安全、子系統、訊號流與校正規格四塊，在前輩指導下依核准程序逐步驗證上手。", "audio": "int_q05_lv3" }
       ],
@@ -90,7 +90,7 @@
       "questionAudio": "int_q06_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "務實表態看重實戰舞台與表現。", "en": "Yes, I am comfortable with it. I want to prove my value through solid installation performance.", "zh": "可以接受，我希望能透過紮實的裝機表現證明自己的價值。", "audio": "int_q06_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "務實表態看重實戰舞台與表現。", "en": "Yes, I am comfortable with it. I want to prove my value through solid installation performance.", "zh": "可以接受，我希望能透過紮實的裝機表現證明自己的價值。", "audio": "int_q06_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "表達專注把裝機做好並期待長期機會。", "en": "Yes, I am open to a ramp-up or contract role. I see it as a great opportunity to build hands-on experience on advanced tools and prove my reliability to the team.", "zh": "我對擴產或約聘角色持開放態度，我把它看成累積高階機台實戰經驗、向團隊證明可靠度的好機會。", "audio": "int_q06_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "穩重回應並自然銜接後續了解。", "en": "Yes, I am comfortable starting in a ramp-up role. My priority is learning the equipment thoroughly, supporting installations safely and on schedule, and earning long-term trust through consistent field results. Of course, I would also love to learn more about potential growth paths later.", "zh": "我能接受從擴產裝機角色起步。我的首要目標是徹底學會設備、安全如期完成裝機，並以穩定現場績效贏得長期信任；當然之後也很期待了解後續發展與轉正機會。", "audio": "int_q06_lv3" }
       ],
@@ -108,7 +108,7 @@
         { "key": "optical_part", "label": "光學零件（例如 an optical prism）", "defaultVal": "an optical prism" }
       ],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版（20 秒）", "desc": "掌握「現象 → 檢查 → 協作改硬體 → 結果」四步。", "en": "One hard problem was unstable 3D thickness inspection. Parameter tuning did not fix it. I checked the live image and found low contrast. After working with R&D to update the optics, the yield improved to over 99.7 percent.", "zh": "一個困難案例是 3D 厚度檢測不穩。只調參數沒修好。我看即時影像發現對比太低。和 R&D 合作改善光學配置後，良率提升到 99.7% 以上。", "audio": "int_q07_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版（20 秒）", "desc": "掌握「現象 → 檢查 → 協作改硬體 → 結果」四步。", "en": "One hard problem was unstable 3D thickness inspection. Parameter tuning did not fix it. I checked the live image and found low contrast. After working with R&D to update the optics, the yield improved to over 99.7 percent.", "zh": "一個困難案例是 3D 厚度檢測不穩。只調參數沒修好。我看即時影像發現對比太低。和 R&D 合作改善光學配置後，良率提升到 99.7% 以上。", "audio": "int_q07_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版（45 秒）", "desc": "補上 0.01 mm 精度與邊緣偵測證據。", "en": "One challenging case was unstable 3D thickness inspection on {{pkg_type}}. The customer required error within 0.01 millimeters and low misjudgment. At first, yield was around 95 percent, and changing parameters did not stabilize it. Using Live Mode, I saw low contrast and unstable edge detection. I worked with R&D to modify the optical setup and replace {{optical_part}}. After validation, the yield improved to over 99.7 percent.", "zh": "一個挑戰案例是薄型半導體封裝的 3D 厚度檢測不穩定。客戶要求誤差在 0.01 mm 內且低誤判。原本良率約 95%，改參數仍不穩。透過 Live Mode 看到對比不足與邊緣偵測不穩後，我和 R&D 合作修改光學配置並更換光學稜鏡。驗證後良率提升至 99.7% 以上。", "audio": "int_q07_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版（75 秒）", "desc": "交代完整現場分工與客戶驗收達標。", "en": "One challenging case involved unstable 3D package-thickness inspection on {{pkg_type}}. The customer required measurement error within 0.01 millimeters and a misjudgment rate below 0.5 percent. At first, the inspection yield was around 95 percent. I adjusted the parameters, but the result was still unstable. Then I used Live Mode and found low contrast and inconsistent edge detection. I collected the evidence and worked with R&D to modify the optical configuration and replace {{optical_part}}. After repeated validation at the customer site, the yield improved to over 99.7 percent and met the customer's acceptance requirements.", "zh": "一次具挑戰性的案例是薄型半導體封裝的 3D 厚度檢測不穩。客戶要求量測誤差在 0.01 mm 內、誤判率低於 0.5%。原本良率約 95%，我先調參數但仍不穩定。接著我用 Live Mode 發現影像對比不足與邊緣偵測不一致，蒐集現場證據後與 R&D 討論修改光學配置並更換光學稜鏡。在客戶現場多次驗證後，良率提升至 99.7% 以上並符合驗收要求。", "audio": "int_q07_lv3" }
       ],
@@ -122,7 +122,7 @@
       "questionAudio": "int_q08_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "點出「原始影像品質不夠，軟體救不了」。", "en": "Because the raw image contrast was too low. Software tuning cannot fix a weak optical signal.", "zh": "因為原始影像對比太低，軟體調參無法修補微弱的光學訊號。", "audio": "int_q08_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "點出「原始影像品質不夠，軟體救不了」。", "en": "Because the raw image contrast was too low. Software tuning cannot fix a weak optical signal.", "zh": "因為原始影像對比太低，軟體調參無法修補微弱的光學訊號。", "audio": "int_q08_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "補上門檻值越調越抖的因果關係。", "en": "When the raw image has low contrast, the edge position shifts easily. Tightening software thresholds only caused more instability, so we had to fix the optical signal at the hardware level first.", "zh": "當原始影像對比不足時，邊緣位置很容易飄移。硬拉軟體門檻只會更不穩，所以必須先從硬體光學端改善訊號。", "audio": "int_q08_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "標準光學量測工程思維：Garbage in, garbage out。", "en": "In optical metrology, reliable measurement starts with clean raw image quality. Because the package surface had low contrast under the original optical path, software tuning could not create stable edges without hurting repeatability. Improving the optical setup first solved the physical root cause.", "zh": "在光學量測裡，可靠量測始於乾淨的原始影像品質。由於原本光路下封裝表面對比偏低，只靠軟體調參無法兼顧邊緣穩定與重複性，因此必須先從光學配置解決物理根因。", "audio": "int_q08_lv3" }
       ],
@@ -136,7 +136,7 @@
       "questionAudio": "int_q09_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "誠實劃分現場 vs 研發邊界。", "en": "No, R&D handled the optical design. My role was field diagnosis, collecting images, installation, and validation.", "zh": "不是，光學設計由 R&D 負責。我的角色是現場診斷、蒐集影像、裝機與驗證。", "audio": "int_q09_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "誠實劃分現場 vs 研發邊界。", "en": "No, R&D handled the optical design. My role was field diagnosis, collecting images, installation, and validation.", "zh": "不是，光學設計由 R&D 負責。我的角色是現場診斷、蒐集影像、裝機與驗證。", "audio": "int_q09_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "展現 FSE 作為現場與研發橋樑的價值。", "en": "No, I did not design the optical hardware myself. I identified the low-contrast issue on site, collected live image evidence for R&D, installed the updated optics, and verified the final yield with the customer.", "zh": "不是我設計光學硬體。我是在現場定位出低對比問題、替研發蒐集即時影像證據、安裝更新後的光學件，並與客戶完成最終良率驗證。", "audio": "int_q09_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "誠實又凸顯現場關鍵影響力。", "en": "Let me clarify the division of work clearly. R&D owned the optical component design and specification. My role as the field engineer was reproducing the failure, proving that parameter tuning was not enough, capturing clear Live Mode evidence, executing the on-site retrofit, and running repeated acceptance validation.", "zh": "我清楚說明一下分工：研發負責光學零件設計與規格；我身為現場工程師，負責重現問題、證實單調參數無效、截取清楚的 Live Mode 證據、執行現場改機，並完成反覆驗收驗證。", "audio": "int_q09_lv3" }
       ],
@@ -150,7 +150,7 @@
       "questionAudio": "int_q10_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "用標準樣品重複量測比對規格。", "en": "We tested reference samples repeatedly, checked repeatability, and compared the values against the customer specification.", "zh": "我們用標準樣品重複測試、檢查重複性，並把數據與客戶規格比對。", "audio": "int_q10_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "用標準樣品重複量測比對規格。", "en": "We tested reference samples repeatedly, checked repeatability, and compared the values against the customer specification.", "zh": "我們用標準樣品重複測試、檢查重複性，並把數據與客戶規格比對。", "audio": "int_q10_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "補上校正、重複性與多批實測。", "en": "First we confirmed camera calibration, then ran repeated measurements on reference samples and production lots to verify both accuracy within 0.01 millimeters and stable yield over multiple runs.", "zh": "我們先確認相機校正，再用標準樣品與量產批號重複量測，驗證 0.01 mm 內精度以及多次跑片的穩定良率。", "audio": "int_q10_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "帶入比對量具與客戶見證驗收。", "en": "After installing the modified optics and completing calibration, we checked repeatability on known reference samples, correlated the 3D readings against verified metrology values, and ran extended customer acceptance lots to confirm error stayed within 0.01 millimeters and yield remained above 99.7 percent.", "zh": "安裝改裝光學件並完成校正後，我們先以標準樣品驗證重複性、將 3D 讀值與已校驗量具數據比對，再執行客戶驗收批號連續測試，確認誤差落在 0.01 mm 內且良率維持 99.7% 以上。", "audio": "int_q10_lv3" }
       ],
@@ -164,7 +164,7 @@
       "questionAudio": "int_q11_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版（10 秒）", "desc": "第一時間穩守「不一定」三字！", "en": "Not necessarily. Yield and misjudgment rate are different metrics. I do not convert one directly into the other.", "zh": "不一定。良率和誤判率是不同的指標，我不會直接互相換算。", "audio": "int_q11_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版（10 秒）", "desc": "第一時間穩守「不一定」三字！", "en": "Not necessarily. Yield and misjudgment rate are different metrics. I do not convert one directly into the other.", "zh": "不一定。良率和誤判率是不同的指標，我不會直接互相換算。", "audio": "int_q11_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版（20 秒）", "desc": "補上你能確認的實測事實。", "en": "Not necessarily. Inspection yield and misjudgment rate are different metrics, so I would not directly convert one into the other. What I can confirm is that the final validation met the customer's acceptance criteria.", "zh": "不一定。檢測良率和誤判率是不同指標，不能直接互相換算。我能確認的是最終驗證符合客戶驗收標準。", "audio": "int_q11_lv2" },
         { "lv": 3, "name": "Lv.3 主管深挖加分版（30 秒）", "desc": "點破真不良品 vs 過殺與漏檢差異。", "en": "Not necessarily. Inspection yield and misjudgment rate are different metrics. Real defects also lower yield, while misjudgment covers false calls or escapes. So I would not directly convert 99.75 percent yield into 0.25 percent misjudgment. What I can confirm is that post-modification validation met the customer's acceptance criteria.", "zh": "不一定。檢測良率和誤判率是不同指標。真正不良品也會拉低良率，而誤判是指過殺（假警報）或漏檢，所以我不會把 99.75% 良率直接換算成 0.25% 誤判率。我能確認的是修改後驗證符合客戶驗收標準。", "audio": "int_q11_lv3" }
       ],
@@ -180,11 +180,11 @@
         { "key": "mtba_val", "label": "改善後 MTBA（例如 over 340 minutes）", "defaultVal": "over 340 minutes" }
       ],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "講清「偶發警報 → 查出電磁閥 → 換掉穩住」。", "en": "One machine had intermittent motion alarms. I checked the PLC output and sensor feedback, found an unstable solenoid valve, replaced it, and the alarms stopped.", "zh": "一台機台一直跳間歇性動作警報。我檢查 PLC 輸出與感測回饋，找到不穩定的電磁閥並更換後，警報就消失了。", "audio": "int_q12_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "講清「偶發警報 → 查出電磁閥 → 換掉穩住」。", "en": "One machine had intermittent motion alarms. I checked the PLC output and sensor feedback, found an unstable solenoid valve, replaced it, and the alarms stopped.", "zh": "一台機台一直跳間歇性動作警報。我檢查 PLC 輸出與感測回饋，找到不穩定的電磁閥並更換後，警報就消失了。", "audio": "int_q12_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "加上時序檢查與 MTBA 成果。", "en": "We had recurring intermittent motion alarms that hurt uptime. By checking PLC output against actuator movement and sensor timing, I isolated an unstable solenoid valve and minor timing margin issue. After replacing the valve and verifying sequence stability, MTBA improved to {{mtba_val}}.", "zh": "我們遇過影響稼動率的反覆間歇動作警報。透過比對 PLC 輸出、機構動作與感測時序，我隔離出不穩定的電磁閥與時序餘裕問題。換閥並驗證流程穩定後，MTBA 提升至 340 分鐘以上。", "audio": "int_q12_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "展現系統化隔離與長期監控。", "en": "A back-end tool experienced intermittent sequence alarms during production. Instead of swapping parts blindly, I reviewed the alarm history and separated the problem into PLC command, pneumatic actuation, and sensor feedback. The PLC output was normal, but actuator response lagged intermittently due to a worn solenoid valve. After replacing the valve, adjusting timing within approved limits, and monitoring production runs, the tool achieved an MTBA of {{mtba_val}}.", "zh": "一台後段設備量產時出現間歇性時序警報。我沒有盲目換件，而是先看警報歷史，把問題拆成 PLC 指令、氣動驅動與感測回饋三段。PLC 輸出正常，但因電磁閥老化導致致動反應偶爾延遲。更換電磁閥、在核准範圍確認時序並持續監控後，機台 MTBA 達到 340 分鐘以上。", "audio": "int_q12_lv3" }
       ],
-      "gloss": [{ "en": "solenoid valve", "zh": "電磁閥" }, { "en": "intermittent", "zh": "間歇性的" }, { "en": "MTBA", "zh": "平均警報間隔時間" }],
+      "gloss": [{ "en": "solenoid valve", "zh": "電磁閥" }, { "en": "intermittent", "zh": "間歇性的" }, { "en": "MTBA", "zh": "平均人工介入間隔時間" }],
       "tip": "光學案（Q07）＋機構氣動案（Q12）一文一武，證明你既懂光學視覺也懂機電氣動！"
     },
     {
@@ -194,7 +194,7 @@
       "questionAudio": "int_q13_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "四步萬用骨：安全 → 看紀錄 → 隔離 → 驗證。", "en": "First, I confirm safety. Second, I check the alarm code and logs. Third, I isolate the cause step by step. Finally, I verify the fix.", "zh": "第一確認安全，第二看警報碼與紀錄，第三逐步縮小隔離原因，最後驗證修復結果。", "audio": "int_q13_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "四步萬用骨：安全 → 看紀錄 → 隔離 → 驗證。", "en": "First, I confirm safety. Second, I check the alarm code and logs. Third, I isolate the cause step by step. Finally, I verify the fix.", "zh": "第一確認安全，第二看警報碼與紀錄，第三逐步縮小隔離原因，最後驗證修復結果。", "audio": "int_q13_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "補上詢問操作員與一次驗一假設。", "en": "First, I check safety and ask the operator what happened before the alarm. Next, I review logs and check if the issue is repeatable or intermittent. Then I test one hypothesis at a time to isolate the root cause, apply the approved fix, and verify stability before releasing the tool.", "zh": "我先確認安全並詢問操作員異常前的狀況；接著檢視紀錄判斷是必現還是偶發；然後一次驗證一個假設找出根因，依核准程序修復並驗證穩定後才放行機台。", "audio": "int_q13_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "展現工程紀律與防復發意識。", "en": "I follow a five-step approach: first, ensure personnel and tool safety; second, gather facts including alarm history, recent changes, and repeatability; third, split the system logically such as hardware versus software or command versus feedback, testing one hypothesis at a time; fourth, perform the approved repair; and fifth, run functional validation and document findings so the team can prevent repeat failures.", "zh": "我遵循五步驟：一、確認人機安全；二、蒐集警報歷史、近期異動與重現性；三、用二分法拆解軟硬體或指令回饋，一次驗證一個假設；四、執行核准修復；五、完成功能驗證並留紀錄防止復發。", "audio": "int_q13_lv3" }
       ],
@@ -208,7 +208,7 @@
       "questionAudio": "int_q14_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "廠務 → 裝機校正 → 驗證簽收。", "en": "First, we check site readiness and utilities. Next, we install, align, and calibrate the tool. Finally, we run acceptance tests for customer sign-off.", "zh": "首先確認現場廠務條件，接著安裝、對位與校正機台，最後跑驗收測試讓客戶簽收。", "audio": "int_q14_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "廠務 → 裝機校正 → 驗證簽收。", "en": "First, we check site readiness and utilities. Next, we install, align, and calibrate the tool. Finally, we run acceptance tests for customer sign-off.", "zh": "首先確認現場廠務條件，接著安裝、對位與校正機台，最後跑驗收測試讓客戶簽收。", "audio": "int_q14_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "補上安全聯鎖與子系統點檢。", "en": "I follow the official install checklist: confirm power, air, and facility readiness; position and level the tool; verify safety interlocks; power up and check each subsystem; perform calibration and recipe verification; and complete acceptance testing and handover documentation.", "zh": "我依正式裝機檢查表進行：確認電氣與廠務條件、機台定位水平、檢查安全連鎖、送電點檢各子系統、完成校正與 Recipe 驗證，最後跑完驗收測試與交接文件。", "audio": "int_q14_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "外商標準裝機里程碑節奏。", "en": "A smooth installation starts before power-on with pre-install site readiness checks covering facilities, floor level, and safety. After mechanical setup and cable verification, we execute controlled power-up, subsystem initialization, optical and motion calibration, and stability runs. Once all acceptance specifications pass, we complete the checklist and hand the tool over to the customer team.", "zh": "順利的裝機從送電前的廠務、水平與安全確認開始。完成機構組裝與線材核對後，進行受控送電、子系統初始化、光學與機構校正以及穩定性試跑。所有驗收規格通過後，完成點檢表並正式交接給客戶團隊。", "audio": "int_q14_lv3" }
       ],
@@ -222,7 +222,7 @@
       "questionAudio": "int_q15_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "背熟「沒動查驅動，有動查感測」！", "en": "If the command is sent but nothing moves, I check the actuator, power, and air. If it moves properly but still alarms, I check the sensor.", "zh": "如果指令送出但機構沒動，我查致動器、電源和氣源；如果動作正常卻還報警，就查感測器。", "audio": "int_q15_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "背熟「沒動查驅動，有動查感測」！", "en": "If the command is sent but nothing moves, I check the actuator, power, and air. If it moves properly but still alarms, I check the sensor.", "zh": "如果指令送出但機構沒動，我查致動器、電源和氣源；如果動作正常卻還報警，就查感測器。", "audio": "int_q15_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "分開比對指令、實體動作與回饋訊號。", "en": "I separate command, physical movement, and feedback. First, I check whether the PLC output is triggered. If the actuator does not move, I inspect power, air supply, and the solenoid valve. If it moves to position yet the system faults, I check sensor alignment, signal LED, wiring, and timing.", "zh": "我會把指令、實體動作和回饋分開看。先看 PLC 輸出有沒有送出；機構沒動就查電源、氣源和電磁閥；有動到位卻報錯，就查感測器位置、指示燈、配線與時序。", "audio": "int_q15_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "加上安全驗證與單一變數測試。", "en": "Under safe maintenance mode, I divide the loop into three checkpoints: PLC command, physical actuation, and sensor feedback. Command present with no physical motion points to the actuator path such as power, air pressure, valve, or mechanical binding. Normal physical motion with a fault points to the sensor path such as mounting position, sensing gap, cable continuity, or sequence timeout.", "zh": "在安全維護模式下，我把迴路切成三個檢查點：PLC 指令、實體驅動與感測回饋。有指令沒動作就查驅動端（電源、氣壓、閥件或機構卡死）；實體動作正常卻跳錯，就查感測端（安裝位置、感測距離、線材導通或時序超時）。", "audio": "int_q15_lv3" }
       ],
@@ -237,7 +237,7 @@
       "questionAudio": "int_q16_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "講出最常拿的 4 樣工具就夠。", "en": "I regularly use hex keys, screwdrivers, torque tools, wrenches, and a digital multimeter for voltage and continuity checks.", "zh": "我常用內六角板手、螺絲起子、扭力工具、扳手，以及數位三用電表量電壓與導通。", "audio": "int_q16_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "講出最常拿的 4 樣工具就夠。", "en": "I regularly use hex keys, screwdrivers, torque tools, wrenches, and a digital multimeter for voltage and continuity checks.", "zh": "我常用內六角板手、螺絲起子、扭力工具、扳手，以及數位三用電表量電壓與導通。", "audio": "int_q16_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "補上校正期限檢查好習慣。", "en": "I use standard mechanical hand tools such as metric hex keys, torque screwdrivers, open-end wrenches, and micrometers, along with a DVM for voltage, resistance, and continuity checks. I always verify calibration labels on torque tools and meters before use.", "zh": "我使用標準機構手工具（公制內六角、扭力起子、開口扳手與測微器），並用三用電表量電壓、電阻與導通。使用前一律會先確認扭力工具與電表的校正標籤有效。", "audio": "int_q16_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "同時展現工具紀律與清潔規範。", "en": "My daily kit covers cleanroom-approved mechanical hand tools like hex keys, calibrated torque drivers, wrenches, and precision gauges, plus a DVM for electrical troubleshooting. Before starting any task, I inspect tool condition, confirm calibration dates, and ensure proper ESD protection.", "zh": "我日常配備無塵室核准的機構手工具（內六角、已校正扭力起子、扳手與精密量規）以及電氣排錯用的三用電表。動工前都會先檢查工具狀態、校正期限並落實靜電防護。", "audio": "int_q16_lv3" }
       ],
@@ -251,7 +251,7 @@
       "questionAudio": "int_q17_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "牢記「量導通必斷電、查錶筆與檔位」。", "en": "First, I inspect the probes and select the right mode. For continuity or resistance, I always confirm the circuit is powered off first.", "zh": "首先檢查錶筆並切到正確檔位；量導通或電阻前，一律先確認電路已斷電。", "audio": "int_q17_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "牢記「量導通必斷電、查錶筆與檔位」。", "en": "First, I inspect the probes and select the right mode. For continuity or resistance, I always confirm the circuit is powered off first.", "zh": "首先檢查錶筆並切到正確檔位；量導通或電阻前，一律先確認電路已斷電。", "audio": "int_q17_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "補上量電壓前確認 AC/DC 與量程。", "en": "Before measuring, I check the meter calibration, probe insulation, and jack positions. For voltage checks, I confirm AC or DC mode and proper range while keeping safe clearance. For resistance or continuity checks, I always verify power-off and zero voltage first.", "zh": "量測前我會檢查電表校正、錶筆絕緣與插孔位置。量電壓時確認交直流檔位與量程並保持安全距離；量電阻或導通前一定先確認斷電且無殘壓。", "audio": "int_q17_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "外商電氣安全滿分回答。", "en": "I follow electrical safety rules strictly. First, I inspect the DVM and leads for damage and confirm calibration status. For live voltage measurements, I verify the correct AC or DC setting and probe jacks and follow site live-work rules. For resistance or continuity testing, I isolate power with LOTO and confirm zero voltage before touching the circuit.", "zh": "我嚴格遵守電氣安全規範。先檢查三用電表與錶筆有無破損並確認校正狀態；量活電電壓時核對交直流檔位與插孔，並依廠區活電規範作業；量電阻或導通時一定先做 LOTO 斷電並確認零電壓才接觸線路。", "audio": "int_q17_lv3" }
       ],
@@ -265,7 +265,7 @@
       "questionAudio": "int_q18_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "誠實定調基礎＋願意照手冊快學。", "en": "To be honest, my experience with them is at a basic level. I can follow command guides and learn quickly during training.", "zh": "老實說，我這方面的經驗屬於基礎程度，但我能照指令手冊操作，受訓時學得很快。", "audio": "int_q18_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "誠實定調基礎＋願意照手冊快學。", "en": "To be honest, my experience with them is at a basic level. I can follow command guides and learn quickly during training.", "zh": "老實說，我這方面的經驗屬於基礎程度，但我能照指令手冊操作，受訓時學得很快。", "audio": "int_q18_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "區分會什麼與還沒深用什麼。", "en": "To be honest, I have basic Linux experience such as checking files and collecting logs by following guides, and limited hands-on oscilloscope time. However, I am comfortable with structured procedures and eager to build deeper skills during onboarding.", "zh": "老實說，我有基礎 Linux 操作經驗（例如依指南查檔案與抓 Log），示波器實操則較有限。但我很習慣照標準文件操作，也很期待在入職培訓深入學透。", "audio": "int_q18_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "不膨風、不自卑、展學習行動力。", "en": "I want to be completely honest about my level. My daily diagnostic strength is mechanical, pneumatic, vision, and DVM troubleshooting, while my Linux and oscilloscope experience is currently at a basic level. I can follow documented command steps to pull logs safely without guessing, and I learn new diagnostic tools rapidly once trained.", "zh": "我想誠實說明我的程度：我日常最擅長的是機構、氣動、視覺與三用電表排錯，Linux 與示波器目前屬基礎程度。我可以照正式指令步驟安全抓取紀錄檔絕不亂下指令，且受訓後能迅速掌握新診斷工具。", "audio": "int_q18_lv3" }
       ],
@@ -279,7 +279,7 @@
       "questionAudio": "int_q19_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "直接講出四框速讀法！", "en": "I focus on four key parts first: purpose, safety warnings, tools and specs, and stop conditions. If anything is unclear, I confirm before acting.", "zh": "我先抓四個重點：目的、安全警語、工具規格與停手條件；有任何不清楚就先確認再動手。", "audio": "int_q19_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "直接講出四框速讀法！", "en": "I focus on four key parts first: purpose, safety warnings, tools and specs, and stop conditions. If anything is unclear, I confirm before acting.", "zh": "我先抓四個重點：目的、安全警語、工具規格與停手條件；有任何不清楚就先確認再動手。", "audio": "int_q19_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "強調核對數字、圖面與版本。", "en": "I read English SOPs structurally rather than rushing. I first check revision number, purpose, LOTO and ESD warnings, exact specs like torque values, and stop conditions. If a diagram does not match the hardware, I stop and double-check with the team.", "zh": "我會用結構化方式讀英文 SOP 而不搶快：先看文件版次、目的、LOTO 與 ESD 警語、扭力等精確規格及停手條件；若圖面跟硬體不符，立刻停下和團隊覆核。", "audio": "int_q19_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "展現零誤差文件紀律。", "en": "Even when an English manual is long, I break it into four structured checkpoints: objective, pre-conditions and safety cautions, step-by-step specs and part numbers, and stop or release criteria. I cross-check drawings with physical labels and never guess if a step is ambiguous.", "zh": "就算英文手冊很長，我也會拆成四個檢查點：目標、前置與安全警語、逐步規格與料號，以及停手或放行標準。我會將圖面與實體標籤互相核對，有任何模糊絕不用猜的。", "audio": "int_q19_lv3" }
       ],
@@ -293,7 +293,7 @@
       "questionAudio": "int_q20_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "五個動詞牢記：核對 → 斷電 → 防靜電 → 標記 → 驗證。", "en": "First, check the SOP and part number. Second, power off with LOTO. Third, wear ESD protection. Fourth, label connectors and replace the board. Finally, verify after power-on.", "zh": "一核對 SOP 與料號，二做 LOTO 斷電，三戴 ESD 防靜電，四標記接頭換板，最後送電驗證。", "audio": "int_q20_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "五個動詞牢記：核對 → 斷電 → 防靜電 → 標記 → 驗證。", "en": "First, check the SOP and part number. Second, power off with LOTO. Third, wear ESD protection. Fourth, label connectors and replace the board. Finally, verify after power-on.", "zh": "一核對 SOP 與料號，二做 LOTO 斷電，三戴 ESD 防靜電，四標記接頭換板，最後送電驗證。", "audio": "int_q20_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "補上確認零電壓與接頭扣緊。", "en": "Before touching the board, I confirm the approved procedure and replacement part number, apply LOTO and verify power-off, and put on a tested ESD wrist strap. I photograph and label every connector before removal, install and seat the new board securely, remove LOTO safely, and run functional verification.", "zh": "動手前先核對核准程序與備品料號、執行 LOTO 並確認斷電、戴上已測過的防靜電手環。拆線前先拍照貼標籤，裝妥新板扣緊接頭，依規解除 LOTO 送電並執行功能驗證。", "audio": "int_q20_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "外商無塵室滿分 SOP 細節。", "en": "First, I verify the approved procedure, board part number, and firmware compatibility. Second, I place the tool in a safe state, apply LOTO, and confirm zero residual voltage. Third, I use grounded ESD protection and handle the board by its edges only. Fourth, I document and label all connectors, swap the board, and verify every cable is locked. Finally, I restore power safely, run self-tests and calibration checks, and log the replacement.", "zh": "第一核對核准程序、板卡料號與韌體相容性；第二讓機台進入安全狀態、落實 LOTO 並確認無殘餘電壓；第三做好 ESD 接地且只拿板緣；第四記錄標記線頭後換板並確認全數扣緊；最後安全送電跑自檢與校正，並登錄更換紀錄。", "audio": "int_q20_lv3" }
       ],
@@ -307,7 +307,7 @@
       "questionAudio": "int_q21_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "溫和但堅定守住紅線。", "en": "I understand the urgency, but I would not skip safety or verification checks. Skipping checks can cause injury or repeat downtime.", "zh": "我理解時間很趕，但我不會跳過安全或驗證檢查；跳過可能造成受傷或再次停機。", "audio": "int_q21_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "溫和但堅定守住紅線。", "en": "I understand the urgency, but I would not skip safety or verification checks. Skipping checks can cause injury or repeat downtime.", "zh": "我理解時間很趕，但我不會跳過安全或驗證檢查；跳過可能造成受傷或再次停機。", "audio": "int_q21_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "同理＋解釋風險＋給清楚時間表。", "en": "I would politely decline to skip the check while showing I understand their production pressure. I would explain that the final check protects both people and wafer yield, give a clear time estimate, and escalate to my manager if the customer still insists.", "zh": "我會禮貌婉拒跳過檢查，同時同理對方產線壓力。我會說明最後驗證是為了保護人員與晶圓良率，給出清楚耗時預估；若客戶仍堅持，我會依流程升級回報主管協助溝通。", "audio": "int_q21_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "安全底線＋商業同理心雙滿分。", "en": "Safety and approved verification are non-negotiable. First, I acknowledge the customer's downtime concern so they know we share the same goal. Second, I explain briefly that skipping a check risks personal injury, tool damage, or repeat failures that cost even more downtime. Third, I share the exact time needed to finish properly and involve my supervisor if an official exception discussion is needed.", "zh": "安全與核准驗證不可妥協。我會先同理客戶的停機壓力，讓對方知道我們目標一致；接著簡短說明跳過檢查可能造成工安、損機或二次停機損失更大；最後給出確切完成時間，若客戶仍要求例外則立刻拉主管介入處理。", "audio": "int_q21_lv3" }
       ],
@@ -321,7 +321,7 @@
       "questionAudio": "int_q22_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "四字訣：停手、拍照、回報、確認。", "en": "I stop the job right away, take photos, and confirm with my team or technical support before continuing.", "zh": "我會立刻停手、拍照紀錄，並先向團隊或技術支援確認清楚再繼續。", "audio": "int_q22_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "四字訣：停手、拍照、回報、確認。", "en": "I stop the job right away, take photos, and confirm with my team or technical support before continuing.", "zh": "我會立刻停手、拍照紀錄，並先向團隊或技術支援確認清楚再繼續。", "audio": "int_q22_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "先確認自己有沒有拿錯版次或機型文件。", "en": "First, I stop and check whether I am using the right document revision and machine configuration. If the mismatch is real, I record photos and part numbers and report the deviation for official guidance instead of improvising.", "zh": "我會先停手確認自己是否拿到正確的文件版次與機台組態。若確實不符，我會拍下照片與料號回報偏差取得正式指示，絕不憑感覺硬裝。", "audio": "int_q22_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "展現工程變更（ECO）與品質意識。", "en": "Whenever hardware and documentation mismatch, that is a clear stop condition. I pause work safely, verify the tool serial number and SOP revision, capture clear photos and part numbers, and report the deviation to senior support or engineering so we only proceed under an approved instruction.", "zh": "只要硬體與文件不符，就是明確的停手條件。我會先安全暫停作業，核對機台序號與 SOP 版次，拍下清晰照片與料號，回報資深支援或工程團隊，直到取得正式核准指示才繼續施工。", "audio": "int_q22_lv3" }
       ],
@@ -336,7 +336,7 @@
       "questionAudio": "int_q23_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "保持冷靜、說明進度、約定回報時間。", "en": "I stay calm, listen carefully, explain what we are doing right now, and give regular updates.", "zh": "我保持冷靜、仔細傾聽，說明我們現在正在做的事，並定時回報進度。", "audio": "int_q23_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "保持冷靜、說明進度、約定回報時間。", "en": "I stay calm, listen carefully, explain what we are doing right now, and give regular updates.", "zh": "我保持冷靜、仔細傾聽，說明我們現在正在做的事，並定時回報進度。", "audio": "int_q23_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "不隨口亂保證復機時間，改給務實進度。", "en": "I stay calm and acknowledge their production urgency. Instead of making promises I cannot guarantee, I share facts: what we checked, our next step, and the exact time I will update them again.", "zh": "我保持冷靜並同理對方的產線急迫性。我不會亂開無法保證的復機支票，而是提供事實：已查項目、下一步行動，以及下次準時回報的時間點。", "audio": "int_q23_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "三步降溫法：同理＋透明行動＋定時同步。", "en": "When a customer is stressed by tool downtime, staying calm and transparent builds trust fastest. First, I listen without arguing and acknowledge the impact. Second, I explain our current status and recovery plan in simple factual terms without guessing a fixed completion time. Third, I set a clear update cadence, such as every thirty minutes, and escalate early if extra support is needed.", "zh": "當客戶因停機焦慮時，冷靜與透明最快能建立信任。先傾聽不爭辯並同理影響；再用簡明事實說明現況與復機計畫，不亂猜完工時間；最後約定明確回報頻率（如每 30 分鐘），需要額外支援時及早升級。", "audio": "int_q23_lv3" }
       ],
@@ -350,7 +350,7 @@
       "questionAudio": "int_q24_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "超出權限或卡關逾時就帶證據升級。", "en": "I escalate when the problem exceeds my scope, involves safety or design issues, or shows no clear progress after initial checks. I always send logs and photos together.", "zh": "當問題超出權限、涉及安全或設計，或初步排查無進展時，我就會附上紀錄檔與照片升級支援。", "audio": "int_q24_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "超出權限或卡關逾時就帶證據升級。", "en": "I escalate when the problem exceeds my scope, involves safety or design issues, or shows no clear progress after initial checks. I always send logs and photos together.", "zh": "當問題超出權限、涉及安全或設計，或初步排查無進展時，我就會附上紀錄檔與照片升級支援。", "audio": "int_q24_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "強調升級前先把基礎排查做完。", "en": "I first complete standard local checks like power, safety, cables, and logs so I do not waste the support team's time. If the root cause points to firmware, optics design, or exceeds our escalation time limit, I escalate immediately with a clean summary and full evidence.", "zh": "我會先把電源、安全、線材與紀錄檔等標準現場檢查做完，不浪費二線時間；若指向韌體、光學設計或超過升級時限，就立刻整理清楚摘要與完整證據向上升級。", "audio": "int_q24_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "平衡獨立解決力與團隊效率。", "en": "Good escalation balances ownership with protecting customer uptime. I run structured local isolation first, and I escalate promptly whenever the issue hits a stop condition, requires unauthorized changes, points to a design or software bug, or stays unresolved past the site escalation window. I always package what I tested, what changed, and supporting logs so second-level experts can act immediately.", "zh": "好的升級機制是在獨立負責與保護客戶稼動率之間取得平衡。我先完成結構化現場隔離，一旦碰到停手條件、需要未授權改動、指向設計或軟體 Bug，或超過廠區升級時限，就果斷把已測項目、近期變動與完整紀錄整理好送交二線立即接手。", "audio": "int_q24_lv3" }
       ],
@@ -364,7 +364,7 @@
       "questionAudio": "int_q25_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "短句＋圖片＋書面確認最穩！", "en": "I use short, clear sentences, share photos and logs, and confirm key steps in writing so there is no misunderstanding.", "zh": "我用簡短清楚的句子溝通、分享照片與紀錄檔，並用文字確認關鍵步驟避免誤會。", "audio": "int_q25_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "短句＋圖片＋書面確認最穩！", "en": "I use short, clear sentences, share photos and logs, and confirm key steps in writing so there is no misunderstanding.", "zh": "我用簡短清楚的句子溝通、分享照片與紀錄檔，並用文字確認關鍵步驟避免誤會。", "audio": "int_q25_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "善用視覺證據與複述確認。", "en": "When working with overseas engineers, I prepare bullet-point summaries with screenshots, error codes, and measured values before calls. During meetings, I speak concisely and repeat key actions back to confirm we are aligned.", "zh": "和海外工程師合作時，開會前我會準備條列摘要、截圖、錯誤碼與量測數值；會議中簡潔表達並複述關鍵步驟，確保雙方理解一致。", "audio": "int_q25_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "把「重視書面精準」轉化成跨時區強項。", "en": "Clear engineering communication relies on structure and data, not complex words. Before contacting overseas support, I organize the problem into symptoms, actions taken, and attached logs or live images. On calls, I ask for clarification whenever needed and follow up with a short written summary so nothing gets lost across time zones.", "zh": "清楚的工程溝通靠的是結構與數據，而不是華麗詞彙。聯絡海外支援前，我會把狀況整理成現象、已做處置並附上 Log 或即時影像；通話時不懂就禮貌確認，會後補上簡短書面摘要，確保跨時區零資訊落差。", "audio": "int_q25_lv3" }
       ],
@@ -378,7 +378,7 @@
       "questionAudio": "int_q26_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "正面表態並熟悉無塵室環境。", "en": "Yes, I am used to cleanroom work and customer-site travel, and I can support overtime during critical milestones.", "zh": "沒問題，我已習慣無塵室作業與客戶現場出差，在關鍵進度期也能配合加班支援。", "audio": "int_q26_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "正面表態並熟悉無塵室環境。", "en": "Yes, I am used to cleanroom work and customer-site travel, and I can support overtime during critical milestones.", "zh": "沒問題，我已習慣無塵室作業與客戶現場出差，在關鍵進度期也能配合加班支援。", "audio": "int_q26_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "補上注重安全與清楚交接。", "en": "Yes, I am comfortable with frequent regional or overseas travel and cleanroom environments from my current FSE role. During peak installation periods, I can support flexible hours while maintaining safety discipline and clean shift handovers.", "zh": "我從現任 FSE 工作就已習慣區域或海外出差與無塵室環境。裝機高峰期可以配合彈性工時，同時維持安全紀律與清楚的交班紀錄。", "audio": "int_q26_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "務實回應＋體力與團隊協作意識。", "en": "Yes, I understand travel, cleanroom rules, and peak-period overtime are part of being a field service engineer. I have already worked across multiple customer sites, and I manage my schedule and health well so I can stay focused, safe, and reliable during demanding installation phases.", "zh": "沒問題，我理解出差、無塵室規範與裝機高峰加班都是 FSE 的日常。我原本就有跨廠區現場支援經驗，也懂得管理作息與體力，能在高強度裝機期間保持專注、安全與可靠。", "audio": "int_q26_lv3" }
       ],
@@ -392,12 +392,12 @@
       "questionAudio": "int_q27_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "先看安全，再看產線影響，同時透明溝通。", "en": "First, I check safety on both tools. Then I prioritize by production impact and communicate clearly with the customer.", "zh": "我先確認兩台機台安全，再依產線影響排序，並和客戶清楚溝通處理順序。", "audio": "int_q27_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "先看安全，再看產線影響，同時透明溝通。", "en": "First, I check safety on both tools. Then I prioritize by production impact and communicate clearly with the customer.", "zh": "我先確認兩台機台安全，再依產線影響排序，並和客戶清楚溝通處理順序。", "audio": "int_q27_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "補上必要時請求隊友支援。", "en": "First, I verify there is no immediate safety hazard on either tool. Next, I align with the customer on which tool has higher production impact or is a quick recovery. I inform both contacts of the plan and ask my team for backup if both are critical.", "zh": "首先確認兩台機台都沒有立即安全危害；接著和客戶對齊哪台對產線影響較大或能快速復機；主動向兩邊窗口說明順序，若兩台都極緊急就立即協調隊友支援。", "audio": "int_q27_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "安全 → 影響評估 → 客戶對齊 → 團隊協防。", "en": "I prioritize in three steps: safety first, business impact second, and team coordination third. After confirming both tools are in a safe state, I check quickly if one is a minor reset while the other is a hard down on a bottleneck line, confirm priority with the fab owner, and request teammate support if needed so neither tool is left without an update.", "zh": "我分三步排序：安全第一、產線影響第二、團隊協防第三。先確認兩台都處於安全狀態，快速判斷是否有一台可短時間排除、另一台卡在瓶頸產線；與晶圓廠負責人確認優先順序，必要時請求隊友支援，確保兩台都不會沒人回報。", "audio": "int_q27_lv3" }
       ],
       "gloss": [{ "en": "hard down", "zh": "完全停機故障" }, { "en": "bottleneck", "zh": "瓶頸產線" }, { "en": "backup", "zh": "後援支援" }],
-      "tip": "記得「讓客戶參與確認優先順序（align with the customer）」——不要自己悶著頭猜哪台比較重要！"
+      "tip": "記得「讓客戶參與確認優先順序（align with the customer）」，不要自己悶著頭猜哪台比較重要。"
     },
 
     {
@@ -407,8 +407,8 @@
       "questionAudio": "int_q28_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "冷靜、照步驟、一次驗一個假設。", "en": "My biggest strength is staying calm under pressure and troubleshooting step by step without guessing.", "zh": "我最大的優點是在壓力下保持冷靜，按部就班排錯絕不亂猜。", "audio": "int_q28_lv1" },
-        { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "配上一句具體實績佐證。", "en": "My main strength is disciplined, evidence-based troubleshooting. Instead of changing multiple settings at once, I isolate one hypothesis at a time—which helped me solve both a 3D optical contrast issue and an intermittent valve failure.", "zh": "我最大的優點是有紀律、講證據的排錯習慣。我不會一次亂改多個變數，而是一次驗證一個假設——這幫助我解決了 3D 光學對比異常與間歇性電磁閥故障。", "audio": "int_q28_lv2" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "冷靜、照步驟、一次驗一個假設。", "en": "My biggest strength is staying calm under pressure and troubleshooting step by step without guessing.", "zh": "我最大的優點是在壓力下保持冷靜，按部就班排錯絕不亂猜。", "audio": "int_q28_lv1" },
+        { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "配上一句具體實績佐證。", "en": "My main strength is disciplined, evidence-based troubleshooting. Instead of changing multiple settings at once, I isolate one hypothesis at a time, which helped me solve both a 3D optical contrast issue and an intermittent valve failure.", "zh": "我最大的優點是有紀律、講證據的排錯習慣。我不會一次亂改多個變數，而是一次驗證一個假設，這幫助我解決了 3D 光學對比異常與間歇性電磁閥故障。", "audio": "int_q28_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "結合技術冷靜＋客戶信任感。", "en": "My strongest quality is combining calm, structured troubleshooting with strong safety and documentation discipline. Under customer downtime pressure, I verify facts first, test one variable at a time, and keep both R&D and customers clearly informed until the root cause is verified.", "zh": "我最強的特質是結合冷靜有條理的排錯能力與嚴格的安全紀錄紀律。即使面對客戶停機壓力，我也堅持先核對事實、一次測一個變數，並讓研發與客戶清楚掌握進度直到根因驗證完成。", "audio": "int_q28_lv3" }
       ],
       "gloss": [{ "en": "evidence-based", "zh": "以證據為基礎" }, { "en": "under pressure", "zh": "在壓力下" }, { "en": "variable", "zh": "變數" }],
@@ -421,7 +421,7 @@
       "questionAudio": "int_q29_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "誠實講英文流利度＋每天實練行動！", "en": "My current weakness is English speaking speed. To improve, I practice semiconductor terms and interview speaking aloud every day.", "zh": "我目前的弱點是英文口說速度。為了改進，我每天都會大聲練習半導體術語與面試口說。", "audio": "int_q29_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "誠實講英文流利度＋每天實練行動！", "en": "My current weakness is English speaking speed. To improve, I practice semiconductor terms and interview speaking aloud every day.", "zh": "我目前的弱點是英文口說速度。為了改進，我每天都會大聲練習半導體術語與面試口說。", "audio": "int_q29_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "展現務實改善與不影響工作精準度。", "en": "One area I am actively improving is spoken English fluency in fast discussions. I practice technical explanations aloud every day and use structured notes and written summaries so my engineering communication stays clear and accurate.", "zh": "我正在積極改進的是快速討論中的英文口說流利度。我每天大聲練習技術說明，並搭配結構化筆記與書面摘要，確保工程溝通依然清楚準確。", "audio": "int_q29_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "最真誠、最安全、最讓外商佩服的版本。", "en": "To be honest, my biggest area for growth is natural spoken English fluency during spontaneous discussions. Because technical communication matters so much in global teams, I set up a daily speaking and listening routine covering industry terms, troubleshooting stories, and English SOPs, and I always confirm key details in writing.", "zh": "老實說，我目前最大的成長空間是在即時討論時的自然英文流利度。因為跨國團隊非常重視技術溝通，我替自己安排了每天的聽說練習，涵蓋產業術語、排錯敘事與英文 SOP，同時養成書面確認關鍵細節的習慣。", "audio": "int_q29_lv3" }
       ],
@@ -435,7 +435,7 @@
       "questionAudio": "int_q30_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "挑早期非安全失誤（如調參前沒先備份或太早下結論）。", "en": "Early in my career, I spent too much time tuning software before checking the hardware optics. Since then, I always inspect raw images and hardware fundamentals first.", "zh": "剛入行時，我曾花太多時間調軟體參數卻沒先檢查硬體光學。從那之後，我一律先檢視原始影像與硬體基礎。", "audio": "int_q30_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "挑早期非安全失誤（如調參前沒先備份或太早下結論）。", "en": "Early in my career, I spent too much time tuning software before checking the hardware optics. Since then, I always inspect raw images and hardware fundamentals first.", "zh": "剛入行時，我曾花太多時間調軟體參數卻沒先檢查硬體光學。從那之後，我一律先檢視原始影像與硬體基礎。", "audio": "int_q30_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "具體說出改掉壞習慣後的系統化收穫。", "en": "Early in my career, I tried adjusting multiple parameters quickly during a rush instead of recording a baseline first. It took extra time to revert. Since then, I always back up settings before any change and test only one variable at a time.", "zh": "職涯初期我在趕時間時曾沒先記下基準就急著同時改多個參數，結果花更多時間還原。從那之後，我改任何設定前一律先備份，且一次只測一個變數。", "audio": "int_q30_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "失誤小、反思深、已固化成鐵紀律。", "en": "Early in my career, when a customer was pushing for fast recovery, I skipped writing down the baseline settings before testing adjustments. That slowed down rollback when the first test did not help. From that lesson, I built a strict habit: always capture baseline data and back up configurations first, then change one variable at a time. It has made my troubleshooting much faster and cleaner ever since.", "zh": "職涯早期遇到客戶急催復機時，我曾沒記錄基準設定就先做調整測試，結果第一招無效時回溯花了不少時間。那次讓我養成鐵紀律：動手前一定先記基準數據並備份設定，再一次只改一個變數，從此排錯反而更快更乾淨。", "audio": "int_q30_lv3" }
       ],
@@ -449,7 +449,7 @@
       "questionAudio": "int_q31_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "三個標籤總結：裝機實戰＋安全紀律＋快學可靠。", "en": "I bring real installation and vision troubleshooting experience, strong safety discipline, and a reliable attitude to learn and support customers.", "zh": "我帶來真實裝機與視覺排錯經驗、嚴謹的安全紀律，以及可靠好學的客戶支援態度。", "audio": "int_q31_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "三個標籤總結：裝機實戰＋安全紀律＋快學可靠。", "en": "I bring real installation and vision troubleshooting experience, strong safety discipline, and a reliable attitude to learn and support customers.", "zh": "我帶來真實裝機與視覺排錯經驗、嚴謹的安全紀律，以及可靠好學的客戶支援態度。", "audio": "int_q31_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "強調即戰力與誠實穩重。", "en": "Three reasons: first, I already have hands-on installation and acceptance experience on semiconductor equipment; second, I troubleshoot systematically with real data; and third, I take safety, SOPs, and honest communication seriously.", "zh": "三個理由：第一，我已有半導體設備現場裝機與驗收實戰經驗；第二，我習慣以實測數據做系統化排錯；第三，我極度重視安全、SOP 與誠實溝通。", "audio": "int_q31_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "三點收斂，自信卻不傲慢。", "en": "In summary, I offer a practical combination of hands-on installation experience, cross-domain troubleshooting across optics, mechanics, and PLC, and disciplined adherence to safety and procedures. I do not guess or take shortcuts, I collaborate smoothly with R&D and customers, and I am ready to ramp up and contribute reliably from day one.", "zh": "總結來說，我具備務實的現場裝機經驗、跨光學／機構／PLC 的綜合排錯力，以及嚴守安全與程序的紀律。我不亂猜也不走捷徑，能與研發和客戶順暢協作，並已準備好從報到第一天起穩定貢獻。", "audio": "int_q31_lv3" }
       ],
@@ -463,12 +463,12 @@
       "questionAudio": "int_q32_q",
       "customSlots": [],
       "levels": [
-        { "lv": 1, "name": "Lv.1 零基礎救命版", "desc": "只背這 1 句反問，全業界通用高分！", "en": "Yes, thank you. What does success look like in the first three to six months for this role?", "zh": "有的，謝謝您。請問這個職位在前三到六個月，做到什麼程度算表現成功？", "audio": "int_q32_lv1" },
+        { "lv": 1, "name": "Lv.1 零基礎精簡版", "desc": "只背這 1 句反問，全業界通用高分！", "en": "Yes, thank you. What does success look like in the first three to six months for this role?", "zh": "有的，謝謝您。請問這個職位在前三到六個月，做到什麼程度算表現成功？", "audio": "int_q32_lv1" },
         { "lv": 2, "name": "Lv.2 進階實戰版", "desc": "一問成功標準、二問培訓平台。", "en": "Yes, I have two quick questions. First, which equipment platforms would I focus on first during onboarding? Second, what does success look like in the first three to six months?", "zh": "有的，我有兩個簡短問題。第一，入職培訓期間我一開始會先專注在哪些設備平台？第二，前 3–6 個月的成功標準是什麼？", "audio": "int_q32_lv2" },
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "加上團隊協作與出差模式了解。", "en": "Yes, thank you. First, what does success look like for a new FSE in the first three to six months? Second, how are training, mentor pairing, and site assignments structured for this team? And third, what is the biggest challenge the installation team is focused on right now?", "zh": "有的，謝謝您。第一，新進 FSE 在前 3–6 個月做到怎樣算達標成功？第二，團隊的培訓、前輩帶訓與駐點指派是怎麼安排的？第三，目前裝機團隊最聚焦解決的最大挑戰是什麼？", "audio": "int_q32_lv3" }
       ],
       "gloss": [{ "en": "mentor pairing", "zh": "前輩帶訓配對" }, { "en": "site assignments", "zh": "駐點指派" }, { "en": "onboarding", "zh": "入職培訓" }],
-      "tip": "挑 1–2 題問就好，問完認真點頭記筆記，最後微笑補上一句「Thank you for your time today.」完美收官！"
+      "tip": "挑 1–2 題問就好，問完認真點頭記筆記，最後微笑補上一句「Thank you for your time today.」穩妥收尾。"
     }
   ]
 }

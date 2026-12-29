@@ -187,7 +187,8 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
       const layer = layerRef.current;
       if (!root || !layer) return;
 
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reduced = mq.matches;
       const bursts: Burst[] = [];
       let raf = 0;
       let lastPress = { time: -1e9, x: 0, y: 0 };
@@ -342,7 +343,7 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
 
       const spawn = (clientX: number, clientY: number) => {
         const s = settingsRef.current;
-        if (s.disabled) return;
+        if (s.disabled || reduced || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const rect = root.getBoundingClientRect();
         const offset = Math.floor(Math.random() * s.colors.length);
         const full = s.spread >= 359.5;
@@ -438,6 +439,16 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
         if (!recent) spawn(event.clientX, event.clientY);
       };
 
+      const onReducedChange = (e: MediaQueryListEvent) => {
+        reduced = e.matches;
+        if (reduced) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          for (const burst of [...bursts]) remove(burst);
+        }
+      };
+
+      mq.addEventListener('change', onReducedChange);
       root.addEventListener('pointerdown', onPointerDown);
       root.addEventListener('click', onClick);
 
@@ -450,6 +461,7 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
 
       return () => {
         cancelAnimationFrame(raf);
+        mq.removeEventListener('change', onReducedChange);
         root.removeEventListener('pointerdown', onPointerDown);
         root.removeEventListener('click', onClick);
         for (const burst of [...bursts]) remove(burst);

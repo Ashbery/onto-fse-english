@@ -53,7 +53,7 @@
       "id": "em01",
       "title": "每日進度回報（Daily Update）",
       "tag": "最常用",
-      "subject": "Daily Status Update — Tool Installation [Site / Date]",
+      "subject": "Daily Status Update: Tool Installation [Site / Date]",
       "body": "Hi Team,\n\nHere is today's progress summary:\n- Completed: Site readiness check and mechanical alignment.\n- In Progress: Camera calibration.\n- Next Step: Repeatability verification tomorrow morning.\n\nPlease let me know if you have any questions.\n\nBest regards,\n[Your Name]",
       "zh": "條列三段「已完成／進行中／下一步」，外商主管 5 秒就能看完秒懂！"
     },
@@ -61,7 +61,7 @@
       "id": "em02",
       "title": "異常升級求援（Escalation with Logs）",
       "tag": "二線支援",
-      "subject": "Support Request: Intermittent Motion Alarm — [Tool Model]",
+      "subject": "Support Request: Intermittent Motion Alarm ([Tool Model])",
       "body": "Hi Support Team,\n\nWe encountered an intermittent motion alarm during production.\n- Checked: Power rail, air pressure, and PLC output (all normal).\n- Attached: Alarm logs and live capture photos.\n\nCould you please review the logs and advise the next step?\n\nThank you,\n[Your Name]",
       "zh": "先列「已查完的項目＋附件證據」再請教下一步，海外專家回覆速度最快。"
     },
@@ -69,7 +69,7 @@
       "id": "em03",
       "title": "寄出報告與附檔（Sending Attachment）",
       "tag": "交件必備",
-      "subject": "Acceptance Test Report — [Customer / Tool ID]",
+      "subject": "Acceptance Test Report: [Customer / Tool ID]",
       "body": "Hi [Name],\n\nPlease find attached the acceptance test report for your review. All required criteria passed within specification.\n\nPlease confirm if we can proceed with formal sign-off.\n\nBest regards,\n[Your Name]",
       "zh": "Please find attached... 是外商職場寄附件最道地的標準開場句。"
     },
@@ -85,7 +85,7 @@
       "id": "em05",
       "title": "申請休假與職務代理（Leave Request）",
       "tag": "辦公室行政",
-      "subject": "Leave Request — [Your Name] ([Date])",
+      "subject": "Leave Request: [Your Name] ([Date])",
       "body": "Hi [Manager],\n\nI would like to request annual leave on [Date]. Before I leave, I will complete all pending handovers, and [Colleague] will cover urgent requests.\n\nPlease let me know if this is approved.\n\nBest regards,\n[Your Name]",
       "zh": "請假信同時寫明「誰代理＋交接完成」，主管幾乎秒批。"
     },

@@ -7,7 +7,7 @@
       "short": "1. 黃金三格 SVO",
       "title": "黃金三格：主詞 ＋ 動詞 ＋ 受詞",
       "diagram": "gram_svo",
-      "rule": "英文語序跟中文一樣！零基礎只要每句湊齊這 3 格，對方就 100% 聽懂。",
+      "rule": "英文語序跟中文相同。只要湊齊這 3 格，就能清楚表達核心意思。",
       "pitfall": "別把中文「我機台檢查了」直翻成 I the machine checked；永遠把動詞放中間！",
       "examples": [
         { "en": "I check the sensor.", "zh": "我檢查感測器。", "audioId": "gram_g01_e1" },
@@ -43,8 +43,8 @@
       "short": "3. 順序連接詞",
       "title": "順序連接：First → Then → Finally",
       "diagram": "gram_seq",
-      "rule": "不會造長句沒關係！用這 4 個路標字把短句串起來，聽起來就像邏輯超強的資深工程師。",
-      "pitfall": "別每一句都用 and... and... and...，換成 First / Then / Finally 立刻清爽十倍。",
+      "rule": "不會造長句沒關係。用這 4 個路標字把短句串起來，聽起來就很有條理。",
+      "pitfall": "別每一句都用 and 連接，改用 First / Then / Finally，條理會清楚很多。",
       "examples": [
         { "en": "First, I power off the tool.", "zh": "首先，我關閉機台電源。", "audioId": "gram_g03_e1" },
         { "en": "Then, I replace the circuit board.", "zh": "接著，我更換電路板。", "audioId": "gram_g03_e2" },
@@ -59,7 +59,7 @@
     {
       "id": "g04",
       "short": "4. 條件排錯 If 句",
-      "title": "條件排錯：If 狀況發生, 處置動作",
+      "title": "條件排錯：If 狀況發生，處置動作",
       "diagram": "gram_if",
       "rule": "國際簡明技術英文（ASD-STE100）黃金法則：先把「如果發生什麼」講在前面，加逗號，再講要做什麼！",
       "pitfall": "中文常加「就」或「那麼」，英文寫了 If 後面絕對不可再寫 so！",
@@ -79,7 +79,7 @@
       "short": "5. 禮貌請求三階",
       "title": "禮貌請求：Can → Could → Would",
       "diagram": "gram_polite",
-      "rule": "對同事用 Can you、對客戶與主管用 Could you please（最安全萬用！），比直接命令柔和專業十倍。",
+      "rule": "對同事用 Can you、對客戶與主管用 Could you please（最安全通用），比直接命令更禮貌得體。",
       "pitfall": "千萬別對客戶或面試官說 Give me... / Repeat!；前面加上 Could you please 立刻變禮貌。",
       "examples": [
         { "en": "Can you share the screen?", "zh": "（對熟同事）可以分享一下螢幕嗎？", "audioId": "gram_g05_e1" },

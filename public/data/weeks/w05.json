@@ -51,22 +51,22 @@
       "id": "q01",
       "prompt": "英文「recipe（檢測程式配方）」正確唸法是？",
       "options": [
-        { "text": "RE-si-pee（三音節，字尾發 pee）", "explain": "答對了！跟「食譜」是同一個字，半導體業指機台的製程／檢測配方。" },
-        { "text": "re-SAIP（兩音節）", "explain": "這是台灣人超常唸錯的發音！字尾 e 要發「皮 pee」。" },
-        { "text": "re-SEET", "explain": "那是 receipt（收據），發音與意思都不同喔！" },
-        { "text": "ri-PEET", "explain": "那是 repeat（重複）。" }
+        { "text": "re-SAIP（兩音節，重音在後面 SAIP 並忽略 e）", "explain": "這是台灣人常唸錯的發音！字尾 e 要發「皮 pee」。" },
+        { "text": "re-SEET（兩音節，中間字母 p 完全不發音）", "explain": "那是 receipt（收據），發音與意思都不同喔！" },
+        { "text": "ri-PEET（兩音節，重音落在後面的 PEET）", "explain": "那是 repeat（重複），不是配方 recipe。" },
+        { "text": "RE-si-pee（三音節，字尾發 pee）", "explain": "答對了！跟「食譜」是同一個字，半導體業指機台的製程／檢測配方。" }
       ],
-      "correct": 0,
+      "correct": 3,
       "topicTag": "高頻發音糾錯"
     },
     {
       "id": "q02",
       "prompt": "3D 光學量測不穩時，為什麼「只調軟體參數」常常無法根治？",
       "options": [
-        { "text": "因為參數只改判定門檻，沒消除影像對比不足或邊緣不穩的根因", "explain": "滿分！影像本身就模糊不穩時，調門檻只會治標不治本。" },
-        { "text": "因為軟體不能改參數", "explain": "軟體可以改參數，但它修不好硬體光學造成的低對比影像。" },
-        { "text": "因為電腦太慢", "explain": "影像不穩通常要先看 Live Mode 影像對比與邊緣偵測。" },
-        { "text": "因為沒有重開機", "explain": "光學視角與對比問題靠重開機無法解決。" }
+        { "text": "參數只改門檻，無法修補低對比原始影像", "explain": "滿分！影像本身就模糊不穩時，調門檻只會治標不治本。" },
+        { "text": "量測軟體的門檻參數被原廠鎖定，現場無法修改", "explain": "軟體通常可以改參數，但它修不好硬體光學造成的低對比影像。" },
+        { "text": "控制電腦的記憶體容量不足，導致影像處理延遲", "explain": "影像不穩通常要先看 Live Mode 影像對比與邊緣偵測。" },
+        { "text": "每次調整完軟體參數後，都必須整台機台重新開機", "explain": "光學視角與對比問題靠重開機無法解決。" }
       ],
       "correct": 0,
       "topicTag": "光學排錯思維"
@@ -75,24 +75,24 @@
       "id": "q03",
       "prompt": "「tool-to-tool matching」在晶圓廠量測設備裡是指什麼？",
       "options": [
-        { "text": "多台同型機台量同一片晶圓時，彼此量測結果要高度一致", "explain": "完全正確！這對量產線有多台量測機的半導體大廠至關重要。" },
-        { "text": "把兩支螺絲起子綁在一起", "explain": "這裡的 tool 在半導體廠是指「設備機台」，不是手工具。" },
-        { "text": "把機台外殼漆成同顏色", "explain": "指量測數據的一致性匹配，不是外觀。" },
-        { "text": "兩台機台輪流關機", "explain": "不對，是機台間量測數據匹配。" }
+        { "text": "把兩台不同機台的手工具與備品清單整合歸檔", "explain": "這裡的 tool 在半導體廠是指「設備機台」，不是手工具。" },
+        { "text": "規定同一產線兩台機台必須使用完全相同的外觀塗裝", "explain": "指量測數據的一致性匹配，不是機台外觀。" },
+        { "text": "安排兩台同型機台在無塵室輪流開機進行預防保養", "explain": "不對，是機台間量測數據匹配，與輪流停機無關。" },
+        { "text": "多台同型機台量同一片晶圓，量測結果保持一致", "explain": "完全正確！這對量產線有多台量測機的半導體大廠至關重要。" }
       ],
-      "correct": 0,
+      "correct": 3,
       "topicTag": "量測專業詞"
     },
     {
       "id": "q04",
       "prompt": "重複量測同一個標準樣品 10 次結果都很接近，這代表哪一項表現良好？",
       "options": [
-        { "text": "Repeatability（重複性）", "explain": "正確！Repeatability 就是同條件量同樣品能重複得到一致結果的能力。" },
-        { "text": "Downtime（停機時間）", "explain": "Downtime 是設備停機時間。" },
-        { "text": "Overtime（加班）", "explain": "Overtime 是加班。" },
-        { "text": "Itinerary（行程表）", "explain": "Itinerary 是出差行程表。" }
+        { "text": "Downtime（產線設備的停機時間）", "explain": "Downtime 是設備停機時間。" },
+        { "text": "Repeatability（量測重複性）", "explain": "正確！Repeatability 就是同條件量同樣品能重複得到一致結果的能力。" },
+        { "text": "Overtime（工程師超時加班時數）", "explain": "Overtime 是加班。" },
+        { "text": "Itinerary（海外出差的行程明細表）", "explain": "Itinerary 是出差行程表。" }
       ],
-      "correct": 0,
+      "correct": 1,
       "topicTag": "量測基礎概念"
     }
   ]

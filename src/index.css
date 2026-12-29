@@ -12,41 +12,6 @@
   --color-primary: var(--accent);
   --color-primary-foreground: var(--accent-ink);
   --color-muted-foreground: var(--ink-2);
-
-  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
-  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
-  --animate-rippling: rippling var(--duration) ease-out;
-}
-
-@keyframes shimmer-slide {
-  to {
-    transform: translate(calc(100cqw - 100%), 0);
-  }
-}
-
-@keyframes spin-around {
-  0% {
-    transform: translateZ(0) rotate(0);
-  }
-  15%, 35% {
-    transform: translateZ(0) rotate(90deg);
-  }
-  65%, 85% {
-    transform: translateZ(0) rotate(270deg);
-  }
-  100% {
-    transform: translateZ(0) rotate(360deg);
-  }
-}
-
-@keyframes rippling {
-  0% {
-    opacity: 1;
-  }
-  100% {
-    transform: scale(2);
-    opacity: 0;
-  }
 }
 
 @keyframes eq-bar {
@@ -59,35 +24,49 @@
   100% { transform: scale(2.15); opacity: 0; }
 }
 
+@keyframes vaul-reduced-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes vaul-reduced-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 /* ============================================================
    3 Curated Themes (Field Cleanroom / Warm Paper / AAA Night)
    Strictly honoring chinese-typography.md & emil-design-eng
+   All text/surface pairings verified >= 4.5:1 WCAG AA
    ============================================================ */
 :root,
 html[data-look="field"] {
   --bg: #F5F7F6;
   --surface: #FFFFFF;
   --surface-tint: #ECF2F0;
+  --surface-elevated: #FFFFFF;
   --border: #DCE5E2;
   --ink: #0F1C1E;
-  --ink-2: #4A6064;
-  --ink-3: #6B8286;
+  --ink-2: #43585C;
+  --ink-3: #4E6367;
   --accent: #0D7377;
   --accent-deep: #09565A;
   --accent-soft: #E3F3F2;
   --accent-border: #B5DFDC;
   --accent-ink: #FFFFFF;
-  --warm: #C26518;
-  --warm-deep: #964C0E;
+  --warm: #9F4B0B;
+  --warm-deep: #7B3908;
   --warm-soft: #FEF3E7;
   --warm-border: #F5CBA0;
+  --warm-ink: #FFFFFF;
   --danger: #C53030;
   --danger-soft: #FEECEC;
   --danger-border: #F6BDBD;
-  --ok: #15803D;
-  --ok-deep: #116230;
+  --ok: #127437;
+  --ok-deep: #0E5A2B;
   --ok-soft: #E9F9EF;
   --ok-border: #A7E5BF;
+  --ok-ink: #FFFFFF;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -97,36 +76,40 @@ html[data-look="paper"] {
   --bg: #FAF6EE;
   --surface: #FFFDF9;
   --surface-tint: #F2ECE0;
+  --surface-elevated: #FFFDF8;
   --border: #E5DCCB;
   --ink: #231D15;
-  --ink-2: #5D5244;
-  --ink-3: #7E7262;
+  --ink-2: #4B4135;
+  --ink-3: #594E41;
   --accent: #1B635E;
   --accent-deep: #124A46;
   --accent-soft: #E6F2F0;
   --accent-border: #B9DBD6;
   --accent-ink: #FFFFFF;
-  --warm: #B85D14;
-  --warm-deep: #8D450B;
+  --warm: #99480A;
+  --warm-deep: #753506;
   --warm-soft: #FBF0DF;
   --warm-border: #EAC497;
+  --warm-ink: #FFFFFF;
   --danger: #BA3030;
   --danger-soft: #FCECEC;
   --danger-border: #F1BDBD;
-  --ok: #217346;
-  --ok-deep: #185734;
+  --ok: #1C693F;
+  --ok-deep: #144F2F;
   --ok-soft: #E9F6EE;
   --ok-border: #B3DEC2;
+  --ok-ink: #FFFFFF;
 }
 
 html[data-look="night"] {
   --bg: #0B1117;
   --surface: #131B24;
   --surface-tint: #1B2734;
+  --surface-elevated: #243344;
   --border: #263545;
   --ink: #EDF3F8;
-  --ink-2: #9EB1C3;
-  --ink-3: #768B9E;
+  --ink-2: #C1D0DE;
+  --ink-3: #A5B8CA;
   --accent: #2DD4BF;
   --accent-deep: #149E8E;
   --accent-soft: #102B2D;
@@ -136,6 +119,7 @@ html[data-look="night"] {
   --warm-deep: #C97A24;
   --warm-soft: #2B1F11;
   --warm-border: #5E4020;
+  --warm-ink: #1A1105;
   --danger: #F87171;
   --danger-soft: #2D1517;
   --danger-border: #63282C;
@@ -143,87 +127,135 @@ html[data-look="night"] {
   --ok-deep: #22A556;
   --ok-soft: #12291C;
   --ok-border: #235938;
+  --ok-ink: #061A0E;
 }
 
 /* ============================================================
    Mobile-Native Platform Layer (emilkowalski/mobile-native)
    ============================================================ */
-*, *::before, *::after {
-  -webkit-tap-highlight-color: transparent;
+@layer base {
+  *, *::before, *::after {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    font-size: 16px;
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    overscroll-behavior: none;
+    scroll-padding-top: 112px;
+    scroll-padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    scrollbar-color: var(--ink-3) var(--surface-tint);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[data-look="night"] {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.66;
+    letter-spacing: 0;
+    line-break: strict;
+    overflow-x: clip;
+    overscroll-behavior: none;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  a, button {
+    touch-action: manipulation;
+  }
+
+  button, [role="button"], .tappable {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input, textarea, select {
+    font-size: 16px; /* Prevents iOS Safari unwanted auto-zoom */
+    caret-color: var(--accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--ink);
+  }
 }
 
-html {
-  font-size: 16px;
-  color-scheme: light;
-  overflow-x: clip;
-  overscroll-behavior: none;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Themed WebKit scrollbars matching active surface tokens */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 9999px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ink-3);
 }
 
-html[data-look="night"] {
-  color-scheme: dark;
+/* Dim bright white-background 3D illustrations in night mode */
+html[data-look="night"] .studio-img {
+  filter: brightness(0.86) contrast(1.03);
 }
 
-body {
-  margin: 0;
-  min-height: 100dvh;
-  background-color: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  line-height: 1.66;
-  letter-spacing: 0;
-  line-break: strict;
-  overflow-x: clip;
-  overscroll-behavior: none;
-}
-
-button, [role="button"], .tappable {
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-
-input, textarea, select {
-  font-size: 16px; /* Prevents iOS Safari unwanted auto-zoom */
-}
-
-/* Duolingo-inspired crisp tactile 3D push button (100ms ease-out per emil-design-eng) */
+/* Clean tactile press feedback (100ms ease-out, zero hard ledge shadows) */
 .btn-3d {
-  box-shadow: 0 3px 0 0 var(--accent-deep);
-  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out), background-color 140ms ease;
+  box-shadow: 0 2px 6px -2px rgba(15, 28, 30, 0.16);
+  transition: transform 100ms var(--ease-out), box-shadow 140ms var(--ease-out), background-color 140ms ease;
 }
 .btn-3d:active:not(:disabled) {
-  transform: translateY(2px) scale(0.985);
-  box-shadow: 0 1px 0 0 var(--accent-deep);
+  transform: scale(0.985);
+  box-shadow: 0 1px 2px rgba(15, 28, 30, 0.12);
 }
 
 .btn-3d-surface {
-  box-shadow: 0 3px 0 0 var(--border);
-  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out), border-color 140ms ease, background-color 140ms ease;
+  box-shadow: 0 1px 2px rgba(15, 28, 30, 0.04);
+  transition: transform 100ms var(--ease-out), box-shadow 140ms var(--ease-out), border-color 140ms ease, background-color 140ms ease;
 }
 .btn-3d-surface:active:not(:disabled) {
-  transform: translateY(2px) scale(0.985);
-  box-shadow: 0 1px 0 0 var(--border);
+  transform: scale(0.985);
+  box-shadow: none;
 }
 
 .btn-3d-warm {
-  box-shadow: 0 3px 0 0 var(--warm-deep);
-  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out);
+  box-shadow: 0 2px 6px -2px rgba(123, 57, 8, 0.2);
+  transition: transform 100ms var(--ease-out), box-shadow 140ms var(--ease-out), background-color 140ms ease;
 }
 .btn-3d-warm:active:not(:disabled) {
-  transform: translateY(2px) scale(0.985);
-  box-shadow: 0 1px 0 0 var(--warm-deep);
+  transform: scale(0.985);
+  box-shadow: 0 1px 2px rgba(123, 57, 8, 0.14);
 }
 
 .btn-3d-ok {
-  box-shadow: 0 3px 0 0 var(--ok-deep);
-  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out);
+  box-shadow: 0 2px 6px -2px rgba(14, 90, 43, 0.2);
+  transition: transform 100ms var(--ease-out), box-shadow 140ms var(--ease-out), background-color 140ms ease;
 }
 .btn-3d-ok:active:not(:disabled) {
-  transform: translateY(2px) scale(0.985);
-  box-shadow: 0 1px 0 0 var(--ok-deep);
+  transform: scale(0.985);
+  box-shadow: 0 1px 2px rgba(14, 90, 43, 0.14);
 }
 
 /* Strictly hover-gated elevation so touch screens NEVER stick in hover state */
@@ -236,6 +268,10 @@ input, textarea, select {
     border-color: var(--accent-border);
     box-shadow: 0 10px 26px -12px rgba(13, 115, 119, 0.22);
   }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .eq-bar {
@@ -259,9 +295,17 @@ input, textarea, select {
   display: none;
 }
 
+/* Prevent Sonner layout-property (height) transition warnings */
+[data-sonner-toast] {
+  transition-property: transform, opacity !important;
+}
+
 /* Real reduced-motion discipline (oil-motion-effect & emil-design-eng):
-   strip positional/scale/loop motion while keeping gentle opacity transitions */
+   strip positional/scale/loop motion while keeping gentle opacity fades */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   .pin-ring, .eq-bar {
     animation: none !important;
   }
@@ -271,5 +315,31 @@ input, textarea, select {
   .btn-3d-ok:active:not(:disabled),
   .hover-lift:hover {
     transform: none !important;
+  }
+  [data-vaul-drawer] {
+    transition: opacity 150ms ease !important;
+    transform: none !important;
+    will-change: opacity !important;
+  }
+  [data-vaul-drawer][data-state="open"] {
+    animation-name: vaul-reduced-in !important;
+    animation-duration: 160ms !important;
+    animation-timing-function: ease-out !important;
+  }
+  [data-vaul-drawer][data-state="closed"] {
+    animation-name: vaul-reduced-out !important;
+    animation-duration: 120ms !important;
+    animation-timing-function: ease-in !important;
+  }
+  [data-vaul-overlay] {
+    transition: opacity 150ms ease !important;
+  }
+  [data-vaul-overlay][data-state="open"] {
+    animation-name: vaul-reduced-in !important;
+    animation-duration: 160ms !important;
+  }
+  [data-vaul-overlay][data-state="closed"] {
+    animation-name: vaul-reduced-out !important;
+    animation-duration: 120ms !important;
   }
 }

@@ -50,48 +50,48 @@
       "id": "q01",
       "prompt": "英文單字「pneumatic（氣動的）」與「alignment（對位）」分別有哪個不發音字母？",
       "options": [
+        { "text": "全部字母都要各自拆開發音，沒有靜音字母", "explain": "會聽起來很怪喔，記住這兩個靜音字母立刻發音自然。" },
         { "text": "pneumatic 的開頭 p 不發音；alignment 的 g 不發音", "explain": "滿分！分別唸 nyoo-MA-tik 和 a-LAIN-ment。" },
-        { "text": "每個字母都要硬唸出來", "explain": "會聽起來很怪喔，記住這兩個靜音字母立刻發音像老手。" },
-        { "text": "pneumatic 的 n 不發音", "explain": "是開頭的 p 不發音，n 要唸。" },
-        { "text": "alignment 的 l 不發音", "explain": "l 要唸（LAIN），是 g 不發音。" }
+        { "text": "pneumatic 的 n 不發音；alignment 的 t 不發音", "explain": "pneumatic 是開頭 p 不發音（n 要唸），alignment 的 t 要輕唸。" },
+        { "text": "pneumatic 的 c 不發音；alignment 的 l 不發音", "explain": "c 發 k 音，l 要唸（LAIN），是 p 與 g 不發音。" }
       ],
-      "correct": 0,
+      "correct": 1,
       "topicTag": "工程發音地雷"
     },
     {
       "id": "q02",
       "prompt": "裝機專案裡「site readiness」是指什麼？",
       "options": [
-        { "text": "客戶現場的電源、氣源、空間與安全條件是否準備就緒", "explain": "完全正確！進機前必查 site readiness。" },
-        { "text": "工程師訂好機票", "explain": "訂機票是 travel arrangement，site readiness 指廠務現場就緒。" },
-        { "text": "軟體介面配色", "explain": "不是，指機台安裝現場的廠務條件。" },
-        { "text": "驗收簽名完成", "explain": "那是 final acceptance sign-off。" }
+        { "text": "工程師訂好出差機票與廠區附近的飯店住宿", "explain": "訂機酒是 travel arrangement，site readiness 指廠務現場就緒。" },
+        { "text": "機台操控軟體的中文與英文介面都已切換測試完畢", "explain": "不是軟體介面，指機台安裝現場的廠務條件。" },
+        { "text": "客戶現場已完成所有標準片的最終驗收簽核程序", "explain": "那是 final acceptance sign-off，site readiness 是進機前的準備。" },
+        { "text": "客戶廠務電源、氣源、空間與安全就緒", "explain": "完全正確！進機前必查 site readiness。" }
       ],
-      "correct": 0,
+      "correct": 3,
       "topicTag": "裝機流程"
     },
     {
       "id": "q03",
       "prompt": "「Ramp FSE」裡的「ramp-up」在半導體業代表什麼？",
       "options": [
+        { "text": "把客戶舊世代機台拆解報廢並運離無塵室", "explain": "相反，ramp-up 是拉升產能與導入新機。" },
+        { "text": "純粹留在辦公室整理報表，不用進無塵室支援", "explain": "Ramp FSE 是高度現場實作與出差支援的角色。" },
         { "text": "新廠或新產線密集裝機與量產爬坡衝刺期", "explain": "正確！所以 Ramp FSE 核心職責就是現場裝機、調機、驗證與支援初期量產。" },
-        { "text": "把舊機台報廢拆解", "explain": "相反，ramp-up 是拉升產能與導入新機。" },
-        { "text": "純粹在辦公室寫報表", "explain": "Ramp FSE 是高度現場實作與出差支援的角色。" },
-        { "text": "機台關機休眠", "explain": "不是，是產能爬坡拉升。" }
+        { "text": "機台長期閒置時進入低功耗待機休眠的狀態", "explain": "不是休眠，是產能爬坡拉升。" }
       ],
-      "correct": 0,
+      "correct": 2,
       "topicTag": "職位理解"
     },
     {
       "id": "q04",
       "prompt": "驗收測試時有一項指標未達標，工程師應怎麼做？",
       "options": [
-        { "text": "先簽收再說，之後再慢慢修", "explain": "絕不可在未達驗收標準前簽核驗收。" },
-        { "text": "比對規格找出失敗項、重現問題蒐證並排改善與重測", "explain": "標準外商流程！符合規格且重測過關才能簽驗收。" },
-        { "text": "把誤差門檻改寬讓它假裝過關", "explain": "嚴禁擅自放寬客戶規格。" },
-        { "text": "不紀錄直接重開機交機", "explain": "未找出原因且未驗證穩定前不可放行。" }
+        { "text": "比對規格找出失敗項、重現並安排重測", "explain": "標準外商流程！符合規格且重測過關才能簽驗收。" },
+        { "text": "先請客戶簽收以趕進度，之後保養再慢慢修", "explain": "絕不可在未達驗收標準前簽核驗收。" },
+        { "text": "先把軟體公差門檻放寬，讓測試數據先顯示通過", "explain": "嚴禁擅自放寬客戶規格。" },
+        { "text": "不記錄異常直接重開機重跑一次當作通過交機", "explain": "未找出原因且未驗證穩定前不可放行。" }
       ],
-      "correct": 1,
+      "correct": 0,
       "topicTag": "驗收紀律"
     }
   ]

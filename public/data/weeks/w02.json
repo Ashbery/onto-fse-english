@@ -52,22 +52,22 @@
       "id": "q01",
       "prompt": "用三用電表量測電阻（resistance）或導通（continuity）之前，必須先做什麼？",
       "options": [
-        { "text": "確認設備已斷電（power off）", "explain": "完全正確！帶電量電阻／導通不但數值錯誤，還會燒壞電表或造成短路危險。" },
-        { "text": "把電流開到最大", "explain": "非常危險！量導通和電阻一律必須先斷電。" },
-        { "text": "繞過安全連鎖（bypass interlock）", "explain": "絕不可私自繞過安全連鎖。" },
-        { "text": "不用特別確認，直接靠試錯測看看", "explain": "外商安全大忌：絕不靠 trial and error 碰陌生電路。" }
+        { "text": "把電表切到最大電流檔位再碰觸接腳", "explain": "非常危險！量導通和電阻一律必須先斷電，不能用電流檔去量電源。" },
+        { "text": "暫時繞過安全連鎖開關（bypass interlock）", "explain": "絕不可私自繞過安全連鎖開關。" },
+        { "text": "直接靠經驗試錯測看看有沒有蜂鳴聲", "explain": "外商安全大忌：絕不靠 trial and error 碰陌生或帶電電路。" },
+        { "text": "確認設備已斷電（power off）且零殘壓", "explain": "完全正確！帶電量電阻／導通不但數值錯誤，還會燒壞電表或造成短路危險。" }
       ],
-      "correct": 0,
+      "correct": 3,
       "topicTag": "電氣安全"
     },
     {
       "id": "q02",
       "prompt": "以下哪個縮寫代表「斷電上鎖掛牌」？",
       "options": [
-        { "text": "ESD", "explain": "ESD 是靜電防護（Electrostatic Discharge）。" },
-        { "text": "LOTO", "explain": "正確！LOTO = Lockout / Tagout，維修高壓或運動設備的保命規範。" },
-        { "text": "DVM", "explain": "DVM 是數位電壓／三用電表。" },
-        { "text": "MTBA", "explain": "MTBA 是平均警報間隔時間。" }
+        { "text": "ESD（靜電放電防護規範）", "explain": "ESD 是靜電防護（Electrostatic Discharge）。" },
+        { "text": "LOTO（斷電上鎖與掛牌程序）", "explain": "正確！LOTO = Lockout / Tagout，維修高壓或運動設備的保命規範。" },
+        { "text": "DVM（數位三用電壓電表）", "explain": "DVM 是數位電壓／三用電表。" },
+        { "text": "MTBA（平均人工介入間隔時間）", "explain": "MTBA 是平均人工介入間隔時間（Mean Time Between Assists）。" }
       ],
       "correct": 1,
       "topicTag": "安全縮寫"
@@ -76,10 +76,10 @@
       "id": "q03",
       "prompt": "英文單字「wrench」開頭字母 w 怎麼唸？",
       "options": [
-        { "text": "w 不發音，唸 RENCH", "explain": "答對了！英文 wr- 開頭（如 write, wrong, wrench）的 w 都不發音。" },
-        { "text": "唸成「哇-倫區」", "explain": "wr- 的 w 是靜音字，不要唸出 w 音喔。" },
-        { "text": "唸成「萬區」", "explain": "不對，直接唸 RENCH。" },
-        { "text": "指內六角扳手", "explain": "內六角是 Allen key；wrench 是扳手且唸 RENCH。" }
+        { "text": "w 不發音，直接唸成 RENCH", "explain": "答對了！英文 wr- 開頭（如 write, wrong, wrench）的 w 都不發音。" },
+        { "text": "要唸出 w，發音像「哇-倫區」", "explain": "wr- 的 w 是靜音字母，不要唸出 w 音喔。" },
+        { "text": "唸成「萬區」，且指內六角扳手", "explain": "內六角是 Allen key；wrench 是開口／梅花扳手且唸 RENCH。" },
+        { "text": "w 和 r 都要各自拆開唸成兩音節", "explain": "不對，wrench 只有一個音節，直接唸 RENCH。" }
       ],
       "correct": 0,
       "topicTag": "零基礎發音"
@@ -88,12 +88,12 @@
       "id": "q04",
       "prompt": "更換高價電路板前，防止人體靜電打壞晶片的必要防護是？",
       "options": [
-        { "text": "穿戴 ESD 靜電手環並確認接地", "explain": "滿分！斷電 LOTO ＋ ESD 靜電手環 ＋ 記錄線頭位置是換板鐵三角。" },
-        { "text": "不用防護，動作快就好", "explain": "一瞬間靜電就可能讓數十萬電路板隱性損壞。" },
-        { "text": "用扭力起子直接敲", "explain": "錯誤，必須戴 ESD 防護裝備。" },
-        { "text": "帶電熱插拔省時間", "explain": "嚴禁未經授權帶電插拔電路板。" }
+        { "text": "不用特別防護，只要動作快一點避免久碰就沒事", "explain": "一瞬間靜電就可能讓高價電路板隱性損壞。" },
+        { "text": "先用扭力起子輕敲電路板金屬外殼把累積電荷放掉", "explain": "錯誤，必須戴經測試接地的 ESD 防護裝備。" },
+        { "text": "穿戴經測試的 ESD 靜電手環並接地", "explain": "滿分！斷電 LOTO ＋ ESD 靜電手環 ＋ 記錄線頭位置是換板鐵三角。" },
+        { "text": "直接帶電熱插拔，省下重新開機與系統初始化時間", "explain": "嚴禁未經授權帶電插拔電路板。" }
       ],
-      "correct": 0,
+      "correct": 2,
       "topicTag": "ESD 防護"
     }
   ]

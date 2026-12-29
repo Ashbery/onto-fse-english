@@ -1,4 +1,4 @@
-"""Batch generate normalized 64kbps mono MP3 audio from v4.0 data/*.json using local VoxCPM2 Golden Anchors."""
+"""Batch generate normalized 64kbps mono MP3 audio from v5.2 public/data/*.json using local VoxCPM2 Golden Anchors."""
 import argparse
 import hashlib
 import json
@@ -7,30 +7,30 @@ import re
 import subprocess
 import time
 from pathlib import Path
-import soundfile as sf
 
 PROJ = Path("H:/Projects/onto-fse-english")
-DATA_DIR = PROJ / "public" / "data"
+PUB_DIR = PROJ / "public"
+DATA_DIR = PUB_DIR / "data"
 ANCHOR_DIR = PROJ / "scripts" / "anchors"
-MP3_DIR = PROJ / "public" / "audio" / "mp3"
+MP3_DIR = PUB_DIR / "audio" / "mp3"
 CACHE_DIR = Path("H:/Temp/voxcpm-test/cache")
 STATE_FILE = PROJ / "scripts" / ".audio_build_cache.json"
 
-MP3_DIR.mkdir(parents=True, exist_ok=True)
-CACHE_DIR.mkdir(parents=True, exist_ok=True)
-
-for k in ("TEMP", "TMP", "TMPDIR", "TORCH_HOME", "TRITON_CACHE_DIR", "CUDA_CACHE_PATH", "PYTHONPYCACHEPREFIX"):
-    os.environ[k] = str(CACHE_DIR)
-os.environ.update(
-    HF_HUB_OFFLINE="1",
-    TRANSFORMERS_OFFLINE="1",
-    MODELSCOPE_OFFLINE="1",
-    HF_HUB_DISABLE_TELEMETRY="1",
-    TOKENIZERS_PARALLELISM="false",
-)
-
 MODEL_PATH = Path("G:/AI/VoxCPM/models/hf/hub/models--openbmb--VoxCPM2/snapshots/32279effe8c19989596f05d353d1447f51d9e915")
 FFMPEG = "C:/Users/ashbe/AppData/Local/Microsoft/WinGet/Links/ffmpeg.exe"
+
+DEDICATED_CLIPS: dict[str, tuple[str, str]] = {
+    "mem_power_on": ("teacher_f", "Power-on. Power-on."),
+    "mem_on_schedule": ("teacher_f", "On schedule. On schedule."),
+    "ph_t03": ("teacher_f", "Recipe. Receipt."),
+    "ph_t04": ("teacher_f", "Verify. Valve."),
+    "ph_t05": ("teacher_f", "Thread. Threshold."),
+    "ph_t06": ("teacher_f", "Pneumatic. Alignment."),
+    "ph_t07": ("teacher_f", "Fastener. Wrench."),
+    "ph_t08": ("teacher_f", "Colleague. College."),
+    "ph_d_solenoid": ("teacher_f", "Solenoid."),
+    "ph_d_preventive": ("teacher_f", "Preventive."),
+}
 
 
 def spoken_clean(text: str) -> str:
@@ -90,12 +90,12 @@ def fill_slots(text: str, slots: list) -> str:
 
 
 def collect_clips() -> list[tuple[str, str, str]]:
-    """Collect every (audio_id, voice_key, spoken_text) referenced by manifest.json v4.0."""
+    """Collect every (audio_id, voice_key, spoken_text) referenced by manifest.json v5.2."""
     manifest = json.loads((DATA_DIR / "manifest.json").read_text(encoding="utf-8"))
     clips: dict[str, tuple[str, str]] = {}
 
     # 1. Industry Map
-    ind = json.loads((PROJ / manifest["modules"]["industry"]).read_text(encoding="utf-8"))
+    ind = json.loads((PUB_DIR / manifest["modules"]["industry"]).read_text(encoding="utf-8"))
     for dom in ind.get("domains", []):
         clips[dom["audioId"]] = ("teacher_f", spoken_clean(dom["spokenEn"]))
 
@@ -103,7 +103,7 @@ def collect_clips() -> list[tuple[str, str, str]]:
     for wmeta in manifest["modules"]["weeks"]:
         if not wmeta.get("ready"):
             continue
-        w = json.loads((PROJ / wmeta["file"]).read_text(encoding="utf-8"))
+        w = json.loads((PUB_DIR / wmeta["file"]).read_text(encoding="utf-8"))
         for v in w.get("vocab", []):
             word = spoken_clean(v["en"])
             cap = word[0].upper() + word[1:]
@@ -116,7 +116,7 @@ def collect_clips() -> list[tuple[str, str, str]]:
             clips[s["audioId"]] = ("teacher_f", spoken_clean(s["en"]))
 
     # 3. Extra 156 Vocab Words (total 300 words!)
-    vex = json.loads((PROJ / manifest["modules"]["vocabExtra"]).read_text(encoding="utf-8"))
+    vex = json.loads((PUB_DIR / manifest["modules"]["vocabExtra"]).read_text(encoding="utf-8"))
     for v in vex.get("words", []):
         word = spoken_clean(v["en"])
         cap = word[0].upper() + word[1:]
@@ -124,7 +124,7 @@ def collect_clips() -> list[tuple[str, str, str]]:
         clips[v["audioEx"]] = ("teacher_f", spoken_clean(v["exampleEn"]))
 
     # 4. Grammar 8 Visual Lessons (examples + interactive builder answers)
-    gr = json.loads((PROJ / manifest["modules"]["grammar"]).read_text(encoding="utf-8"))
+    gr = json.loads((PUB_DIR / manifest["modules"]["grammar"]).read_text(encoding="utf-8"))
     for l in gr.get("lessons", []):
         for ex in l.get("examples", []):
             clips[ex["audioId"]] = ("teacher_f", spoken_clean(ex["en"]))
@@ -133,13 +133,13 @@ def collect_clips() -> list[tuple[str, str, str]]:
             clips[b["audioId"]] = ("teacher_f", spoken_clean(" ".join(b["tokens"])))
 
     # 5. Office, Meetings & Daily Talk (24 spoken dialogues)
-    off = json.loads((PROJ / manifest["modules"]["office"]).read_text(encoding="utf-8"))
+    off = json.loads((PUB_DIR / manifest["modules"]["office"]).read_text(encoding="utf-8"))
     for sec in off.get("sections", []):
         for item in sec.get("items", []):
             clips[item["audioId"]] = ("teacher_f", spoken_clean(item["en"]))
 
     # 6. Interview 32 Qs
-    iv = json.loads((PROJ / manifest["modules"]["interview"]).read_text(encoding="utf-8"))
+    iv = json.loads((PUB_DIR / manifest["modules"]["interview"]).read_text(encoding="utf-8"))
     for q in iv.get("questions", []):
         clips[q["questionAudio"]] = ("interviewer_m", spoken_clean(q["questionEn"]))
         slots = q.get("customSlots", [])
@@ -148,11 +148,15 @@ def collect_clips() -> list[tuple[str, str, str]]:
             clips[lv["audio"]] = ("teacher_f", spoken_clean(filled))
 
     # 7. SOP 6 Labs
-    sd = json.loads((PROJ / manifest["modules"]["sop"]).read_text(encoding="utf-8"))
+    sd = json.loads((PUB_DIR / manifest["modules"]["sop"]).read_text(encoding="utf-8"))
     for proc in sd.get("procedures", []):
         for fu in proc.get("followUps", []):
             clips[fu["qAudio"]] = ("interviewer_m", spoken_clean(fu["qEn"]))
             clips[fu["aAudio"]] = ("teacher_f", spoken_clean(fu["aEn"]))
+
+    # 8. Dedicated Memory Antonyms & Phonics Contrast/Drill Clips
+    for aid, (vkey, txt) in DEDICATED_CLIPS.items():
+        clips[aid] = (vkey, txt)
 
     return [(aid, vkey, txt) for aid, (vkey, txt) in sorted(clips.items())]
 
@@ -164,6 +168,7 @@ def main():
     parser.add_argument("--prune", action="store_true")
     args = parser.parse_args()
 
+    MP3_DIR.mkdir(parents=True, exist_ok=True)
     anchors = json.loads((ANCHOR_DIR / "anchors.json").read_text(encoding="utf-8"))
     cache = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else {}
     clips = collect_clips()
@@ -190,6 +195,18 @@ def main():
     if args.dry_run or not todo:
         return
 
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    for k in ("TEMP", "TMP", "TMPDIR", "TORCH_HOME", "TRITON_CACHE_DIR", "CUDA_CACHE_PATH", "PYTHONPYCACHEPREFIX"):
+        os.environ[k] = str(CACHE_DIR)
+    os.environ.update(
+        HF_HUB_OFFLINE="1",
+        TRANSFORMERS_OFFLINE="1",
+        MODELSCOPE_OFFLINE="1",
+        HF_HUB_DISABLE_TELEMETRY="1",
+        TOKENIZERS_PARALLELISM="false",
+    )
+
+    import soundfile as sf
     from voxcpm import VoxCPM
 
     t0 = time.perf_counter()

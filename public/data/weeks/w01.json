@@ -55,7 +55,7 @@
   ],
   "spoken": [
     { "id": "s01", "situation": "沒聽清楚對方問題", "en": "Could you repeat the question, please?", "syllables": "kud yoo re-PEET the KWES-chun, pleez?", "zh": "可以請您再說一次問題嗎？", "tip": "大方請對方重說遠比聽錯亂答安全。", "audioId": "w01_r01" },
-    { "id": "s02", "situation": "對方講太快跟不上", "en": "Could you say that a little more slowly?", "syllables": "kud yoo SAY that a LI-tul mor SLO-lee?", "zh": "可以請您稍微講慢一點嗎？", "tip": "零基礎面試與外商會議第一救命句。", "audioId": "w01_r02" },
+    { "id": "s02", "situation": "對方講太快跟不上", "en": "Could you say that a little more slowly?", "syllables": "kud yoo SAY that a LI-tul mor SLO-lee?", "zh": "可以請您稍微講慢一點嗎？", "tip": "零基礎面試與外商會議第一實用句。", "audioId": "w01_r02" },
     { "id": "s03", "situation": "怕講太亂，先分步驟", "en": "I would like to explain this step by step.", "syllables": "ai wud laik too ik-SPLAYN this STEP bai STEP.", "zh": "我想一步一步來說明。", "tip": "講完立刻接 First... Then... Finally...。", "audioId": "w01_r04" }
   ],
   "quickCheck": [
@@ -63,49 +63,49 @@
       "id": "q01",
       "prompt": "半導體設備中，「metrology」和「inspection」最主要的差別是？",
       "options": [
-        { "text": "Metrology 是精準量出尺寸與厚度；Inspection 是找出外觀或 3D 缺陷", "explain": "完全正確！一個像雷射尺量數據，一個像高解析相機抓瑕疵。" },
-        { "text": "Metrology 是氣象預報；Inspection 是搬運機台", "explain": "氣象是 meteorology（多了 eo），半導體量測是 metrology。" },
-        { "text": "兩者完全一樣，只是不同公司叫法不同", "explain": "在製程控制領域這兩個是截然不同的技術分類，務必分清。" },
-        { "text": "Metrology 是寫程式；Inspection 是鎖螺絲", "explain": "都不對，metrology 是量測，inspection 是檢測。" }
+        { "text": "Metrology 是預測機台零件壽命的軟體；Inspection 是幫新進人員測驗的制度", "explain": "兩者都是設備製程控制領域的實體工作分類，不是軟體預測或人員測驗。" },
+        { "text": "兩者意思完全相同，只是美商和歐商不同工程團隊習慣使用的名稱差異", "explain": "在製程控制領域這兩個是截然不同的技術分類，務必分清。" },
+        { "text": "Metrology 是精準量尺寸與厚度；Inspection 是找外觀或 3D 缺陷", "explain": "完全正確！一個像雷射尺量數據，一個像高解析相機抓瑕疵。" },
+        { "text": "Metrology 是撰寫機台量測程式與調整門檻；Inspection 是裝機時鎖緊螺絲", "explain": "都不對，metrology 是量測，inspection 是檢測。" }
       ],
-      "correct": 0,
+      "correct": 2,
       "topicTag": "產業核心術語"
     },
     {
       "id": "q02",
       "prompt": "「torque」正確的發音與意思是什麼？",
       "options": [
-        { "text": "唸「透-Q」，指電源電壓", "explain": "這是常見誤讀！torque 是單音節 TORK，跟 fork 押韻。" },
         { "text": "唸「TORK（托克）」，指鎖螺絲規定的扭力", "explain": "答對了！外商 SOP 實測常考扭力規格與扭力起子。" },
-        { "text": "唸「特-克」，指機台外殼", "explain": "外殼是 cover；torque 是扭力。" },
-        { "text": "唸「托-基」，指感測器", "explain": "感測器是 sensor；torque 是扭力。" }
+        { "text": "唸「透-Q（tor-que）」，指電源供應器電壓", "explain": "這是常見誤讀！torque 是單音節 TORK，跟 fork 押韻，且指扭力。" },
+        { "text": "唸「特-克（terk）」，指機台外層保護蓋", "explain": "保護蓋是 protective cover；torque 是扭力。" },
+        { "text": "唸「托-基（tor-kee）」，指感測器回饋訊號", "explain": "感測器是 sensor；torque 是扭力。" }
       ],
-      "correct": 1,
+      "correct": 0,
       "topicTag": "發音與 SOP"
     },
     {
       "id": "q03",
       "prompt": "客戶催你趕快放行機台，套用安全底線句骨該怎麼說？",
       "options": [
-        { "text": "OK, I will skip the check this time.", "explain": "千萬不能答應跳過檢查，這是外商零容忍紅線。" },
-        { "text": "I would not release the machine without validation.", "explain": "滿分！穩守驗證底線正是設備 FSE 最核心的專業紀律。" },
-        { "text": "Let's guess the calibration value.", "explain": "校正值與扭力值絕不可用猜的。" },
-        { "text": "I don't care about downtime.", "explain": "要同理客戶停機焦慮，同時堅守驗證底線，口氣不能硬嗆。" }
+        { "text": "OK, I will skip the final check just this once.", "explain": "千萬不能答應跳過檢查，這是外商零容忍紅線。" },
+        { "text": "Let us guess the calibration value and start running.", "explain": "校正值與扭力值絕不可用猜的。" },
+        { "text": "I do not care about your fab downtime schedule.", "explain": "要同理客戶停機焦慮，同時堅守驗證底線，口氣不能硬嗆。" },
+        { "text": "I would not release the machine without validation.", "explain": "滿分！穩守驗證底線正是設備 FSE 最核心的專業紀律。" }
       ],
-      "correct": 1,
+      "correct": 3,
       "topicTag": "萬用句骨"
     },
     {
       "id": "q04",
       "prompt": "英文對談時對方講太快沒聽懂，哪句最禮貌自然？",
       "options": [
-        { "text": "Huh? What?", "explain": "職場與面試太隨便了，改用 Could you... 開頭會立刻顯得專業。" },
-        { "text": "My English is very bad.", "explain": "不要貶低自己，大方請對方放慢語速就好。" },
+        { "text": "Sorry, what did you mean by saying all of that?", "explain": "語氣略微生硬且沒點出請對方放慢語速，改用 Could you... 更清楚。" },
         { "text": "Could you say that a little more slowly?", "explain": "滿分！禮貌清楚，外籍同事與主管都很習慣這句。" },
-        { "text": "點頭假裝聽懂直接亂猜", "explain": "亂猜最容易答非所問，寧可花 3 秒確認清楚。" }
+        { "text": "My English is very poor, please stop talking now.", "explain": "不要貶低自己或叫對方停止說話，大方請對方放慢語速就好。" },
+        { "text": "先點頭假裝聽懂，等會議結束再自己慢慢猜意思", "explain": "亂猜最容易答非所問，寧可花 3 秒確認清楚。" }
       ],
-      "correct": 2,
-      "topicTag": "基本救命口語"
+      "correct": 1,
+      "topicTag": "基本實用口語"
     }
   ]
 }

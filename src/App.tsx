@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { MotionConfig, motion } from 'motion/react';
 import { Toaster, toast } from 'sonner';
 import {
   BookOpen,
@@ -120,6 +120,12 @@ export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [updateReady, setUpdateReady] = useState(false);
   const [waitingWorker, setWaitingWorker] = useState<ServiceWorker | null>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  const openDrawerFrom = useCallback((el?: HTMLElement | null) => {
+    lastTriggerRef.current = el ?? (document.activeElement as HTMLElement | null);
+    setDrawerOpen(true);
+  }, []);
 
   const profile = getActiveProfile(store);
   const pdata = profile.data;
@@ -242,16 +248,22 @@ export default function App() {
       .catch(() => {});
   }, []);
 
+  const routeKey = `${route.view}-${route.sub}-${route.id}-${route.idx}`;
+
   // Hash routing sync
   useEffect(() => {
     const onHash = () => {
       audioEngine.stop();
       setRoute(parseHash(window.location.hash));
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
+
+  // Scroll to top AFTER route state commits
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [routeKey]);
 
   const go = useCallback((hash: string) => {
     audioEngine.stop();
@@ -338,7 +350,7 @@ export default function App() {
           next = recordLastRead(next, {
             route: `#/week/${wk.id}/vocab/${i}`,
             title: `W${wk.week} 詞彙（${i + 1}/${wk.vocab.length}）`,
-            subtitle: `${wk.vocab[i].en} — ${wk.vocab[i].zh}`,
+            subtitle: `${wk.vocab[i].en} · ${wk.vocab[i].zh}`,
             progressPct: getChapterPct(getActiveProfile(next).data, wk.id, totalTrack),
           });
         } else if (r.sub === 'frames') {
@@ -397,7 +409,7 @@ export default function App() {
   const handleToggleBookmark = (id: string, bmRoute: string, title: string, category: string) => {
     const res = toggleBookmarkInStore(store, { id, route: bmRoute, title, category });
     setStore(res.store);
-    toast.success(res.added ? '已加入個人書籤' : '已移除書籤');
+    toast.success(res.added ? '已加入個人書籤' : '已移除書籤', { id: 'bookmark-toggle' });
   };
 
   const handleCycleSpeed = () => {
@@ -408,7 +420,7 @@ export default function App() {
     saveStore(next);
     setStore(next);
     audioEngine.setSpeed(nextSpeed);
-    toast.info(`語速已切換為 ${nextSpeed}x`);
+    toast.info(`語速已切換為 ${nextSpeed}x`, { id: 'speed-change' });
   };
 
   const handleSetScaffold = (mode: ScaffoldMode) => {
@@ -433,12 +445,12 @@ export default function App() {
       const fresh = await fetch(`./data/manifest.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json());
       if (data && fresh.version !== data.manifest.version) {
         setUpdateReady(true);
-        toast.info(`偵測到新版教材 v${fresh.version}！`);
+        toast.info(`偵測到新版教材 v${fresh.version}`, { id: 'update-check' });
       } else {
-        toast.success(`目前已是最新版 v${data?.manifest.version || '5.0.0'}`);
+        toast.success(`目前已是最新版 v${data?.manifest.version || '5.2.0'}`, { id: 'update-check' });
       }
     } catch {
-      toast.info('目前為離線模式，連線後自動檢查更新');
+      toast.info('目前為離線模式，連線後自動檢查更新', { id: 'update-check' });
     }
   };
 
@@ -470,14 +482,14 @@ export default function App() {
         { hash: '#/phonics/syllables', label: '發音與音節', icon: Volume2, active: route.view === 'phonics' },
         { hash: '#/memory/methods', label: '記單字方法', icon: Brain, active: route.view === 'memory' },
         { hash: '#/grammar/0', label: '常用句型', icon: Puzzle, active: route.view === 'grammar' },
-        { hash: '#/office/office/0', label: '辦公室與出差', icon: Mail, active: route.view === 'office' },
+        { hash: '#/office/office/0', label: '辦公室與日常英文', icon: Mail, active: route.view === 'office' },
       ],
     },
     {
       label: '詞庫與練習',
       items: [
         { hash: '#/glossary', label: '300 常用詞表', icon: Search, active: route.view === 'glossary' },
-        { hash: '#/practice/pictures', label: '看圖認字', icon: ImageIcon, active: route.view === 'practice' && route.sub === 'pictures' },
+        { hash: '#/practice/pictures', label: '練習與看圖認字', icon: ImageIcon, active: route.view === 'practice' && route.sub === 'pictures' },
         { hash: '#/practice/match', label: '詞彙配對', icon: Zap, active: route.view === 'practice' && route.sub === 'match' },
         { hash: '#/practice/listen', label: '聽音選字', icon: Headphones, active: route.view === 'practice' && route.sub === 'listen' },
         { hash: '#/practice/cards', label: '72 張閃卡', icon: Layers, active: route.view === 'practice' && route.sub === 'cards' },
@@ -486,7 +498,7 @@ export default function App() {
     {
       label: '課程與面試',
       items: [
-        { hash: '#/industry', label: '半導體產業概念', icon: Layers, active: route.view === 'industry' },
+        { hash: '#/industry', label: '半導體產業地圖', icon: Layers, active: route.view === 'industry' },
         { hash: '#/catalog', label: '12 週課程', icon: BookOpen, active: route.view === 'catalog' || route.view === 'week' },
         { hash: '#/interview/0', label: '面試 32 題', icon: Mic, active: route.view === 'interview' },
         { hash: '#/sop/0', label: '英文 SOP 6 份', icon: FileCheck2, active: route.view === 'sop' },
@@ -497,9 +509,11 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Toaster
-        position="bottom-center"
-        offset={76}
-        duration={2200}
+        position="top-center"
+        offset={64}
+        mobileOffset={64}
+        duration={1800}
+        visibleToasts={2}
         theme={pdata.look === 'night' ? 'dark' : 'light'}
         richColors
       />
@@ -510,7 +524,7 @@ export default function App() {
           <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] p-4">
             <div className="flex items-center gap-2.5 min-w-0">
               <span
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
+                className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-[#FFFFFF]"
                 style={{ backgroundColor: profile.color }}
               >
                 {profile.name.slice(0, 1)}
@@ -522,8 +536,10 @@ export default function App() {
             </div>
             <button
               type="button"
-              onClick={() => setDrawerOpen(true)}
-              className="shrink-0 rounded-full border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[12px] font-semibold text-[var(--ink)] cursor-pointer"
+              aria-haspopup="dialog"
+              aria-expanded={drawerOpen}
+              onClick={(e) => openDrawerFrom(e.currentTarget)}
+              className="min-h-[44px] shrink-0 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 text-[12px] font-semibold text-[var(--ink)] cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               切換
             </button>
@@ -534,7 +550,7 @@ export default function App() {
               type="button"
               onClick={() => go('#/home')}
               className={cn(
-                'mb-2 flex w-full items-center justify-between rounded-xl px-3 py-2 text-[13.5px] font-semibold cursor-pointer transition-colors',
+                'mb-2 flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 py-2 text-[13.5px] font-semibold cursor-pointer transition-colors',
                 route.view === 'home'
                   ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
                   : 'text-[var(--ink-2)] hover:bg-[var(--surface-tint)]'
@@ -544,7 +560,7 @@ export default function App() {
                 <Home className="size-4" />
                 <span>主頁與書籤</span>
               </span>
-              <span className="font-mono text-[12px]">{pdata.bookmarks.length}</span>
+              <span className="font-mono text-[12px] tabular-nums">{pdata.bookmarks.length}</span>
             </button>
 
             {sidebarGroups.map((g) => (
@@ -561,7 +577,7 @@ export default function App() {
                         type="button"
                         onClick={() => go(it.hash)}
                         className={cn(
-                          'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] font-medium cursor-pointer transition-colors',
+                          'flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] font-medium cursor-pointer transition-colors',
                           it.active
                             ? 'bg-[var(--accent-soft)] font-semibold text-[var(--accent)]'
                             : 'text-[var(--ink-2)] hover:bg-[var(--surface-tint)]'
@@ -577,8 +593,8 @@ export default function App() {
             ))}
           </nav>
 
-          <div className="border-t border-[var(--border)] px-4 py-3 font-mono text-[11.5px] text-[var(--ink-3)]">
-            v{data?.manifest.version || '5.1.0'} · 882 段語音
+          <div className="border-t border-[var(--border)] px-4 py-3 font-mono text-[11.5px] text-[var(--ink-3)] tabular-nums">
+            v{data?.manifest.version || '5.2.0'} · 892 段語音
           </div>
         </aside>
 
@@ -586,12 +602,12 @@ export default function App() {
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Sticky Native Topbar */}
           <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/92 pt-[env(safe-area-inset-top,0px)] backdrop-blur-md">
-            <div className="mx-auto flex w-full max-w-[680px] flex-col gap-2 px-4 py-2.5">
+            <div className="mx-auto flex w-full max-w-[680px] flex-col gap-2 px-4 py-2">
               <div className="flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => go('#/home')}
-                  className="flex items-center gap-2 min-w-0 cursor-pointer"
+                  className="flex min-h-[44px] items-center gap-2 min-w-0 cursor-pointer transition-transform duration-100 ease-out active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
                 >
                   <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-ink)]">
                     <BookOpen className="size-4" />
@@ -605,19 +621,21 @@ export default function App() {
                     id="btn-speed"
                     onClick={handleCycleSpeed}
                     aria-label="切換播放語速"
-                    className="min-h-[36px] rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 font-mono text-[12.5px] font-semibold text-[var(--ink)] cursor-pointer btn-3d-surface"
+                    className="min-h-[44px] rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 font-mono text-[12.5px] font-semibold text-[var(--ink)] tabular-nums cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
                   >
                     {pdata.speed}x
                   </button>
                   <button
                     type="button"
                     id="btn-profile-open"
-                    onClick={() => setDrawerOpen(true)}
+                    aria-haspopup="dialog"
+                    aria-expanded={drawerOpen}
+                    onClick={(e) => openDrawerFrom(e.currentTarget)}
                     aria-label="切換使用者與外觀"
-                    className="inline-flex min-h-[36px] max-w-[132px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] py-1 pr-3 pl-1.5 text-[12.5px] font-semibold text-[var(--ink)] cursor-pointer btn-3d-surface"
+                    className="inline-flex min-h-[44px] max-w-[140px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] py-1 pr-3 pl-2 text-[12.5px] font-semibold text-[var(--ink)] cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 lg:hidden"
                   >
                     <span
-                      className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"
+                      className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-[#FFFFFF]"
                       style={{ backgroundColor: profile.color }}
                     >
                       {profile.name.slice(0, 1)}
@@ -633,7 +651,7 @@ export default function App() {
                 hidden={!updateReady}
                 role="status"
                 aria-live="polite"
-                className="flex items-center justify-between gap-2 rounded-xl bg-[var(--accent)] px-3 py-2 text-[var(--accent-ink)]"
+                className="flex items-center justify-between gap-2 rounded-xl bg-[var(--accent)] px-3 py-1.5 text-[var(--accent-ink)]"
               >
                 <span className="truncate text-[12.5px] font-medium whitespace-nowrap">
                   新版教材已就緒，進度會保留
@@ -641,7 +659,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleApplyUpdate}
-                  className="shrink-0 rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[12px] font-semibold whitespace-nowrap cursor-pointer"
+                  className="min-h-[44px] shrink-0 rounded-full border border-[var(--accent-ink)]/40 bg-[var(--accent-ink)]/15 px-3.5 text-[12px] font-semibold text-[var(--accent-ink)] whitespace-nowrap cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
                 >
                   立即更新
                 </button>
@@ -671,23 +689,21 @@ export default function App() {
                 教材載入失敗：{loadErr}
               </div>
             ) : !data ? (
-              <div className="flex flex-col gap-3 py-6">
-                <div className="h-8 w-52 animate-pulse rounded-xl bg-[var(--surface-tint)]" />
-                <div className="h-44 w-full animate-pulse rounded-2xl bg-[var(--surface-tint)]" />
+              <div className="flex flex-col gap-3 py-6" aria-label="載入教材中">
+                <div className="h-8 w-52 rounded-xl bg-[var(--surface-tint)]" />
+                <div className="h-44 w-full rounded-2xl bg-[var(--surface-tint)]" />
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="h-28 animate-pulse rounded-2xl bg-[var(--surface-tint)]" />
-                  <div className="h-28 animate-pulse rounded-2xl bg-[var(--surface-tint)]" />
+                  <div className="h-28 rounded-2xl bg-[var(--surface-tint)]" />
+                  <div className="h-28 rounded-2xl bg-[var(--surface-tint)]" />
                 </div>
               </div>
             ) : (
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`${route.view}-${route.sub}-${route.id}-${route.idx}`}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-                >
+              <motion.div
+                key={routeKey}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.14 }}
+              >
                   {route.view === 'home' && (
                     <HomeView
                       data={data}
@@ -695,7 +711,7 @@ export default function App() {
                       profile={profile}
                       overallPct={overallPct}
                       onGo={go}
-                      onOpenProfile={() => setDrawerOpen(true)}
+                      onOpenProfile={() => openDrawerFrom()}
                       onRemoveBookmark={handleToggleBookmark}
                     />
                   )}
@@ -780,9 +796,8 @@ export default function App() {
                         delete getActiveProfile(next).data.mistakes[id];
                         saveStore(next);
                         setStore(next);
-                        toast.success('已移出錯題本');
+                        toast.success('已移出錯題本', { id: 'mistake-clear' });
                       }}
-                      onCheckUpdate={handleCheckUpdate}
                       onGo={go}
                     />
                   )}
@@ -857,7 +872,6 @@ export default function App() {
                     />
                   )}
                 </motion.div>
-              </AnimatePresence>
             )}
           </main>
         </div>
@@ -866,7 +880,7 @@ export default function App() {
       {/* Mobile Native 4-Tab Bottom Navigation with Spring layoutId Pill */}
       <nav
         aria-label="主導覽列"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 gap-1 border-t border-[var(--border)] bg-[var(--surface)]/95 px-2 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom,0px))] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 gap-1 border-t border-[var(--border)] bg-[var(--surface)]/95 px-2 pt-1.5 pb-[calc(10px+env(safe-area-inset-bottom,0px))] backdrop-blur-md lg:hidden"
       >
         {(
           [
@@ -884,7 +898,7 @@ export default function App() {
               type="button"
               onClick={() => go(tab.hash)}
               className={cn(
-                'relative flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold cursor-pointer transition-colors',
+                'relative flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
                 active ? 'text-[var(--accent)]' : 'text-[var(--ink-2)]'
               )}
             >
@@ -898,7 +912,7 @@ export default function App() {
               <Icon className="size-5" />
               <span className="whitespace-nowrap">{tab.label}</span>
               {'badge' in tab && tab.badge > 0 && (
-                <span className="absolute top-1 right-2.5 rounded-full bg-[var(--warm)] px-1.5 font-mono text-[10px] font-bold text-white">
+                <span className="absolute top-1 right-2.5 rounded-full bg-[var(--warm)] px-1.5 font-mono text-[11px] font-semibold tabular-nums text-[var(--warm-ink)]">
                   {tab.badge}
                 </span>
               )}
@@ -907,11 +921,15 @@ export default function App() {
         })}
       </nav>
 
-      {/* Emil Kowalski Vaul Native Drag-to-Dismiss Bottom Sheet Drawer */}
+      {/* Vaul Native Drag-to-Dismiss Bottom Sheet Drawer */}
       <ProfileDrawer
         open={drawerOpen}
         onOpenChange={setDrawerOpen}
         store={store}
+        returnFocusRef={lastTriggerRef}
+        version={data?.manifest.version}
+        updatedAt={data?.manifest.updatedAt}
+        onCheckUpdate={handleCheckUpdate}
         onSelectProfile={(id) => {
           const next = cloneStore(store);
           next.activeProfileId = id;

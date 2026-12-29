@@ -6,11 +6,11 @@
       "range": "W01–03",
       "name": "零基礎破冰與基本口語",
       "level": "Pre-A1",
-      "goal": "先敢看音節開口唸，掌握核心設備詞、手工具安全與救命口語。",
+      "goal": "先敢看音節開口唸，掌握核心設備詞、手工具安全與常用口語。",
       "weeks": [
         { "week": 1, "id": "w01", "shortTitle": "設備業核心入門詞", "tags": ["檢測", "量測", "安全"], "minutes": 15, "ready": true, "summary": "12 個半導體必認詞＋3 條萬用句骨。" },
         { "week": 2, "id": "w02", "shortTitle": "手工具、電表與安全", "tags": ["LOTO", "ESD", "DVM"], "minutes": 15, "ready": true, "summary": "內六角、扭力起子、量測與無塵室紅線。" },
-        { "week": 3, "id": "w03", "shortTitle": "職場基礎救命口語", "tags": ["寒暄", "請慢點", "確認"], "minutes": 15, "ready": true, "summary": "打破聽不懂就僵住的開口恐懼。" }
+        { "week": 3, "id": "w03", "shortTitle": "職場基礎常用口語", "tags": ["寒暄", "請慢點", "確認"], "minutes": 15, "ready": true, "summary": "打破聽不懂就僵住的開口恐懼。" }
       ]
     },
     {

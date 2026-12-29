@@ -5,7 +5,7 @@
     {
       "id": "sop_a",
       "shortTitle": "A · 保護蓋扭力",
-      "title": "Mock Procedure A — Protective Cover Reinstallation",
+      "title": "練習程序 A：Protective Cover Reinstallation",
       "titleZh": "模擬程序 A：保護蓋重新安裝（含扭力與停手紅線）",
       "boxes": [
         { "boxNo": "1", "tag": "Purpose 做什麼", "kind": "info", "en": "Reinstall the protective cover after an approved inspection.", "zh": "在完成核准檢查後，重新安裝保護蓋。" },
@@ -23,7 +23,7 @@
     {
       "id": "sop_b",
       "shortTitle": "B · 光學影像驗證",
-      "title": "Mock Procedure B — Optical Image Stability Check",
+      "title": "練習程序 B：Optical Image Stability Check",
       "titleZh": "模擬程序 B：維修後光學影像穩定性驗證",
       "boxes": [
         { "boxNo": "1", "tag": "Purpose 做什麼", "kind": "info", "en": "Verify inspection-image stability after maintenance.", "zh": "在保養維修之後，驗證檢測影像是否穩定。" },
@@ -39,7 +39,7 @@
     {
       "id": "sop_c",
       "shortTitle": "C · 電路板更換",
-      "title": "Mock Procedure C — Control Circuit Board Replacement",
+      "title": "練習程序 C：Control Circuit Board Replacement",
       "titleZh": "模擬程序 C：控制電路板更換（LOTO ＋ ESD 安全鎖）",
       "boxes": [
         { "boxNo": "1", "tag": "Purpose 做什麼", "kind": "info", "en": "Safely replace a faulty control circuit board and restore system operation.", "zh": "安全更換故障的控制電路板並恢復系統運作。" },
@@ -55,7 +55,7 @@
     {
       "id": "sop_d",
       "shortTitle": "D · 氣動電磁閥",
-      "title": "Mock Procedure D — Pneumatic Line & Solenoid Valve Check",
+      "title": "練習程序 D：Pneumatic Line & Solenoid Valve Check",
       "titleZh": "模擬程序 D：氣壓供氣與電磁閥動作檢查",
       "boxes": [
         { "boxNo": "1", "tag": "Purpose 做什麼", "kind": "info", "en": "Inspect the main air supply and solenoid valve response after intermittent motion alarms.", "zh": "發生間歇性動作警報後，檢查主供氣與電磁閥響應。" },
@@ -71,7 +71,7 @@
     {
       "id": "sop_e",
       "shortTitle": "E · 電表量測安全",
-      "title": "Mock Procedure E — DVM Electrical Pre-Check",
+      "title": "練習程序 E：DVM Electrical Pre-Check",
       "titleZh": "模擬程序 E：三用電表（DVM）電氣安全前檢與量測",
       "boxes": [
         { "boxNo": "1", "tag": "Purpose 做什麼", "kind": "info", "en": "Verify power rail voltage and cable continuity safely using a calibrated DVM.", "zh": "使用已校正的三用電表安全量測電源匯流排電壓與線材導通。" },
@@ -87,7 +87,7 @@
     {
       "id": "sop_f",
       "shortTitle": "F · 新機裝機驗收",
-      "title": "Mock Procedure F — New Tool Site Readiness & Sign-Off",
+      "title": "練習程序 F：New Tool Site Readiness & Sign-Off",
       "titleZh": "模擬程序 F：新機進廠前廠務確認與最終交機驗收",
       "boxes": [
         { "boxNo": "1", "tag": "Purpose 做什麼", "kind": "info", "en": "Verify facility readiness before tool power-up and complete formal customer acceptance sign-off.", "zh": "於機台送電前確認廠務就緒，並完成正式客戶驗收簽核。" },

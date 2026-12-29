@@ -7,7 +7,7 @@
   "estimatedMinutes": 16,
   "oneLine": "設備工程師不只是面對機台，還要面對催機的客戶與跨縣市、跨國出差！這週練熟穩住客戶的務實溝通，以及搭機、住飯店、報帳的基本生活口語。",
   "vocab": [
-    { "id": "v01", "en": "downtime", "syllables": "DOWN-taim", "mouthTip": "down + time，和 uptime（稼動時間）成對記憶。", "zh": "停機時間", "analogy": "晶圓廠每停機一小時損失都很驚人，所以客戶催機時要先同理他們對 downtime 的焦慮。", "exampleEn": "I understand the urgency of reducing tool downtime.", "exampleZh": "我理解降低機台停機時間的急迫性。", "gloss": [{ "en": "urgency", "zh": "急迫性" }, { "en": "reducing", "zh": "降低" }], "audioWord": "w09_v01_word", "audioEx": "w09_v01_ex" },
+    { "id": "v01", "en": "downtime", "syllables": "DOWN-taim", "mouthTip": "down + time，和 uptime（稼動時間）成對記憶。", "zh": "停機時間", "analogy": "晶圓廠每停機一小時的產能損失都很高，所以客戶催機時要先同理他們對 downtime 的焦慮。", "exampleEn": "I understand the urgency of reducing tool downtime.", "exampleZh": "我理解降低機台停機時間的急迫性。", "gloss": [{ "en": "urgency", "zh": "急迫性" }, { "en": "reducing", "zh": "降低" }], "audioWord": "w09_v01_word", "audioEx": "w09_v01_ex" },
     { "id": "v02", "en": "recovery plan", "syllables": "re-KU-ve-ree plan", "mouthTip": "recovery 重音在 KU，意思是「復機計畫」。", "zh": "復機計畫、修復進度表", "analogy": "不要只說「還在修」，給客戶清楚的 recovery plan 與下次更新時間點，他們就會安心很多。", "exampleEn": "Let me share our current status and recovery plan.", "exampleZh": "讓我分享目前的進度與復機計畫。", "gloss": [{ "en": "current status", "zh": "目前狀態" }], "audioWord": "w09_v02_word", "audioEx": "w09_v02_ex" },
     { "id": "v03", "en": "update", "syllables": "UP-dayt", "mouthTip": "名詞重音在 UP，職場天天說「give you an update（跟您回報最新進度）」。", "zh": "進度更新、最新回報", "analogy": "主動定時回報（例如每 30 分鐘更新一次），勝過等客戶打電話來罵人。", "exampleEn": "I will give you an update in thirty minutes.", "exampleZh": "我三十分鐘後會向您更新最新進度。", "gloss": [{ "en": "in thirty minutes", "zh": "三十分鐘後" }], "audioWord": "w09_v03_word", "audioEx": "w09_v03_ex" },
     { "id": "v04", "en": "priority", "syllables": "prai-O-ri-tee", "mouthTip": "重音在 O，唸「普來-歐-瑞-提」。", "zh": "優先順序、第一要務", "analogy": "安全永遠是 top priority（最高優先），但也能展現你重視產線進度。", "exampleEn": "Safety and verification remain our top priority.", "exampleZh": "安全與驗證始終是我們的最高優先。", "gloss": [{ "en": "remain", "zh": "維持／始終是" }], "audioWord": "w09_v04_word", "audioEx": "w09_v04_ex" },
@@ -50,48 +50,48 @@
       "id": "q01",
       "prompt": "客戶因機台停機焦急催你趕快放行，以下哪種說法最專業？",
       "options": [
-        { "text": "先同理產線壓力，說明目前進度與必要驗證，並約定下次主動回報時間", "explain": "滿分！安撫情緒、守住品質底線、給出透明時程，三者兼顧。" },
-        { "text": "直接答應先跳過檢查讓機台跑片", "explain": "跳過驗證若導致批量報廢或再次停機，後果更嚴重。" },
-        { "text": "冷冷地說「這是規定，你等就是了」", "explain": "態度過硬會激化客戶情緒，FSE 要懂技術也要會溝通。" },
-        { "text": "關掉手機躲起來修完再說", "explain": "失聯會讓客戶端升級投訴，務必主動定時 update。" }
+        { "text": "先答應跳過最後的重複性驗證，讓機台先上線跑片", "explain": "跳過驗證若導致批量報廢或再次停機，後果更嚴重。" },
+        { "text": "直接告訴對方「這是原廠 SOP 規定，你照著等就是了」", "explain": "態度過硬會激化客戶情緒，FSE 要懂技術也要會溝通。" },
+        { "text": "先同理產線壓力，說明現況與驗證，並約定回報時間", "explain": "滿分！安撫情緒、守住品質底線、給出透明時程，三者兼顧。" },
+        { "text": "暫時不接客戶電話，等自己把機台完全修好再主動回報", "explain": "失聯會讓客戶端升級投訴，務必主動定時 update。" }
       ],
-      "correct": 0,
+      "correct": 2,
       "topicTag": "客戶溝通"
     },
     {
       "id": "q02",
       "prompt": "「receipt」的正確發音與出差用途是？",
       "options": [
-        { "text": "唸「re-SEET（p 不發音）」，用來向飯店或計程車索取報帳收據", "explain": "答對了！記住 p 不發音，出國報帳天天用得到。" },
-        { "text": "唸「re-SEP-it」，指設備製程配方", "explain": "配方是 recipe（RE-si-pee），收據是 receipt（re-SEET），兩字長很像別搞混！" },
-        { "text": "指登機門編號", "explain": "登機門是 boarding gate。" },
-        { "text": "指機台驗收單", "explain": "驗收單是 acceptance sign-off sheet。" }
+        { "text": "唸「re-SEP-it」，指機台使用的製程配方檔", "explain": "配方是 recipe（RE-si-pee），收據是 receipt（re-SEET），兩字長很像別搞混！" },
+        { "text": "唸「re-SEET（p 靜音）」，報帳用收據", "explain": "答對了！記住 p 不發音，出國報帳天天用得到。" },
+        { "text": "唸「RE-si-pee」，指機場登機門的電子登機證", "explain": "登機證是 boarding pass，配方才是 recipe。" },
+        { "text": "唸「re-SEET」，指裝機完成後的客戶驗收簽名表", "explain": "驗收單是 acceptance sign-off sheet，receipt 指付款收據。" }
       ],
-      "correct": 0,
+      "correct": 1,
       "topicTag": "出差口語"
     },
     {
       "id": "q03",
       "prompt": "在國外買午餐想「外帶」並問能不能「刷卡」，怎麼說最自然？",
       "options": [
-        { "text": "I would like this to go, please. Can I pay by credit card?", "explain": "超自然！簡短、有禮貌又零負擔。" },
-        { "text": "Take outside, money card?", "explain": "意思勉強猜得到，但加上 I would like... to go 會道地很多。" },
-        { "text": "Give me itinerary, please.", "explain": "itinerary 是差旅行程表，不是外帶。" },
-        { "text": "Do not release my lunch.", "explain": "release 是放行機台，點餐不用這句喔！" }
+        { "text": "Take outside my lunch now, can use money card?", "explain": "意思勉強猜得到，但加上 I would like... to go 會道地很多。" },
+        { "text": "Could you give me the travel itinerary and receipt?", "explain": "itinerary 是差旅行程表，不是外帶餐點。" },
+        { "text": "Please do not release my lunch order right now.", "explain": "release 是放行機台，點餐不用這句喔！" },
+        { "text": "I would like this to go, please. Can I pay by credit card?", "explain": "超自然！簡短、有禮貌又零負擔。" }
       ],
-      "correct": 0,
+      "correct": 3,
       "topicTag": "日常旅遊英文"
     },
     {
       "id": "q04",
       "prompt": "面試官問你是否能接受頻繁出差（frequent business trips），好的回答方向是？",
       "options": [
-        { "text": "正面表明可配合區域或海外出差與受訓，並補充自己能照顧好工作紀律與行前準備", "explain": "完全正確！同時也記得先誠實評估自己的生活條件，切勿勉強亂承諾。" },
-        { "text": "說自己最討厭出門但為了薪水可以忍耐", "explain": "這樣會讓主管擔心入職不久就離職。" },
-        { "text": "反問公司會不會天天出差都不用休息", "explain": "可以禮貌詢問典型的出差比例與駐點模式，語氣保持正向專業。" },
-        { "text": "沉默不回答", "explain": "直接清楚表態最加分。" }
+        { "text": "坦言自己不喜歡出門，但為了待遇與經驗可以勉強忍耐", "explain": "這樣會讓主管擔心入職不久就離職。" },
+        { "text": "當場反問公司是不是每個月都會連續出差都無法休假", "explain": "可以禮貌詢問典型的出差比例與駐點模式，語氣保持正向專業。" },
+        { "text": "只笑著點頭沒有明確口頭回應，留待後續錄取再討論", "explain": "直接清楚表態最加分。" },
+        { "text": "正面表明可配合出差受訓，並補充行前紀律", "explain": "完全正確！同時也記得先誠實評估自己的生活條件，切勿勉強亂承諾。" }
       ],
-      "correct": 0,
+      "correct": 3,
       "topicTag": "出差適應力"
     }
   ]

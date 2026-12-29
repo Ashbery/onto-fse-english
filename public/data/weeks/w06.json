@@ -15,10 +15,10 @@
     { "id": "v05", "en": "signal", "syllables": "SIG-nul", "mouthTip": "g 要發輕音，唸「西格-諾」。", "zh": "訊號", "analogy": "感測器亮燈但 PLC 沒收到，就要查訊號線或接頭。", "exampleEn": "Check the sensor position, signal, and wiring.", "exampleZh": "檢查感測器位置、訊號和配線。", "gloss": [{ "en": "position", "zh": "位置" }], "audioWord": "w06_v05_word", "audioEx": "w06_v05_ex" },
     { "id": "v06", "en": "wiring", "syllables": "WAI-er-ing", "mouthTip": "wire（電線）+ ing，重音在 WAI。", "zh": "配線、線路", "analogy": "長期上下移動的線束容易折損接觸不良。", "exampleEn": "Inspect the wiring for loose connectors.", "exampleZh": "檢查配線有沒有鬆脫的接頭。", "gloss": [{ "en": "loose", "zh": "鬆脫的" }, { "en": "connectors", "zh": "接頭" }], "audioWord": "w06_v06_word", "audioEx": "w06_v06_ex" },
     { "id": "v07", "en": "sequence", "syllables": "SEE-kwens", "mouthTip": "重音在 SEE，代表一連串動作的先後順序。", "zh": "流程順序、動作時序", "analogy": "下壓 → 吹氣 → 感測到位，哪一步慢了半拍就會跳超時警報。", "exampleEn": "There was a timing issue in the sequence.", "exampleZh": "動作流程裡有一個時序問題。", "gloss": [{ "en": "timing issue", "zh": "時序問題" }], "audioWord": "w06_v07_word", "audioEx": "w06_v07_ex" },
-    { "id": "v08", "en": "intermittent", "syllables": "in-ter-MI-tent", "mouthTip": "重音在 MI，指「時好時壞、偶發」——最難抓的故障！", "zh": "間歇性的、時好時壞的", "analogy": "工程師去看就沒事、一走開又報警的惱人異常就是 intermittent。", "exampleEn": "Intermittent alarms require careful log review.", "exampleZh": "間歇性警報需要仔細檢視紀錄檔。", "gloss": [{ "en": "require", "zh": "需要" }, { "en": "log review", "zh": "紀錄檢視" }], "audioWord": "w06_v08_word", "audioEx": "w06_v08_ex" },
+    { "id": "v08", "en": "intermittent", "syllables": "in-ter-MI-tent", "mouthTip": "重音在 MI，指「時好時壞、偶發」，這是最難抓的故障類型。", "zh": "間歇性的、時好時壞的", "analogy": "工程師去看就沒事、一走開又報警的惱人異常就是 intermittent。", "exampleEn": "Intermittent alarms require careful log review.", "exampleZh": "間歇性警報需要仔細檢視紀錄檔。", "gloss": [{ "en": "require", "zh": "需要" }, { "en": "log review", "zh": "紀錄檢視" }], "audioWord": "w06_v08_word", "audioEx": "w06_v08_ex" },
     { "id": "v09", "en": "isolate", "syllables": "AI-so-layt", "mouthTip": "重音在 AI，排錯最道地的動詞「把範圍切出來隔離」。", "zh": "隔離、縮小故障範圍", "analogy": "把可能原因一刀切半（軟 vs 硬、感測 vs 驅動），一次驗證一個假設。", "exampleEn": "I test one hypothesis at a time to isolate the cause.", "exampleZh": "我一次驗證一個假設來縮小原因。", "gloss": [{ "en": "hypothesis", "zh": "假設" }, { "en": "at a time", "zh": "一次一個" }], "audioWord": "w06_v09_word", "audioEx": "w06_v09_ex" },
     { "id": "v10", "en": "root cause", "syllables": "root KOZ", "mouthTip": "root（樹根）+ cause（原因），全工程業共通詞。", "zh": "根本原因（根因）", "analogy": "只清警報是治標，找出並換掉老化電磁閥才是解決 root cause。", "exampleEn": "We must identify the root cause to prevent repeat failures.", "exampleZh": "我們必須找出根因來避免重複故障。", "gloss": [{ "en": "identify", "zh": "找出／確認" }, { "en": "repeat failures", "zh": "重複故障" }], "audioWord": "w06_v10_word", "audioEx": "w06_v10_ex" },
-    { "id": "v11", "en": "MTBA", "syllables": "em-tee-bee-AY", "mouthTip": "Mean Time Between Assists，清晰唸四個字母 M-T-B-A。", "zh": "平均人工介入／警報間隔時間", "analogy": "機台平均跑幾分鐘才需要人員處理一次，數字越高代表越穩定。", "exampleEn": "After the fix, the equipment reached an MTBA of over 340 minutes.", "exampleZh": "修復後，機台 MTBA 達到 340 分鐘以上。", "gloss": [{ "en": "reached", "zh": "達到" }], "audioWord": "w06_v11_word", "audioEx": "w06_v11_ex" },
+    { "id": "v11", "en": "MTBA", "syllables": "em-tee-bee-AY", "mouthTip": "Mean Time Between Assists，清晰唸四個字母 M-T-B-A。", "zh": "平均人工介入間隔時間（Mean Time Between Assists）", "analogy": "機台平均跑幾分鐘才需要人員處理一次，數字越高代表越穩定。", "exampleEn": "After the fix, the equipment reached an MTBA of over 340 minutes.", "exampleZh": "修復後，機台 MTBA 達到 340 分鐘以上。", "gloss": [{ "en": "reached", "zh": "達到" }], "audioWord": "w06_v11_word", "audioEx": "w06_v11_ex" },
     { "id": "v12", "en": "uptime", "syllables": "UP-taim", "mouthTip": "up（運作中）+ time（時間），相反詞是 downtime（停機）。", "zh": "稼動率、正常運行時間", "analogy": "晶圓廠最在乎設備每天能穩定開機賺錢的時間比例。", "exampleEn": "Preventive maintenance helps maintain high uptime.", "exampleZh": "預防保養有助於維持高稼動率。", "gloss": [{ "en": "maintain", "zh": "維持" }], "audioWord": "w06_v12_word", "audioEx": "w06_v12_ex" }
   ],
   "frames": [
@@ -26,7 +26,7 @@
       "id": "f01",
       "pattern": "If [條件 A happens], I check [方向 1]. If [條件 B happens], I focus on [方向 2].",
       "zh": "如果 [條件 A]，我查 [方向 1]；如果 [條件 B]，我專注查 [方向 2]。",
-      "whyItWorks": "講二分法故障隔離（Sensor vs Actuator、硬體 vs 軟體）無敵公式！",
+      "whyItWorks": "講二分法故障隔離（Sensor vs Actuator、硬體 vs 軟體）的實用公式。",
       "examples": [
         { "en": "If the command is sent but the actuator does not move, I check power and air. If it moves but reports a fault, I focus on the sensor.", "zh": "有命令沒動作，查電源和氣源；有動作卻報錯，就專注查感測器。", "audioId": "w06_f01_e1" }
       ]
@@ -44,53 +44,53 @@
   "spoken": [
     { "id": "s01", "situation": "詢問操作員異常發生的頻率", "en": "Does this alarm happen every cycle, or is it intermittent?", "syllables": "duz this a-LARM HA-pen EV-ree SAI-kul, or iz it in-ter-MI-tent?", "zh": "這個警報每次循環都跳，還是偶爾才發生？", "tip": "問出「必現 vs 偶發」是排錯最關鍵的第一個問題。", "audioId": "w06_s01" },
     { "id": "s02", "situation": "向團隊報告排查縮小結果", "en": "The PLC output is normal, so the issue is likely on the pneumatic or valve side.", "syllables": "the pee-el-see OWT-put iz NOR-mul, so the I-shoo iz LAIK-lee on the nyoo-MA-tik or valv said.", "zh": "PLC 輸出正常，所以問題很可能在氣路或電磁閥這端。", "tip": "用 likely（很可能）表達有根據的推論，嚴謹又自然。", "audioId": "w06_s02" },
-    { "id": "s03", "situation": "說明改善後的監控結果", "en": "We monitored the tool after replacing the valve, and no repeat alarms occurred.", "syllables": "wee MO-ni-terd the tool AF-ter re-PLAY-sing the valv, and no re-PEET a-LARMZ a-KERD.", "zh": "換完電磁閥後我們持續監控機台，沒有再出現重複警報。", "tip": "「處置＋監控＋無復發」是完美的維修結案口語。", "audioId": "w06_s03" }
+    { "id": "s03", "situation": "說明改善後的監控結果", "en": "We monitored the tool after replacing the valve, and no repeat alarms occurred.", "syllables": "wee MO-ni-terd the tool AF-ter re-PLAY-sing the valv, and no re-PEET a-LARMZ a-KERD.", "zh": "換完電磁閥後我們持續監控機台，沒有再出現重複警報。", "tip": "「處置＋監控＋無復發」是完整的維修結案口語。", "audioId": "w06_s03" }
   ],
   "quickCheck": [
     {
       "id": "q01",
       "prompt": "PLC 指令已送出、機構也確實動到位了，系統卻還是報錯，應優先往哪裡查？",
       "options": [
-        { "text": "感測器（Sensor）位置、訊號、配線與流程時序", "explain": "完全正確！有動作卻報錯，代表執行端沒問題，大機率是回饋端（Sensor）沒正常回報。" },
-        { "text": "直接更換整台機台電源", "explain": "機構已經動了代表有電，不該亂換大件。" },
-        { "text": "馬上重灌整台電腦系統", "explain": "先隔離硬體感測回饋，不要盲目重灌。" },
-        { "text": "直接把警報關掉繼續跑", "explain": "絕不可忽略未解決的感測異常。" }
+        { "text": "直接更換整台機台的主電源供應器與電纜線束", "explain": "機構已經動了代表有電，不該盲目更換大件。" },
+        { "text": "馬上重新安裝整台控制電腦的作業系統與驅動", "explain": "先隔離硬體感測回饋，不要盲目重灌系統。" },
+        { "text": "感測器位置、訊號、配線與時序", "explain": "完全正確！有動作卻報錯，代表執行端沒問題，大機率是回饋端（Sensor）沒正常回報。" },
+        { "text": "暫時在軟體把該組警報靜音並繼續讓產線跑片", "explain": "絕不可忽略未解決的感測異常。" }
       ],
-      "correct": 0,
+      "correct": 2,
       "topicTag": "Sensor vs Actuator"
     },
     {
       "id": "q02",
       "prompt": "「intermittent alarm」在現場是什麼意思？",
       "options": [
+        { "text": "不同國家與語言介面切換時的系統提示訊息", "explain": "不是，那是 international 或 language setting。" },
         { "text": "時好時壞、斷斷續續發生的間歇性警報", "explain": "答對了！這類異常最需要看歷史警報 Log 與感測器訊號波形。" },
-        { "text": "國際語言切換提示", "explain": "不是，那是 international。" },
-        { "text": "保養時間到了的提醒", "explain": "那是 PM reminder。" },
-        { "text": "機台正常運作燈號", "explain": "不是，alarm 是異常警報。" }
+        { "text": "機台定期預防保養（PM）時間快到的提醒", "explain": "那是 PM reminder。" },
+        { "text": "設備穩定待機且可正常進料跑片的狀態燈號", "explain": "不是，alarm 是異常警報。" }
       ],
-      "correct": 0,
+      "correct": 1,
       "topicTag": "排錯術語"
     },
     {
       "id": "q03",
       "prompt": "以下哪個排錯習慣最受外商主管肯定？",
       "options": [
-        { "text": "一次同時換掉五個零件看哪個有效", "explain": "一次改太多變數會根本不知道真因是哪個，還會浪費備品成本。" },
-        { "text": "先確認安全、收集警報、分類並一次驗證一個假設", "explain": "滿分！系統化隔離（systematic troubleshooting）是 FSE 核心競爭力。" },
-        { "text": "沒修好就先放行觀察", "explain": "絕不能未驗證就放行。" },
-        { "text": "靠直覺猜測不用看紀錄", "explain": "應先以警報歷史與實測證據為準。" }
+        { "text": "為了求快同時換掉五個疑似零件，再看機台是否恢復", "explain": "一次改太多變數會根本不知道真因是哪個，還會浪費備品成本。" },
+        { "text": "先清除所有警報後讓機台放行，再觀察隔天是否復發", "explain": "絕不能未驗證穩定就放行。" },
+        { "text": "優先憑過往現場直覺猜測更換零件，省下翻閱紀錄時間", "explain": "應先以警報歷史與實測證據為準。" },
+        { "text": "先確認安全、收集警報、分類並一次驗證一個假設", "explain": "滿分！系統化隔離（systematic troubleshooting）是 FSE 核心競爭力。" }
       ],
-      "correct": 1,
+      "correct": 3,
       "topicTag": "排錯方法論"
     },
     {
       "id": "q04",
       "prompt": "「MTBA」數值大幅提高代表什麼意義？",
       "options": [
-        { "text": "機台平均可以連續穩定跑更久才需要人員介入處理（可靠度變高）", "explain": "完全正確！MTBA 越高、停機與警報越少，代表改善非常成功。" },
-        { "text": "機台越容易故障", "explain": "相反！MTBA 是平均間隔時間，越高越穩。" },
-        { "text": "出差天數變多", "explain": "跟出差無關，是設備可靠度指標。" },
-        { "text": "零件價格變貴", "explain": "不是，指平均警報間隔時間。" }
+        { "text": "機台穩定跑更久才需人工介入", "explain": "完全正確！MTBA 越高，代表需要人員介入與停機次數越少，改善非常成功。" },
+        { "text": "機台零件磨耗加速，平均每隔幾分鐘就會跳出警報", "explain": "相反！MTBA 是平均人工介入間隔時間，越高越穩。" },
+        { "text": "工程師每個月赴客戶現場出差支援的總天數增加", "explain": "跟出差天數無關，是設備可靠度指標。" },
+        { "text": "廠內更換高階光學與氣動零件的單價大幅上漲", "explain": "不是，MTBA 指平均人工介入間隔時間（Mean Time Between Assists）。" }
       ],
       "correct": 0,
       "topicTag": "可靠度指標"

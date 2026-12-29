@@ -41,7 +41,7 @@
     }
   ],
   "spoken": [
-    { "id": "s01", "situation": "反問主管：新進工程師前 3–6 個月成功標準", "en": "What does success look like in the first three to six months for this role?", "syllables": "wut duz suk-SES luk laik in the ferst three too siks munths for this rol?", "zh": "請問這個職位在前三到六個月，做到什麼程度算表現成功？", "tip": "外商面試最後必問的頂級高分反問句！展現目標感與執行力。", "audioId": "w10_s01" },
+    { "id": "s01", "situation": "反問主管：新進工程師前 3–6 個月成功標準", "en": "What does success look like in the first three to six months for this role?", "syllables": "wut duz suk-SES luk laik in the ferst three too siks munths for this rol?", "zh": "請問這個職位在前三到六個月，做到什麼程度算表現成功？", "tip": "外商面試最後常問的高分反問句，能展現目標感與執行力。", "audioId": "w10_s01" },
     { "id": "s02", "situation": "反問主管：團隊主要機台與訓練安排", "en": "Which equipment platforms would I focus on first during onboarding?", "syllables": "wich i-KWIP-ment PLAT-formz wud ai FO-kus on ferst DYOO-ring ON-bor-ding?", "zh": "請問入職培訓期間，我一開始會先專注在哪些設備平台上？", "tip": "既能打聽實際工作內容，又展現積極想上手的態度。", "audioId": "w10_s02" },
     { "id": "s03", "situation": "面試結束前禮貌致謝收尾", "en": "Thank you for your time today. I really enjoyed learning more about the team.", "syllables": "thank yoo for yor taim too-DAY. ai REE-lee in-JOID LER-ning mor a-BOWT the teem.", "zh": "謝謝您今天的時間，很開心能更了解這個團隊。", "tip": "微笑看著鏡頭講完這句，留下大方專業的最終印象。", "audioId": "w10_s03" }
   ],
@@ -50,22 +50,22 @@
       "id": "q01",
       "prompt": "外商面試官問「Why are you leaving your current job?」，最加分的答法是？",
       "options": [
-        { "text": "正面肯定過去累積的現場底子，並說明希望往更精密的半導體設備平台長期發展", "explain": "滿分！永遠向前看（成長動機），不要向後罵（批評前主管或前公司）。" },
-        { "text": "抱怨前公司制度爛、薪水低、主管愛刁難", "explain": "批評前東家是外商面試大扣分雷區。" },
-        { "text": "說「我也不知道，隨便投履歷看看」", "explain": "會讓主管覺得你沒有求職誠意。" },
-        { "text": "直接拒答說這是個人隱私", "explain": "態度會顯得防衛過強，簡短正向說明即可。" }
+        { "text": "坦白說明前公司制度僵化、調薪慢且主管很難溝通", "explain": "批評前東家是外商面試大扣分雷區。" },
+        { "text": "說自己目前沒特別規劃，只是先投履歷看看更多機會", "explain": "會讓主管覺得你沒有求職誠意。" },
+        { "text": "禮貌表示這是個人職涯隱私，不方便在面試詳細透露", "explain": "態度會顯得防衛過強，簡短正向說明即可。" },
+        { "text": "肯定過去現場底子，並想往高階平台發展", "explain": "滿分！永遠向前看（成長動機），不要向後罵（批評前主管或前公司）。" }
       ],
-      "correct": 0,
+      "correct": 3,
       "topicTag": "轉職動機"
     },
     {
       "id": "q02",
       "prompt": "談自己的弱點（weakness）時，哪個組合最誠懇又安全？",
       "options": [
-        { "text": "誠實指出非致命短板（如英文口說速度），並馬上補充你每天實行的具體改善方法", "explain": "完全正確！外商非常欣賞誠實自我覺察加上行動力。" },
-        { "text": "說「我沒有任何缺點，我太完美主義了」", "explain": "這類話術太假，主管一聽就知道在敷衍。" },
-        { "text": "說「我常常忘記做安全檢查或粗心」", "explain": "安全紀律與誠信是 FSE 的核心底線，千萬別拿來當弱點講。" },
-        { "text": "說「我英文超爛完全無法溝通」", "explain": "過度貶低自己會直接讓對方失去信心。" }
+        { "text": "誠實指出非致命短板，並補充每天練習做法", "explain": "完全正確！外商非常欣賞誠實自我覺察加上行動力。" },
+        { "text": "說「我沒有任何缺點，我對所有細節都太執著標準了」", "explain": "這類話術太假，主管一聽就知道在敷衍。" },
+        { "text": "說「我趕進度時有時會忘記先做安全檢查或太粗心」", "explain": "安全紀律與誠信是 FSE 的核心底線，千萬別拿來當弱點講。" },
+        { "text": "說「我英文能力非常差，完全沒辦法用英文和老外開會」", "explain": "過度貶低自己會直接讓對方失去信心。" }
       ],
       "correct": 0,
       "topicTag": "優缺點策略"
@@ -74,24 +74,24 @@
       "id": "q03",
       "prompt": "「transferable skills」用來回應「你沒碰過我們家機台」時有什麼威力？",
       "options": [
-        { "text": "說明自己的裝機、系統排錯、光學與安全紀律都是可跨機台移轉的底層能力", "explain": "答對了！外商找有經驗的 FSE 看重的正是這套可快速複製的工程底功。" },
-        { "text": "表示你可以幫公司搬運重物", "explain": "transferable skills 指可移轉的專業技能，不是搬運力氣。" },
-        { "text": "表示想立刻轉調別的部門", "explain": "不是轉調部門，是把過去經驗移轉到新設備平台上。" },
-        { "text": "表示只會操作單一品牌機台", "explain": "剛好相反，是強調能跨品牌快速上手。" }
+        { "text": "表示自己體力很好，可以幫忙團隊搬運裝機的機台重物", "explain": "transferable skills 指可移轉的專業技能，不是搬運力氣。" },
+        { "text": "表示入職幾個月後希望有機會轉調去其他研發或業務部門", "explain": "不是轉調部門，是把過去經驗移轉到新設備平台上。" },
+        { "text": "說明裝機、系統排錯、光學與安全紀律皆可跨機台移轉", "explain": "答對了！外商找有經驗的 FSE 看重的正是這套可快速複製的工程底功。" },
+        { "text": "表示自己過去只操作過單一品牌機台，需要從零開始", "explain": "剛好相反，是強調底層能力能跨品牌快速上手。" }
       ],
-      "correct": 0,
+      "correct": 2,
       "topicTag": "轉職賣點"
     },
     {
       "id": "q04",
       "prompt": "面試結尾「Do you have any questions for me?」時，哪句反問最能幫自己加分？",
       "options": [
-        { "text": "What does success look like in the first three to six months for this role?", "explain": "超高分問題！顯示你已經在思考進來後如何快速交出績效。" },
-        { "text": "No, nothing.", "explain": "什麼都不問會顯得對這份工作興趣不足。" },
-        { "text": "請問下班是不是絕對不用接電話？", "explain": "一面問這題太負面，可改問團隊輪班與支援協作模式。" },
-        { "text": "請問貴公司到底在做什麼產品？", "explain": "基本背景面試前就該先做功課，不該一面才問。" }
+        { "text": "No, thank you. Everything you explained is very clear already.", "explain": "什麼都不問會顯得對這份工作興趣不足。" },
+        { "text": "What does success look like in the first three to six months for this role?", "explain": "高分問題！顯示你已經在思考進來後如何快速交出績效。" },
+        { "text": "Could you confirm whether engineers never have to answer calls after work?", "explain": "一面直接問這題太負面，可改問團隊輪班與支援協作模式。" },
+        { "text": "Could you tell me what products your company mainly makes right now?", "explain": "基本背景面試前就該先做功課，不該一面才問。" }
       ],
-      "correct": 0,
+      "correct": 1,
       "topicTag": "反問主管"
     }
   ]

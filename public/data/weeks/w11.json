@@ -11,7 +11,7 @@
     { "id": "v01", "en": "necessarily", "syllables": "ne-se-SAIR-i-lee", "mouthTip": "背整組「Not necessarily（不一定）」！回應數據陷阱第一反應句。", "zh": "必然地、一定地（常配 Not：不一定）", "analogy": "主管問「99.75% 良率是不是等於 0.25% 誤判？」立刻回 Not necessarily！", "exampleEn": "Not necessarily. Yield and misjudgment rate are different metrics.", "exampleZh": "不一定。良率和誤判率是不同的指標。", "gloss": [{ "en": "different", "zh": "不同的" }], "audioWord": "w11_v01_word", "audioEx": "w11_v01_ex" },
     { "id": "v02", "en": "metric", "syllables": "ME-trik", "mouthTip": "重音在 ME，指「衡量表現的量化指標」。", "zh": "指標、衡量標準", "analogy": "良率、誤判率、過殺率、MTBA、稼動率都是不同的工程 metric。", "exampleEn": "We track each quality metric separately.", "exampleZh": "我們會分開追蹤每一項品質指標。", "gloss": [{ "en": "track", "zh": "追蹤" }, { "en": "separately", "zh": "分開地" }], "audioWord": "w11_v02_word", "audioEx": "w11_v02_ex" },
     { "id": "v03", "en": "convert", "syllables": "kun-VERT", "mouthTip": "重音在 VERT，意思是「把 A 直接換算成 B」。", "zh": "換算、轉換", "analogy": "不同定義的良率跟誤判率絕不能直接 100% 減掉互相 convert。", "exampleEn": "I would not directly convert yield into misjudgment rate.", "exampleZh": "我不會把良率直接換算成誤判率。", "gloss": [{ "en": "directly", "zh": "直接地" }], "audioWord": "w11_v03_word", "audioEx": "w11_v03_ex" },
-    { "id": "v04", "en": "false call", "syllables": "fols kol", "mouthTip": "也常說 overkill（過殺），指把好品誤判成壞品。", "zh": "過殺、假警報誤判", "analogy": "好晶片被機台判 NG，造成產線一直人工複檢、拉低產出。", "exampleEn": "Too many false calls slow down customer production.", "exampleZh": "過多過殺誤判會拖慢客戶產線進度。", "gloss": [{ "en": "slow down", "zh": "拖慢" }], "audioWord": "w11_v04_word", "audioEx": "w11_v04_ex" },
+    { "id": "v04", "en": "false call", "syllables": "FOLS kol", "mouthTip": "也常說 overkill（過殺），指把好品誤判成壞品。", "zh": "過殺、假警報誤判", "analogy": "好晶片被機台判 NG，造成產線一直人工複檢、拉低產出。", "exampleEn": "Too many false calls slow down customer production.", "exampleZh": "過多過殺誤判會拖慢客戶產線進度。", "gloss": [{ "en": "slow down", "zh": "拖慢" }], "audioWord": "w11_v04_word", "audioEx": "w11_v04_ex" },
     { "id": "v05", "en": "escape", "syllables": "i-SKAYP", "mouthTip": "重音在 SKAYP，檢測業最怕的「漏檢／漏網之魚」。", "zh": "漏檢（不良品沒抓到流出去）", "analogy": "壞晶片沒被抓到直接流到下站或出貨，比過殺更嚴重！", "exampleEn": "Our goal is to reduce false calls without causing escapes.", "exampleZh": "我們的目標是在不造成漏檢的前提下降低過殺。", "gloss": [{ "en": "without causing", "zh": "不造成" }], "audioWord": "w11_v05_word", "audioEx": "w11_v05_ex" },
     { "id": "v06", "en": "boundary", "syllables": "BOWN-da-ree", "mouthTip": "重音在 BOWN，指「工作權責與專業邊界」。", "zh": "邊界、權責範圍", "analogy": "誠實說清哪些是你做的、哪些是 R&D 做的，反而更顯成熟可信。", "exampleEn": "I keep clear boundaries between field support and R&D design.", "exampleZh": "我清楚區分現場支援與研發設計的權責邊界。", "gloss": [{ "en": "clear", "zh": "清楚的" }], "audioWord": "w11_v06_word", "audioEx": "w11_v06_ex" },
     { "id": "v07", "en": "division of work", "syllables": "di-VI-zhun uv werk", "mouthTip": "division 重音在 VI，合起來就是「團隊分工」。", "zh": "分工合作", "analogy": "被主管追問「那個硬體是你自己設計的嗎？」就用這個詞清楚交代團隊分工。", "exampleEn": "Let me clarify the division of work between field and R&D.", "exampleZh": "讓我說明清楚現場與研發之間的分工。", "gloss": [{ "en": "clarify", "zh": "說明清楚" }], "audioWord": "w11_v07_word", "audioEx": "w11_v07_ex" },
@@ -44,17 +44,17 @@
   "spoken": [
     { "id": "s01", "situation": "被追問「這個光學硬體是你自己設計的嗎？」", "en": "No, I did not design the hardware myself. My role was field diagnosis, evidence collection, and on-site validation.", "syllables": "no, ai did not di-ZAIN the HARD-wair mai-SELF. mai rol wuz feeld dai-ag-NO-sis, E-vi-dens ku-LEK-shun, and on-sait va-li-DAY-shun.", "zh": "不是，硬體不是我設計的。我的角色是現場診斷、蒐集證據和客戶端驗證。", "tip": "不吹牛反而讓主管完全相信你整段案例都是真的！", "audioId": "w11_s01" },
     { "id": "s02", "situation": "被問到前公司機密細節時禮貌設界", "en": "Out of respect for confidentiality, I can share the engineering approach without disclosing customer details.", "syllables": "owt uv re-SPEKT for kon-fi-den-shee-A-li-tee, ai kan shair the en-ji-NEE-ring a-PROCH with-OWT dis-KLO-zing KUS-to-mer DEE-taylz.", "zh": "基於保密尊重，我可以分享工程排除思路，但不透露客戶端機密細節。", "tip": "外商極重視保密（NDA）素養，這句會讓面試官對你刮目相看。", "audioId": "w11_s02" },
-    { "id": "s03", "situation": "回應壓力測試：兩台機台同時報警怎麼分先後", "en": "First I check safety on both tools, then I prioritize by production impact and communicate clearly with the customer.", "syllables": "ferst ai chek SAYF-tee on both toolz, then ai prai-O-ri-taiz bai pro-DUK-shun IM-pakt and ku-MYOO-ni-kayt KLEER-lee with the KUS-to-mer.", "zh": "我先確認兩台機台都安全，再依產線影響排序，並和客戶清楚溝通優先順序。", "tip": "安全 → 影響排序 → 透明溝通，三步完美接招。", "audioId": "w11_s03" }
+    { "id": "s03", "situation": "回應壓力測試：兩台機台同時報警怎麼分先後", "en": "First I check safety on both tools, then I prioritize by production impact and communicate clearly with the customer.", "syllables": "ferst ai chek SAYF-tee on both toolz, then ai prai-O-ri-taiz bai pro-DUK-shun IM-pakt and ku-MYOO-ni-kayt KLEER-lee with the KUS-to-mer.", "zh": "我先確認兩台機台都安全，再依產線影響排序，並和客戶清楚溝通優先順序。", "tip": "安全 → 影響排序 → 透明溝通，三步穩健回應。", "audioId": "w11_s03" }
   ],
   "quickCheck": [
     {
       "id": "q01",
       "prompt": "檢測業常談「false call」和「escape」，兩者最關鍵的差別是？",
       "options": [
-        { "text": "false call 是把良品誤判為不良（過殺）；escape 是把真不良品漏抓放行（漏檢）", "explain": "完全正確！實務上漏檢（escape）風險通常比過殺更致命。" },
-        { "text": "兩者都是打錯電話的意思", "explain": "在光學檢測裡這是專業品質指標，不是打電話。" },
-        { "text": "false call 是漏檢；escape 是過殺", "explain": "剛好記反了！escape 是「逃跑（漏網之魚）」，所以是漏檢。" },
-        { "text": "兩者都可以從總良率直接相減算出來", "explain": "不行！不同指標定義不能直接互相換算。" }
+        { "text": "false call 是好品判壞；escape 是壞品漏放", "explain": "完全正確！實務上漏檢（escape）風險通常比過殺更致命。" },
+        { "text": "兩個詞都在形容跨國會議時撥錯電話或軟體連線異常斷訊", "explain": "在光學檢測裡這是專業品質指標，不是打電話。" },
+        { "text": "false call 是不良品漏抓流出；escape 是把正常品誤判成壞品", "explain": "剛好記反了！escape 是「逃跑（漏網之魚）」，所以是漏檢。" },
+        { "text": "兩者的比例相加起來固定等於產線當天的總檢測良率", "explain": "不行！不同指標定義不能直接互相換算。" }
       ],
       "correct": 0,
       "topicTag": "檢測數據嚴謹度"
@@ -63,22 +63,22 @@
       "id": "q02",
       "prompt": "主管追問一個你其實沒操作過的專業儀器（如高階示波器或特定 Linux 工具），怎麼答最聰明？",
       "options": [
-        { "text": "先裝作很熟，賭他不會繼續細問", "explain": "技術主管只要多問兩句操作細節就會立刻穿幫，誠信直接出局。" },
-        { "text": "誠實說明目前程度或尚未用過，連結你既有的相近經驗並表達照文件學習的能力", "explain": "滿分！誠實＋可移轉能力＋學習意願是外商最愛特質。" },
-        { "text": "直接轉移話題不回答", "explain": "閃避問題會讓面試官起疑。" },
-        { "text": "說這工具很簡單隨便按就會", "explain": "輕視專業儀器會顯得不夠嚴謹。" }
+        { "text": "先裝作自己操作過這套工具，賭面試官不會繼續往下細問", "explain": "技術主管只要多問兩句操作細節就會立刻穿幫，誠信直接出局。" },
+        { "text": "禮貌把話題直接轉到其他自己最熟悉的項目上，避免正面回應", "explain": "閃避問題會讓面試官起疑。" },
+        { "text": "說這套儀器原理其實很簡單，入職後自己按一按就能學會", "explain": "輕視專業儀器會顯得不夠嚴謹。" },
+        { "text": "誠實說明目前程度，連結相近經驗並表達照文件學習能力", "explain": "滿分！誠實＋可移轉能力＋學習意願是外商最愛特質。" }
       ],
-      "correct": 1,
+      "correct": 3,
       "topicTag": "誠實底線策略"
     },
     {
       "id": "q03",
       "prompt": "主管問你「良率 99.75% 就等於誤判率 0.25% 嗎？」，第一句應該立刻回什麼？",
       "options": [
-        { "text": "Yes, exactly!", "explain": "踩進陷阱了！0.25% 裡可能包含真正壞掉的產品，而且沒算進漏檢。" },
+        { "text": "Yes, 100 percent minus 99.75 percent equals 0.25 percent exactly.", "explain": "踩進陷阱了！0.25% 裡可能包含真正壞掉的產品，而且沒算進漏檢。" },
         { "text": "Not necessarily. Yield and misjudgment rate are different metrics.", "explain": "滿分！穩穩守住數據定義，立刻拉開與一般求職者的差距。" },
-        { "text": "I forgot the math.", "explain": "這不是算數問題，是指標定義問題。" },
-        { "text": "Maybe around 0.5 percent.", "explain": "不要隨意猜測數字。" }
+        { "text": "Sorry, I do not remember the exact math formula right now.", "explain": "這不是算數問題，是指標定義問題。" },
+        { "text": "Maybe it is around 0.5 percent depending on the recipe.", "explain": "不要隨意猜測數字。" }
       ],
       "correct": 1,
       "topicTag": "數據陷阱"
@@ -87,12 +87,12 @@
       "id": "q04",
       "prompt": "被問到前公司某特定客戶的機台細節或機密參數，應該如何處理？",
       "options": [
-        { "text": "尊重保密原則不透露客戶名稱與內部機密參數，改分享通用工程排查邏輯", "explain": "滿分！守住前東家 NDA，新公司才會放心把自家機密交給你。" },
-        { "text": "把前公司客戶名稱、料號與內部參數全部背出來證明自己很懂", "explain": "外商極忌諱洩露客戶與前公司機密，這樣反而大扣分。" },
-        { "text": "現場打開前公司內部檔案給面試官看", "explain": "嚴重違反保密合約與法律紅線。" },
-        { "text": "假裝自己沒做過這個專案", "explain": "只要去識別化分享工程邏輯就非常安全合法。" }
+        { "text": "把前公司客戶名稱、料號與內部參數背出來證明自己很懂", "explain": "外商極忌諱洩露客戶與前公司機密，這樣反而大扣分。" },
+        { "text": "當場打開筆電裡前公司的內部報告截圖給面試官直接參考", "explain": "嚴重違反保密合約與法律紅線。" },
+        { "text": "不透露客戶名稱與機密參數，改分享通用工程排查邏輯", "explain": "滿分！守住前東家 NDA，新公司才會放心把自家機密交給你。" },
+        { "text": "為了徹底避嫌，乾脆否認自己曾經支援過那類檢測專案", "explain": "只要去識別化分享工程邏輯就非常安全合法。" }
       ],
-      "correct": 0,
+      "correct": 2,
       "topicTag": "保密與專業度"
     }
   ]

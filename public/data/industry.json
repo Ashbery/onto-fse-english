@@ -4,10 +4,10 @@
   "domains": [
     {
       "id": "dom-inspection",
-      "category": "檢測設備 Inspection (AOI / Macro / Micro)",
+      "category": "檢測設備 Inspection（AOI 自動光學檢測 / Macro 巨觀 / Micro 微觀）",
       "syllables": "in-SPEK-shun",
       "examples": "例：Onto Dragonfly/Firefly · KLA 29xx/89xx · Camtek Eagle",
-      "zh": "利用高精度 2D/3D 光學、電子束或紅外線掃描晶圓與先進封裝，找出刮傷、裂紋、微粒與凸塊（Bump）缺陷。",
+      "zh": "利用高精度 2D/3D 自動光學檢測（AOI, Automated Optical Inspection）、電子束或紅外線掃描晶圓與先進封裝，找出刮傷、裂紋、微粒與凸塊（Bump）缺陷。",
       "analogy": "就像產線上的「超高解析度顯微照相機」，專門把人眼看不到的外觀與 3D 缺陷抓出來。",
       "spokenEn": "Inspection systems scan wafers and packages to detect tiny surface and 3D defects.",
       "spokenZh": "檢測系統掃描晶圓與封裝，用來偵測微小表面與 3D 缺陷。",
@@ -15,10 +15,10 @@
     },
     {
       "id": "dom-metrology",
-      "category": "量測設備 Metrology (OCD / Film / 3D)",
+      "category": "量測設備 Metrology（OCD 光學關鍵尺寸 / Film 薄膜 / 3D）",
       "syllables": "me-TRO-lo-gy",
       "examples": "例：Onto Atlas/Iris/Echo · KLA SpectraFilm · Nova · Nanometrics",
-      "zh": "以非接觸光學（OCD、橢偏儀、FTIR）或聲波精準量出奈米級薄膜厚度、關鍵尺寸與晶圓應力。",
+      "zh": "以非接觸光學技術（包含光學關鍵尺寸量測 OCD, Optical Critical Dimension、橢偏儀與傅立葉轉換紅外線光譜儀 FTIR, Fourier Transform Infrared Spectroscopy）或聲波，精準量出奈米級薄膜厚度、關鍵尺寸與晶圓應力。",
       "analogy": "就像「不用碰到東西就能量到頭髮千分之一厚度的精密雷射尺」。",
       "spokenEn": "Metrology tools measure nanometer film thickness and critical dimensions without touching the wafer.",
       "spokenZh": "量測設備在不接觸晶圓的情況下，精準量出奈米薄膜厚度與關鍵尺寸。",
@@ -29,7 +29,7 @@
       "category": "微影與核心製程 Lithography & Process",
       "syllables": "li-THO-gra-fee",
       "examples": "例：ASML · Onto JetStep · Applied Materials · Lam Research · TEL",
-      "zh": "涵蓋曝光微影（把電路印上晶圓或先進封裝基板）、蝕刻（Etch）、薄膜沉積（CVD/PVD）與封裝貼合。",
+      "zh": "涵蓋曝光微影（把電路印上晶圓或先進封裝基板）、蝕刻（Etch）、化學與物理氣相沉積（CVD/PVD, Chemical / Physical Vapor Deposition）與封裝貼合。",
       "analogy": "如果檢測量測是「品管與尺」，微影與製程設備就是實際「蓋晶片大樓的精密施工機械」。",
       "spokenEn": "Lithography and process tools print circuit patterns and build semiconductor layers.",
       "spokenZh": "微影與製程機台負責印出電路圖案並堆疊半導體層結構。",
@@ -40,7 +40,7 @@
       "category": "良率與數據控制 Process Control & Yield Analytics",
       "syllables": "PRO-sess kun-TROL",
       "examples": "例：Onto Discover/TrueADC · KLA Klarity · 廠內 FDC / OCAP",
-      "zh": "整合檢測與量測巨量資料，透過自動缺陷分類（ADC）與異常行動計畫（OCAP）提早攔截製程偏移。",
+      "zh": "整合檢測與量測巨量資料，透過自動缺陷分類（ADC, Automated Defect Classification）、故障偵測與分類（FDC, Fault Detection and Classification）與異常行動計畫（OCAP, Out-of-Control Action Plan）提早攔截製程偏移。",
       "analogy": "就像整座晶圓廠的「健康監控儀表板」，良率一有風吹草動立刻亮燈定位根因。",
       "spokenEn": "Process control software analyzes inspection data to protect factory yield.",
       "spokenZh": "製程控制軟體分析檢測數據，用來守住工廠良率。",
@@ -48,18 +48,18 @@
     }
   ],
   "referenceVendors": [
-    { "vendor": "Onto Innovation（美商昂圖）", "focus": "先進封裝 2D/3D 檢測、OCD/薄膜/聲波量測、封裝微影與分析軟體（參考範例公司）" },
+    { "vendor": "Onto Innovation（美商昂圖）", "focus": "先進封裝 2D/3D 檢測、光學關鍵尺寸（OCD）／薄膜／聲波量測、封裝微影與分析軟體（參考範例公司）" },
     { "vendor": "KLA（美商科磊）", "focus": "前段晶圓明暗場檢測、光罩檢測、電子束與薄膜量測龍頭" },
-    { "vendor": "ASML（荷商艾司摩爾）", "focus": "極紫外光（EUV）與深紫外光（DUV）微影曝光機龍頭" },
-    { "vendor": "AMAT / Lam / TEL", "focus": "薄膜沉積、蝕刻、化學機械研磨（CMP）與塗佈顯影核心製程機台" },
+    { "vendor": "ASML（荷商艾司摩爾）", "focus": "極紫外光（EUV, Extreme Ultraviolet）與深紫外光（DUV, Deep Ultraviolet）微影曝光機龍頭" },
+    { "vendor": "AMAT / Lam / TEL", "focus": "薄膜沉積、蝕刻、化學機械研磨（CMP, Chemical Mechanical Planarization）與塗佈顯影核心製程機台" },
     { "vendor": "Camtek / Nova / Bruker", "focus": "先進封裝光學檢測、材料成分與表面輪廓量測專業設備商" }
   ],
   "fabGlossary": [
     { "term": "Fab / Foundry", "zh": "晶圓廠／晶圓代工廠（如台積電、聯電、美光）" },
-    { "term": "OSAT", "zh": "專業封測代工廠（如日月光、矽品、力成）" },
-    { "term": "FSE / Ramp FSE / CSE", "zh": "現場服務工程師／裝機擴產工程師／客戶支援工程師" },
-    { "term": "AE (Applications Engineer)", "zh": "應用工程師（負責製程導入、Recipe 優化、Demo 與 BKM）" },
-    { "term": "POR / BKM", "zh": "標準量產製程（Process of Record）／最佳已知做法（Best Known Method）" },
-    { "term": "PM / Uptime / MTBA", "zh": "預防保養／機台稼動率／平均警報間隔時間" }
+    { "term": "OSAT", "zh": "專業封測代工廠（Outsourced Semiconductor Assembly and Test，如日月光、矽品、力成）" },
+    { "term": "FSE / Ramp FSE / CSE", "zh": "現場服務工程師（Field Service Engineer）／裝機擴產工程師／客戶支援工程師（Customer Support Engineer）" },
+    { "term": "AE (Applications Engineer)", "zh": "應用工程師（負責製程導入、Recipe 優化、Demo 與最佳已知做法 BKM）" },
+    { "term": "POR / BKM", "zh": "標準量產製程（POR, Process of Record）／最佳已知做法（BKM, Best Known Method）" },
+    { "term": "PM / Uptime / MTBA", "zh": "預防保養（PM, Preventive Maintenance）／機台稼動率／平均人工介入間隔時間（MTBA, Mean Time Between Assists）" }
   ]
 }

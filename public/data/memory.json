@@ -11,20 +11,20 @@
     {
       "no": "2",
       "name": "成對反義記憶法",
-      "short": "一次打包兩個相反詞，記憶效率翻倍",
+      "short": "一次打包兩個相反詞，同時記住一組對比",
       "how": "大腦最容易記「對比」：uptime ↔ downtime、tighten ↔ loosen、power-on ↔ power-off、mute ↔ unmute。"
     },
     {
       "no": "3",
       "name": "聲畫雙重編碼",
       "short": "先看圖＋聽音跟唸，最後才看拼字",
-      "how": "用耳朵記住節奏（me-TRO-lo-gy），搭配看圖點字與現場比喻，比默背字母快 3 倍。"
+      "how": "用耳朵記住節奏（me-TRO-lo-gy），搭配看圖點字與現場比喻，比死背字母拼寫更牢。"
     },
     {
       "no": "4",
       "name": "1-3-7 天科學複習",
       "short": "快忘記前才看一眼，立刻轉成長期記憶",
-      "how": "每天刷 10 張本手冊的科學閃卡＋玩一局 60 秒配對消消樂，系統自動在遺忘曲線臨界點提醒你。"
+      "how": "每天刷 10 張本手冊的閃卡＋玩一局 60 秒詞彙配對，系統會依間隔重複排程提醒複習。"
     }
   ],
   "roots": [
@@ -48,7 +48,7 @@
   "antonyms": [
     { "a": "uptime", "aZh": "稼動運行", "b": "downtime", "bZh": "停機時間", "audioA": "w06_v12_word", "audioB": "w09_v01_word" },
     { "a": "tighten", "aZh": "鎖緊", "b": "loosen", "bZh": "轉鬆", "audioA": "w07_v06_word", "audioB": "ex_verb_loosen_w" },
-    { "a": "power-on", "aZh": "送電開機", "b": "power-off", "bZh": "斷電關機", "audioA": "w08_v03_word", "audioB": "w08_v03_word" },
+    { "a": "power-on", "aZh": "送電開機", "b": "power-off", "bZh": "斷電關機", "audioA": "mem_power_on", "audioB": "w08_v03_word" },
     { "a": "connect", "aZh": "接上線材", "b": "disconnect", "bZh": "拔除線材", "audioA": "ex_verb_connect_w", "audioB": "ex_verb_disconnect_w" },
     { "a": "install", "aZh": "安裝上去", "b": "remove", "bZh": "拆卸下來", "audioA": "ex_verb_install_w", "audioB": "ex_verb_remove_w" },
     { "a": "mute", "aZh": "靜音", "b": "unmute", "bZh": "開麥克風", "audioA": "ex_mtg_mute_w", "audioB": "ex_mtg_unmute_w" },
@@ -56,7 +56,7 @@
     { "a": "false call", "aZh": "過殺（好判壞）", "b": "escape", "bZh": "漏檢（壞漏抓）", "audioA": "w11_v04_word", "audioB": "w11_v05_word" },
     { "a": "strength", "aZh": "優點強項", "b": "weakness", "bZh": "待改進弱點", "audioA": "w10_v05_word", "audioB": "w10_v06_word" },
     { "a": "sensor", "aZh": "感測器（眼）", "b": "actuator", "bZh": "致動器（手腳）", "audioA": "w01_v11_word", "audioB": "w06_v01_word" },
-    { "a": "on schedule", "aZh": "如期進度", "b": "delay", "bZh": "延遲落後", "audioA": "w09_v11_word", "audioB": "ex_trv_delay_w" },
+    { "a": "on schedule", "aZh": "如期進度", "b": "delay", "bZh": "延遲落後", "audioA": "mem_on_schedule", "audioB": "ex_trv_delay_w" },
     { "a": "approve", "aZh": "核准放行", "b": "cancel", "bZh": "取消中止", "audioA": "ex_off_approve_w", "audioB": "ex_mtg_cancel_w" }
   ]
 }

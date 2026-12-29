@@ -55,7 +55,7 @@
     { "letter": "U", "sound": "/ʌ/ 呃、/juː/ 優", "tip": "短音輕短「呃」（如 up）", "sample": "uptime", "zh": "稼動時間" },
     { "letter": "V", "sound": "/v/ 咬唇濁音", "tip": "上門牙輕咬下嘴唇震動！絕非 w", "sample": "verify", "zh": "驗證" },
     { "letter": "W", "sound": "/w/ ㄨ", "tip": "雙唇嘟圓再打開；wr- 不發音", "sample": "wafer", "zh": "晶圓" },
-    { "letter": "X", "sound": "/ks/ 克司", "tip": "像 k+s 連唸（hex、fix）", "sample": "hex", "zh": "六角" },
+    { "letter": "X", "sound": "/ks/ 克司", "tip": "字中或字尾常唸 /ks/，像 k+s 連唸（hex、axis、fix）", "sample": "hex", "zh": "六角" },
     { "letter": "Y", "sound": "/j/ 耶、/i/ 伊", "tip": "字首唸「耶」，字尾常唸「伊」", "sample": "yield", "zh": "良率" },
     { "letter": "Z", "sound": "/z/ ㄗ震動", "tip": "像蜜蜂嗡嗡聲，喉嚨要震動", "sample": "zero", "zh": "歸零" }
   ],
@@ -82,7 +82,7 @@
       "wrong": "誤混：配方跟收據全唸成 re-saip",
       "right": "配方 RE-si-pee（3 拍）｜收據 re-SEET（p 不發音）",
       "mouth": "機台配方字尾一定要唸出「皮 pee」；報帳收據直接忽略 p 唸「瑞-席特」。",
-      "audio": "w05_v08_word"
+      "audio": "ph_t03"
     },
     {
       "id": "t04",
@@ -90,7 +90,7 @@
       "wrong": "誤唸：把 verify 唸成 we-ri-fy",
       "right": "正解：上門牙輕碰下唇、喉嚨震動（VE-ri-fai）",
       "mouth": "唸 V 時手摸喉嚨會震動；唸 W（wafer）則是雙唇嘟圓，牙齒絕不碰嘴唇。",
-      "audio": "w01_v09_word"
+      "audio": "ph_t04"
     },
     {
       "id": "t05",
@@ -98,7 +98,7 @@
       "wrong": "誤唸：把 thread 唸成 s-read",
       "right": "正解：舌尖輕輕伸出上下門牙間吐氣（THRED）",
       "mouth": "只要讓舌尖露出 2 毫米輕吐氣，立刻脫離台式 s 音！",
-      "audio": "w07_v05_word"
+      "audio": "ph_t05"
     },
     {
       "id": "t06",
@@ -106,7 +106,7 @@
       "wrong": "誤唸：把靜音 p 或 g 硬唸出來",
       "right": "正解：nyoo-MA-tik（p 靜音）｜a-LAIN-ment（g 靜音）",
       "mouth": "pn- 直接從 n 起音；-gn- 直接忽略 g 唸長母音 AI。",
-      "audio": "w04_v03_word"
+      "audio": "ph_t06"
     },
     {
       "id": "t07",
@@ -114,7 +114,7 @@
       "wrong": "誤唸：把 t 或 w 硬唸出來",
       "right": "正解：FA-se-ner（t 靜音）｜RENCH（w 靜音）",
       "mouth": "fastener 就像 listen 一樣 t 不發音；wr- 開頭通通從 r 開始捲舌。",
-      "audio": "w07_v04_word"
+      "audio": "ph_t07"
     },
     {
       "id": "t08",
@@ -122,7 +122,7 @@
       "wrong": "誤唸：把同事說成大學",
       "right": "同事 KO-leeg（尾音長 eeg）｜大學 KO-lij（尾音短 lij）",
       "mouth": "同事的字尾要拉長唸「里格」，就不會讓老外以為你在講念大學！",
-      "audio": "w03_v10_word"
+      "audio": "ph_t08"
     }
   ],
   "syllableDrills": [
@@ -132,9 +132,9 @@
     { "en": "procedure", "parts": ["pro", "SEE", "jer"], "stress": 1, "zh": "作業程序", "audio": "w01_v06_word" },
     { "en": "repeatability", "parts": ["re", "pee", "ta", "BI", "li", "tee"], "stress": 3, "zh": "重複性", "audio": "w05_v10_word" },
     { "en": "intermittent", "parts": ["in", "ter", "MI", "tent"], "stress": 2, "zh": "間歇性的", "audio": "w06_v08_word" },
-    { "en": "solenoid", "parts": ["SO", "le", "noid"], "stress": 0, "zh": "電磁線圈", "audio": "w06_v02_word" },
+    { "en": "solenoid", "parts": ["SO", "le", "noid"], "stress": 0, "zh": "電磁線圈", "audio": "ph_d_solenoid" },
     { "en": "deviation", "parts": ["dee", "vee", "AY", "shun"], "stress": 2, "zh": "偏差", "audio": "w07_v08_word" },
-    { "en": "preventive", "parts": ["pre", "VEN", "tiv"], "stress": 1, "zh": "預防性的", "audio": "w08_v06_word" },
+    { "en": "preventive", "parts": ["pre", "VEN", "tiv"], "stress": 1, "zh": "預防性的", "audio": "ph_d_preventive" },
     { "en": "itinerary", "parts": ["ai", "TI", "ne", "rair", "ee"], "stress": 1, "zh": "差旅行程表", "audio": "w09_v07_word" },
     { "en": "transferable", "parts": ["trans", "FER", "a", "bul"], "stress": 1, "zh": "可移轉的", "audio": "w10_v03_word" },
     { "en": "necessarily", "parts": ["ne", "se", "SAIR", "i", "lee"], "stress": 2, "zh": "必然地", "audio": "w11_v01_word" }

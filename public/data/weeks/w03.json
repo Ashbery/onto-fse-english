@@ -2,10 +2,10 @@
   "id": "w03",
   "week": 3,
   "phase": "階段一｜零基礎破冰",
-  "title": "零基礎基本口語：寒暄、請慢點、確認與禮貌求助",
+  "title": "職場基礎常用口語：寒暄、請慢點、確認與禮貌求助",
   "level": "Pre-A1 → A1",
   "estimatedMinutes": 15,
-  "oneLine": "英文很差的人最怕開口卡死！這週專練 12 個萬用基本口語詞與 4 組面試／職場寒暄救場對話，讓你自然開口不尷尬。",
+  "oneLine": "這週專練 12 個職場基本口語詞與 3 組面試、職場實用對話，降低開口卡詞的壓力。",
   "vocab": [
     { "id": "v01", "en": "opportunity", "syllables": "o-per-TOO-ni-tee", "mouthTip": "重音在第 3 音節 TOO，面試開場第二句就會用到。", "zh": "機會", "analogy": "說完 Good afternoon，立刻接 Thank you for this opportunity。", "exampleEn": "Thank you for giving me this opportunity.", "exampleZh": "謝謝您給我這個機會。", "gloss": [{ "en": "giving me", "zh": "給我" }], "audioWord": "w03_v01_word", "audioEx": "w03_v01_ex" },
     { "id": "v02", "en": "clearly", "syllables": "KLEER-lee", "mouthTip": "clear（清楚）+ ly，重音在 KLEER。", "zh": "清楚地", "analogy": "視訊面試開場測試聲音畫面必問：Can you hear me clearly?", "exampleEn": "Can you hear me clearly?", "exampleZh": "您聽得清楚我的聲音嗎？", "gloss": [{ "en": "hear me", "zh": "聽見我" }], "audioWord": "w03_v02_word", "audioEx": "w03_v02_ex" },
@@ -25,7 +25,7 @@
       "id": "f01",
       "pattern": "Could you please [禮貌請求動作]?",
       "zh": "請問您可以 [禮貌請求動作] 嗎？",
-      "whyItWorks": "零基礎職場萬用禮貌開頭！永遠比直接講動詞（Repeat! / Slow down!）好聽十倍。",
+      "whyItWorks": "職場常用禮貌開頭，比直接講命令句（Repeat! / Slow down!）更禮貌得體。",
       "examples": [
         { "en": "Could you please share the error log with me?", "zh": "請問可以分享警報紀錄給我嗎？", "audioId": "w03_f01_e1" },
         { "en": "Could you please confirm the meeting time?", "zh": "請問可以確認一下會議時間嗎？", "audioId": "w03_f01_e2" }
@@ -51,10 +51,10 @@
       "id": "q01",
       "prompt": "英文「colleague」和「college」很容易搞混，哪一個才是「同事」？",
       "options": [
-        { "text": "colleague（唸 KO-leeg）", "explain": "完全正確！colleague 是同事；college（KO-lij）才是大學學院。" },
-        { "text": "college（唸 KO-lij）", "explain": "college 是大學／學院，同事是 colleague。" },
-        { "text": "兩個都是同事", "explain": "意思完全不同喔，說話時把字尾 -leeg 唸清楚就不會被聽錯。" },
-        { "text": "兩個都是主管", "explain": "主管是 manager 或 supervisor。" }
+        { "text": "colleague（重音 KO，尾音唸 KO-leeg）", "explain": "完全正確！colleague 是同事；college（KO-lij）才是大學學院。" },
+        { "text": "college（重音在 KO，尾音短唸 KO-lij）", "explain": "college 是大學／學院，同事是 colleague。" },
+        { "text": "兩個字拼法相近，在職場溝通上都可以用來指同事", "explain": "意思完全不同喔，說話時把字尾 -leeg 唸清楚就不會被聽錯。" },
+        { "text": "兩個字都用來稱呼外商部門裡的直屬技術主管", "explain": "主管是 manager 或 supervisor，colleague 才是同事。" }
       ],
       "correct": 0,
       "topicTag": "易混淆口語詞"
@@ -63,22 +63,22 @@
       "id": "q02",
       "prompt": "口說到一半突然忘記「電磁閥 solenoid valve」的英文怎麼辦？",
       "options": [
-        { "text": "直接沉默 20 秒直到想起來", "explain": "冷場最容易讓自己更慌。" },
-        { "text": "用 In simple words 改用簡單英文描述功能（the valve that controls air flow）", "explain": "滿分！溝通的重點是讓對方聽懂，用白話繞過去非常專業。" },
-        { "text": "直接說我不會英文然後放棄這題", "explain": "千萬別自我放棄，會換句話說就是高段口說能力。" },
-        { "text": "直接跳去聊無關的話題", "explain": "不要答非所問，用簡單動詞描述零件功能即可。" }
+        { "text": "先完全沉默 20 秒，等腦中想出正確專有名詞再繼續開口", "explain": "冷場太久反而會讓自己更緊張。" },
+        { "text": "直接坦白說自己英文不夠好，請面試官直接跳過這一題", "explain": "千萬別自我放棄，會換句話說就是高段口說能力。" },
+        { "text": "用 In simple words 改用白話描述零件功能", "explain": "滿分！溝通的重點是讓對方聽懂，用白話繞過去非常專業。" },
+        { "text": "把話題直接轉到其他熟悉但無關這題的現場維修經驗", "explain": "不要答非所問，用簡單動詞描述零件功能即可。" }
       ],
-      "correct": 1,
+      "correct": 2,
       "topicTag": "零基礎口說策略"
     },
     {
       "id": "q03",
       "prompt": "哪一句用來請外籍同事分享檔案最禮貌？",
       "options": [
-        { "text": "Give me the file now.", "explain": "命令句口氣太衝，容易讓人不舒服。" },
+        { "text": "Please give me that file right now.", "explain": "命令句口氣太衝，容易讓人覺得不禮貌。" },
         { "text": "Could you please share the file with me?", "explain": "標準又自然！Could you please... 是職場最安全的禮貌句型。" },
-        { "text": "You must send me.", "explain": "You must 語氣像在訓斥對方，應改用 Could you please。" },
-        { "text": "File!", "explain": "單丟一個名詞太失禮了。" }
+        { "text": "You must send me the error log today.", "explain": "You must 語氣像在訓斥對方，應改用 Could you please。" },
+        { "text": "Send file to my computer as soon as possible.", "explain": "缺乏禮貌請求詞，用 Could you please 較得體。" }
       ],
       "correct": 1,
       "topicTag": "職場禮貌口語"
@@ -87,12 +87,12 @@
       "id": "q04",
       "prompt": "面試或會議結束時，哪句收尾最得體？",
       "options": [
-        { "text": "Bye bye.", "explain": "太口語隨意，正式場合加一句感謝更好。" },
+        { "text": "Okay, bye bye, see you next time in another meeting.", "explain": "太口語隨意，正式場合加一句感謝更好。" },
+        { "text": "Everything is finished now, I will leave the call.", "explain": "中式直譯生硬，英文不會這樣道別。" },
         { "text": "I really appreciate your time today. Thank you.", "explain": "大方得體，外商面試官與客戶都會覺得很有禮貌。" },
-        { "text": "Finish!", "explain": "中式直譯，英文不會單講 Finish 道別。" },
-        { "text": "直接關掉視訊不說話", "explain": "務必笑著說完感謝再離線。" }
+        { "text": "不用特別道別，直接點掛斷按鈕離開視訊會議室即可", "explain": "務必笑著說完感謝再離線。" }
       ],
-      "correct": 1,
+      "correct": 2,
       "topicTag": "面試收尾"
     }
   ]

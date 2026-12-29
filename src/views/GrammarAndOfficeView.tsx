@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Copy, List, Puzzle, RotateCcw } from 'lucide-react';
 import { motion } from 'motion/react';
 import { toast } from 'sonner';
@@ -16,7 +16,6 @@ import {
   SegmentedTabs,
 } from '@/components/ui/primitives';
 import { GrammarBlueprint } from '@/components/visuals/InteractivePictureLab';
-import ClickSpark from '@/components/react-bits/click-spark';
 import type { AllCurriculumData, ScaffoldMode } from '@/lib/types';
 
 function deterministicShuffle(len: number, seed: number): number[] {
@@ -56,11 +55,11 @@ export function GrammarView({
   );
 
   const [picked, setPicked] = useState<number[]>([]);
-  const [shakeCount, setShakeCount] = useState(0);
+  const celebratedRef = useRef(false);
 
   useEffect(() => {
     setPicked([]);
-    setShakeCount(0);
+    celebratedRef.current = false;
   }, [lesson.id]);
 
   const totalTokens = lesson.builder.tokens.length;
@@ -68,19 +67,20 @@ export function GrammarView({
   const isSolved = isComplete && picked.every((v, i) => v === i);
   const isWrong = isComplete && !isSolved;
 
-  const handlePickToken = (tidx: number) => {
-    if (picked.includes(tidx) || isSolved) return;
-    const next = [...picked, tidx];
-    setPicked(next);
-    if (next.length === totalTokens) {
-      if (next.every((v, i) => v === i)) {
-        celebrateWin();
-        audioEngine.play(lesson.builder.audioId, lesson.builder.tokens.join(' '), false);
-        toast.success('答對了');
-      } else {
-        setShakeCount((c) => c + 1);
-      }
+  useEffect(() => {
+    if (isSolved && !celebratedRef.current) {
+      celebratedRef.current = true;
+      celebrateWin();
+      audioEngine.play(lesson.builder.audioId, lesson.builder.tokens.join(' '), false);
+      toast.success('答對了', { id: 'grammar-solve' });
     }
+  }, [isSolved, lesson.builder.audioId, lesson.builder.tokens]);
+
+  const handlePickToken = (tidx: number) => {
+    setPicked((prev) => {
+      if (prev.includes(tidx) || prev.length === totalTokens) return prev;
+      return [...prev, tidx];
+    });
   };
 
   const handleUnpickToken = (tidx: number) => {
@@ -91,14 +91,16 @@ export function GrammarView({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-2">
-        <Button type="button" variant="secondary" size="sm" onClick={() => onGo('#/home')}>
+        <Button type="button" variant="secondary" size="sm" className="lg:hidden" onClick={() => onGo('#/home')}>
           <ArrowLeft className="size-4" />
           <span>主頁</span>
         </Button>
-        <BookmarkButton active={bookmarked} onClick={onToggleBookmark} />
+        <div className="ml-auto">
+          <BookmarkButton active={bookmarked} onClick={onToggleBookmark} />
+        </div>
       </div>
 
-      <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">{gr.title}</h1>
+      <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">常用句型</h1>
 
       {/* Horizontal pill ribbon */}
       <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
@@ -108,7 +110,7 @@ export function GrammarView({
             type="button"
             onClick={() => onGo(`#/grammar/${i}`)}
             className={cn(
-              'min-h-[38px] shrink-0 rounded-full border px-3.5 text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-colors',
+              'min-h-[44px] shrink-0 rounded-full border px-3.5 text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
               i === safeIdx
                 ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
                 : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-2)]'
@@ -119,19 +121,19 @@ export function GrammarView({
         ))}
       </div>
 
-      {/* Motion Visual Grammar Blueprint */}
+      {/* Visual Grammar Blueprint */}
       <GrammarBlueprint diagram={lesson.diagram} />
 
       {/* Core Rule & Taiwan Pitfall */}
       <Card className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-2">
-          <Badge variant="accent" className="font-mono">
-            文法 {safeIdx + 1} / {gr.lessons.length}
-          </Badge>
-        </div>
-        <h2 className="m-0 text-[18px] font-semibold leading-snug text-[var(--ink)]">{lesson.title}</h2>
+        <h2 className="m-0 text-[18px] font-semibold leading-snug text-[var(--ink)]">
+          <span className="mr-1.5 font-mono text-[14px] text-[var(--accent)] tabular-nums">
+            {safeIdx + 1}/{gr.lessons.length}
+          </span>
+          {lesson.title}
+        </h2>
         <p className="m-0 text-[14.5px] leading-relaxed text-[var(--ink-2)]">{lesson.rule}</p>
-        <AlertBox tone="warm">
+        <AlertBox tone="warm" inline>
           <strong className="font-semibold text-[var(--warm)]">台式常犯錯：</strong>
           {lesson.pitfall}
         </AlertBox>
@@ -151,65 +153,72 @@ export function GrammarView({
       </Card>
 
       {/* Interactive Motion Flying-Tile Sentence Lego Builder */}
-      <ClickSpark sparkColor={['#0D7377', '#2DD4BF', '#15803D']} sparkSize={11} sparkRadius={22} sparkCount={8}>
-        <Card className="flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--ink)]">
-              <Puzzle className="size-4 text-[var(--accent)]" />
-              <span>排排看造句</span>
-            </span>
-            <Button type="button" variant="secondary" size="sm" onClick={() => setPicked([])}>
-              <RotateCcw className="size-3.5" />
-              <span>重排</span>
-            </Button>
-          </div>
-          <div className="text-[14.5px] font-semibold text-[var(--ink)]">{lesson.builder.zhPrompt}</div>
-
-          {/* Target Answer Slot */}
-          <motion.div
-            key={shakeCount}
-            animate={isWrong ? { x: [0, -7, 7, -5, 5, 0] } : { x: 0 }}
-            transition={{ duration: 0.34 }}
-            className={cn(
-              'answer-slot flex min-h-[58px] flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed p-3 transition-colors duration-200',
-              isSolved
-                ? 'ok border-solid border-[var(--ok)] bg-[var(--ok-soft)]'
-                : isWrong
-                  ? 'border-[var(--warm)] bg-[var(--warm-soft)]'
-                  : 'border-[var(--border)] bg-[var(--bg)]'
-            )}
+      <Card className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--ink)]">
+            <Puzzle className="size-4 text-[var(--accent)]" />
+            <span>排排看造句</span>
+          </span>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              celebratedRef.current = false;
+              setPicked([]);
+            }}
           >
-            {picked.length === 0 ? (
-              <span className="text-[13px] text-[var(--ink-3)]">依序點下方單字排成完整句子</span>
-            ) : (
-              picked.map((tidx) => (
-                <motion.button
-                  key={`picked-${tidx}`}
-                  layoutId={`gb-${lesson.id}-${tidx}`}
-                  type="button"
-                  onClick={() => handleUnpickToken(tidx)}
-                  transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                  className={cn(
-                    'min-h-[40px] rounded-xl px-3.5 font-mono text-[14px] font-semibold cursor-pointer',
-                    isSolved
-                      ? 'bg-[var(--ok)] text-white btn-3d-ok'
-                      : 'bg-[var(--accent)] text-[var(--accent-ink)] btn-3d'
-                  )}
-                >
-                  {lesson.builder.tokens[tidx]}
-                </motion.button>
-              ))
-            )}
-          </motion.div>
+            <RotateCcw className="size-3.5" />
+            <span>重排</span>
+          </Button>
+        </div>
+        <div className="text-[14.5px] font-semibold text-[var(--ink)]">{lesson.builder.zhPrompt}</div>
 
-          {/* Word Bank */}
+        {/* Target Answer Slot (CSS/Motion x shake without remount) */}
+        <motion.div
+          animate={isWrong ? { x: [0, -7, 7, -4, 4, 0] } : { x: 0 }}
+          transition={{ duration: 0.24 }}
+          className={cn(
+            'answer-slot flex min-h-[58px] flex-wrap items-center gap-2 rounded-xl p-3 transition-colors duration-200',
+            isSolved
+              ? 'ok bg-[var(--ok-soft)] ring-2 ring-[var(--ok)]'
+              : isWrong
+                ? 'bg-[var(--warm-soft)] ring-2 ring-[var(--warm)]'
+                : 'bg-[var(--surface-tint)]/75'
+          )}
+        >
+          {picked.length === 0 ? (
+            <span className="text-[13px] text-[var(--ink-2)]">依序點下方單字排成完整句子</span>
+          ) : (
+            picked.map((tidx) => (
+              <motion.button
+                key={`picked-${tidx}`}
+                layoutId={`gb-${lesson.id}-${tidx}`}
+                type="button"
+                onClick={() => handleUnpickToken(tidx)}
+                transition={{ type: 'spring', stiffness: 460, damping: 32 }}
+                className={cn(
+                  'min-h-[44px] rounded-xl px-3.5 text-[14.5px] font-semibold cursor-pointer transition-transform duration-100 ease-out active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100',
+                  isSolved
+                    ? 'bg-[var(--ok)] text-[var(--ok-ink)]'
+                    : 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                )}
+              >
+                {lesson.builder.tokens[tidx]}
+              </motion.button>
+            ))
+          )}
+        </motion.div>
+
+        {/* Word Bank (hidden once solved so empty dashed slots disappear) */}
+        {!isSolved && (
           <div className="flex flex-wrap gap-2">
             {bankOrder.map((tidx) => {
               const used = picked.includes(tidx);
               return (
-                <div key={`slot-${tidx}`} className="relative min-h-[42px]">
+                <div key={`slot-${tidx}`} className="relative min-h-[44px]">
                   {used ? (
-                    <span className="inline-flex min-h-[42px] items-center rounded-xl border border-dashed border-[var(--border)] px-3.5 font-mono text-[14px] text-transparent select-none">
+                    <span className="inline-flex min-h-[44px] items-center rounded-xl bg-[var(--surface-tint)]/60 px-3.5 text-[14.5px] text-transparent select-none">
                       {lesson.builder.tokens[tidx]}
                     </span>
                   ) : (
@@ -220,7 +229,7 @@ export function GrammarView({
                       data-tidx={tidx}
                       onClick={() => handlePickToken(tidx)}
                       transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                      className="min-h-[42px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 font-mono text-[14px] font-semibold text-[var(--ink)] cursor-pointer btn-3d-surface"
+                      className="min-h-[44px] rounded-xl bg-[var(--surface-tint)] px-3.5 text-[14.5px] font-semibold text-[var(--ink)] cursor-pointer transition-transform duration-100 ease-out active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
                     >
                       {lesson.builder.tokens[tidx]}
                     </motion.button>
@@ -229,25 +238,25 @@ export function GrammarView({
               );
             })}
           </div>
+        )}
 
-          {isSolved && (
-            <AlertBox tone="ok">
-              <strong className="font-semibold text-[var(--ok)]">答對了。</strong>
-              點下方聽完整句子：
-              <AudioBar
-                audioId={lesson.builder.audioId}
-                fallbackText={lesson.builder.tokens.join(' ')}
-                showLoop={false}
-                compact
-                label="聽完整句子"
-              />
-            </AlertBox>
-          )}
-          {isWrong && (
-            <AlertBox tone="warm">順序還差一點點！點上方已選詞塊即可彈回，或按「重排」再試。</AlertBox>
-          )}
-        </Card>
-      </ClickSpark>
+        {isSolved && (
+          <AlertBox tone="ok" inline>
+            <strong className="font-semibold text-[var(--ok)]">答對了。</strong>
+            點下方聽完整句子：
+            <AudioBar
+              audioId={lesson.builder.audioId}
+              fallbackText={lesson.builder.tokens.join(' ')}
+              showLoop={false}
+              compact
+              label="聽發音"
+            />
+          </AlertBox>
+        )}
+        {isWrong && (
+          <AlertBox tone="warm" inline>順序還差一點點，點上方已選詞塊即可彈回，或按「重排」再試。</AlertBox>
+        )}
+      </Card>
 
       <div className="flex items-center justify-between gap-2 pt-1">
         <Button
@@ -259,17 +268,17 @@ export function GrammarView({
           <ArrowLeft className="size-4" />
           <span>上一套</span>
         </Button>
-        <span className="font-mono text-[13px] font-semibold text-[var(--ink-2)]">
+        <span className="font-mono text-[13px] font-semibold text-[var(--ink-2)] tabular-nums">
           {safeIdx + 1} / {gr.lessons.length}
         </span>
         {safeIdx < gr.lessons.length - 1 ? (
           <Button type="button" variant="primary" onClick={() => onGo(`#/grammar/${safeIdx + 1}`)}>
-            <span>下一套文法</span>
+            <span>下一套句型</span>
             <ArrowRight className="size-4" />
           </Button>
         ) : (
           <Button type="button" variant="primary" onClick={() => onGo('#/office/office/0')}>
-            <span>辦公室英文</span>
+            <span>辦公室與日常英文</span>
             <ArrowRight className="size-4" />
           </Button>
         )}
@@ -303,6 +312,13 @@ export function OfficeView({
     | 'daily';
   const [listMode, setListMode] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const sec = off.sections.find((s) => s.id === tab) || off.sections[0];
   const safeIdx = Math.max(0, Math.min(idx, sec.items.length - 1));
@@ -313,21 +329,22 @@ export function OfficeView({
     try {
       await navigator.clipboard.writeText(full);
       setCopiedId(id);
-      toast.success('已複製英文 Email 範本！');
-      window.setTimeout(() => setCopiedId(null), 1800);
+      toast.success('已複製英文 Email 範本', { id: 'email-copy' });
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedId(null), 1800);
     } catch {
-      toast.info('請長按文字手動複製');
+      toast.info('請長按文字手動複製', { id: 'email-copy' });
     }
   };
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-2">
-        <Button type="button" variant="secondary" size="sm" onClick={() => onGo('#/home')}>
+        <Button type="button" variant="secondary" size="sm" className="lg:hidden" onClick={() => onGo('#/home')}>
           <ArrowLeft className="size-4" />
           <span>主頁</span>
         </Button>
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2">
           {tab !== 'emails' && (
             <Button type="button" variant="secondary" size="sm" onClick={() => setListMode((v) => !v)}>
               <List className="size-4" />
@@ -338,7 +355,7 @@ export function OfficeView({
         </div>
       </div>
 
-      <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">{off.title}</h1>
+      <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">辦公室與日常英文</h1>
 
       <SegmentedTabs
         layoutGroup="office-subtab"
@@ -375,7 +392,7 @@ export function OfficeView({
                 </Button>
               </div>
               <div className="text-[12.5px] font-semibold text-[var(--accent)]">Subject: {em.subject}</div>
-              <pre className="m-0 overflow-x-auto whitespace-pre-wrap rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 font-sans text-[13.5px] leading-relaxed text-[var(--ink)]">
+              <pre className="m-0 overflow-x-auto whitespace-pre-wrap rounded-xl bg-[var(--surface-tint)]/75 p-3.5 font-sans text-[13.5px] leading-relaxed text-[var(--ink)]">
                 {em.body}
               </pre>
               <div className="rounded-xl bg-[var(--surface-tint)] px-3 py-2 text-[13px] text-[var(--ink-2)]">
@@ -440,7 +457,7 @@ export function OfficeView({
               <ArrowLeft className="size-4" />
               <span>上一句</span>
             </Button>
-            <span className="font-mono text-[13px] font-semibold text-[var(--ink-2)]">
+            <span className="font-mono text-[13px] font-semibold text-[var(--ink-2)] tabular-nums">
               {safeIdx + 1} / {sec.items.length}
             </span>
             {safeIdx < sec.items.length - 1 ? (
