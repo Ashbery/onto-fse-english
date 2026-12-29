@@ -71,7 +71,7 @@ export function ProfileDrawer({
               returnFocusRef.current.focus();
             }
           }}
-          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[86dvh] w-full max-w-[520px] flex-col rounded-t-3xl border border-b-0 border-[var(--border)] bg-[var(--surface)] pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] shadow-2xl focus:outline-none"
+          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[82dvh] w-full max-w-[520px] flex-col rounded-t-3xl border border-b-0 border-[var(--border)] bg-[var(--surface)] pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] shadow-2xl focus:outline-none"
         >
           <div className="mx-auto mt-3 mb-1 h-1.5 w-11 shrink-0 rounded-full bg-[var(--border)]" />
 
@@ -234,7 +234,7 @@ export function ProfileDrawer({
               >
                 <div>
                   <div className="text-[13.5px] font-semibold text-[var(--ink)]">
-                    教材版本 <span className="font-mono text-[var(--accent)] tabular-nums">v{version || '5.2.0'}</span>
+                    教材版本 <span className="font-mono text-[var(--accent)] tabular-nums">v{version || '5.2.1'}</span>
                   </div>
                   {updatedAt && <div className="text-[12px] text-[var(--ink-2)]">更新：{updatedAt}</div>}
                 </div>

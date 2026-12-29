@@ -123,7 +123,7 @@ export function PhonicsView({
                           popTimerRef.current = window.setTimeout(() => setPopKey(''), 320);
                         }}
                         className={cn(
-                          'min-h-[44px] rounded-xl border px-3.5 font-mono text-[14.5px] font-semibold cursor-pointer transition-colors duration-100',
+                          'min-h-[44px] min-w-[44px] rounded-xl border px-3.5 font-mono text-[14.5px] font-semibold cursor-pointer transition-colors duration-100',
                           isStress
                             ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
                             : 'border-[var(--border)] bg-[var(--surface-tint)] text-[var(--ink)]'
@@ -155,7 +155,7 @@ export function PhonicsView({
                     audioEngine.speakText(a.sample);
                   }}
                   className={cn(
-                    'flex min-h-[44px] items-center justify-center rounded-xl border font-mono text-[15px] font-semibold cursor-pointer transition-transform duration-100 ease-out active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100',
+                    'flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border font-mono text-[15px] font-semibold cursor-pointer transition-transform duration-100 ease-out active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100',
                     active
                       ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
                       : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)]'

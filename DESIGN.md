@@ -1,4 +1,4 @@
-# Design System & Open-Source Stack — FSE 英文實戰手冊 v5.2.0
+# Design System & Open-Source Stack — FSE 英文實戰手冊 v5.2.1
 
 ## 1. Open-Source UI, Motion & Illustration Stack
 - **Framework**: React 19 + TypeScript + Vite 6 + Tailwind CSS v4 (compiled cleanly to static `dist/` for GitHub Pages)

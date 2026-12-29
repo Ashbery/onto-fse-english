@@ -30,6 +30,9 @@ DEDICATED_CLIPS: dict[str, tuple[str, str]] = {
     "ph_t08": ("teacher_f", "Colleague. College."),
     "ph_d_solenoid": ("teacher_f", "Solenoid."),
     "ph_d_preventive": ("teacher_f", "Preventive."),
+    "pic_esd_strap": ("teacher_f", "E S D wrist strap."),
+    "pic_optical_prism": ("teacher_f", "Optical prism."),
+    "pic_access_badge": ("teacher_f", "Access badge."),
 }
 
 

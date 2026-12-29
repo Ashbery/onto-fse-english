@@ -2,7 +2,7 @@ import type { BookmarkEntry, FlashcardItem, LastReadEntry, LookId, ProfileData, 
 
 const STORE_KEY = 'fse_handbook_profiles_v2';
 const LEGACY_KEY = 'onto_fse_handbook_v1';
-const PALETTE = ['#0D7377', '#C26518', '#15803D', '#2563EB', '#9333EA', '#B45309'];
+const PALETTE = ['#0D7377', '#9F4B0B', '#127437', '#2563EB', '#7E22CE', '#99480A'];
 
 export function detectDeviceLabel(): string {
   const ua = navigator.userAgent || '';
@@ -58,7 +58,8 @@ export function loadStore(): ProfileStore {
       if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
         parsed.deviceLabel = detectDeviceLabel();
         parsed.profiles.forEach((p, idx) => {
-          p.color = p.color || PALETTE[idx % PALETTE.length];
+          const rawColor = p.color === '#C26518' ? '#9F4B0B' : p.color;
+          p.color = rawColor || PALETTE[idx % PALETTE.length];
           p.data = { ...createEmptyProfileData(), ...(p.data || {}) };
         });
         if (!parsed.profiles.some((p) => p.id === parsed.activeProfileId)) {

@@ -320,7 +320,7 @@ export function PracticeView({
                       }
                       transition={{ duration: wrong ? 0.24 : 0.18 }}
                       className={cn(
-                        'match-tile flex min-h-[58px] items-center justify-center rounded-xl px-3 py-2 text-center text-[14px] font-semibold leading-snug break-keep cursor-pointer transition-colors duration-100 active:scale-[0.97] motion-reduce:active:scale-100',
+                        'match-tile flex min-h-[58px] min-w-0 items-center justify-center rounded-xl px-3 py-2 text-center text-[14px] font-semibold leading-snug break-words cursor-pointer transition-colors duration-100 active:scale-[0.97] motion-reduce:active:scale-100',
                         matched
                           ? 'bg-[var(--ok-soft)] text-[var(--ok)] pointer-events-none'
                           : wrong

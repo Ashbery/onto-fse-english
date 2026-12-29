@@ -198,7 +198,7 @@ export function GrammarView({
                 onClick={() => handleUnpickToken(tidx)}
                 transition={{ type: 'spring', stiffness: 460, damping: 32 }}
                 className={cn(
-                  'min-h-[44px] rounded-xl px-3.5 text-[14.5px] font-semibold cursor-pointer transition-transform duration-100 ease-out active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100',
+                  'min-h-[44px] min-w-[44px] rounded-xl px-3.5 text-[14.5px] font-semibold cursor-pointer transition-transform duration-100 ease-out active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100',
                   isSolved
                     ? 'bg-[var(--ok)] text-[var(--ok-ink)]'
                     : 'bg-[var(--accent)] text-[var(--accent-ink)]'
@@ -229,7 +229,7 @@ export function GrammarView({
                       data-tidx={tidx}
                       onClick={() => handlePickToken(tidx)}
                       transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                      className="min-h-[44px] rounded-xl bg-[var(--surface-tint)] px-3.5 text-[14.5px] font-semibold text-[var(--ink)] cursor-pointer transition-transform duration-100 ease-out active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+                      className="min-h-[44px] min-w-[44px] rounded-xl bg-[var(--surface-tint)] px-3.5 text-[14.5px] font-semibold text-[var(--ink)] cursor-pointer transition-transform duration-100 ease-out active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
                     >
                       {lesson.builder.tokens[tidx]}
                     </motion.button>

@@ -238,7 +238,7 @@ export function AudioBar({
         onClick={() => audioEngine.play(audioId, fallbackText, false)}
         aria-pressed={playing}
         className={cn(
-          'inline-flex min-h-[44px] min-w-[104px] items-center justify-center gap-2 rounded-xl border px-3.5 py-2 font-semibold whitespace-nowrap cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
+          'inline-grid min-h-[44px] min-w-[104px] place-items-center rounded-xl border px-3.5 py-2 font-semibold whitespace-nowrap cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
           compact ? 'text-[13px]' : 'text-[14px]',
           playing
             ? isInterviewer
@@ -249,8 +249,26 @@ export function AudioBar({
               : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
         )}
       >
-        {playing ? <LiveWaveform /> : <Play className="size-4 shrink-0 fill-current" />}
-        <span>{playing ? '停止播放' : btnText}</span>
+        <span
+          aria-hidden={playing}
+          className={cn(
+            'col-start-1 row-start-1 inline-flex items-center gap-2',
+            playing && 'invisible pointer-events-none select-none'
+          )}
+        >
+          <Play className="size-4 shrink-0 fill-current" />
+          <span>{btnText}</span>
+        </span>
+        <span
+          aria-hidden={!playing}
+          className={cn(
+            'col-start-1 row-start-1 inline-flex items-center gap-2',
+            !playing && 'invisible pointer-events-none select-none'
+          )}
+        >
+          <LiveWaveform />
+          <span>停止播放</span>
+        </span>
       </button>
 
       {showLoop && (

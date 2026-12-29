@@ -50,7 +50,7 @@ export const PICTURE_SCENES: Record<
       { key: 'allen', label: '內六角扳手', en: 'Allen key', syl: 'A-len kee', zh: '內六角扳手（六角板手）', tip: '外商最常直接講 Allen key 或 hex key。', audio: 'w02_v01_word', x: 50, y: 27 },
       { key: 'dvm', label: '三用電表', en: 'digital multimeter', syl: 'DI-ji-tul mul-TI-mi-ter', zh: '數位三用電表（DVM）', tip: '量 24V 電源匯流排前先查檔位，量導通前必先斷電確認 0V。', audio: 'w02_v04_word', x: 76, y: 28 },
       { key: 'loto', label: '斷電上鎖', en: 'lockout tagout', syl: 'LOK-owt TAG-owt', zh: '斷電上鎖掛牌（LOTO）', tip: '外商第一安全鐵律！修電路板或開主蓋前必掛個人鎖與牌。', audio: 'w02_v07_word', x: 21, y: 74 },
-      { key: 'esd', label: '防靜電手環', en: 'ESD wrist strap', syl: 'E-S-D rist strap', zh: '防靜電手環（接地）', tip: '拿控制電路板前必戴並確認已接地，且只握板卡邊緣。', audio: 'w02_v08_word', x: 49, y: 74 },
+      { key: 'esd', label: '防靜電手環', en: 'ESD wrist strap', syl: 'E-S-D rist strap', zh: '防靜電手環（接地）', tip: '拿控制電路板前必戴並確認已接地，且只握板卡邊緣。', audio: 'pic_esd_strap', x: 49, y: 74 },
       { key: 'wrench', label: '開口扳手', en: 'wrench', syl: 'RENCH', zh: '扳手（w 不發音！）', tip: '字首 w 不發音，直接唸 RENCH，鎖氣動接頭常常用到。', audio: 'w02_v03_word', x: 78, y: 74 },
     ],
   },
@@ -61,7 +61,7 @@ export const PICTURE_SCENES: Record<
     defaultKey: 'wafer',
     spots: [
       { key: 'lens', label: '光學鏡頭', en: 'lens', syl: 'LENZ', zh: '光學鏡頭', tip: '影像模糊或對焦跑掉，先檢查鏡頭潔淨度、對焦與校正狀態。', audio: 'ex_om_01_w', x: 37, y: 39 },
-      { key: 'prism', label: '3D 稜鏡', en: 'optical prism', syl: 'OP-ti-kul PRI-zum', zh: '光學稜鏡', tip: '3D 量測精密光路核心元件，負責分光與角度導引。', audio: 'w05_v06_word', x: 50, y: 28 },
+      { key: 'prism', label: '3D 稜鏡', en: 'optical prism', syl: 'OP-ti-kul PRI-zum', zh: '光學稜鏡', tip: '3D 量測精密光路核心元件，負責分光與角度導引。', audio: 'pic_optical_prism', x: 50, y: 28 },
       { key: 'light', label: '環形光源', en: 'illumination', syl: 'i-loo-mi-NAY-shun', zh: '光學照明系統', tip: '調整亮度與曝光時間，讓晶圓表面缺陷邊緣對比清晰。', audio: 'w05_v05_word', x: 62, y: 36 },
       { key: 'wafer', label: '晶圓與吸盤', en: 'wafer', syl: 'WAY-fer', zh: '晶圓（置於真空吸盤）', tip: '晶圓由真空吸盤（chuck）吸穩，確保高速掃描不滑動。', audio: 'ex_fab_01_w', x: 50, y: 51 },
       { key: 'valve', label: '氣動電磁閥', en: 'solenoid valve', syl: 'SO-le-noid valv', zh: '氣動電磁閥', tip: 'PLC 訊號正常但機構沒動時，先確認主氣壓與電磁閥響應。', audio: 'w06_v02_word', x: 35, y: 63 },
@@ -75,10 +75,10 @@ export const PICTURE_SCENES: Record<
     defaultKey: 'mute',
     spots: [
       { key: 'mute', label: '開關麥克風', en: 'unmute', syl: 'un-MYOOT', zh: '解除靜音（開麥克風）', tip: 'Teams 視訊必說：Sorry, I was on mute. Can you hear me now?', audio: 'ex_mtg_unmute_w', x: 19, y: 30 },
-      { key: 'screen', label: '分享螢幕', en: 'screen share', syl: 'skreen shair', zh: '分享螢幕畫面', tip: '跨國看 Log 必說：Let me share my screen so we can review the log.', audio: 'ex_mtg_03_w', x: 50, y: 29 },
+      { key: 'screen', label: '分享螢幕', en: 'screen share', syl: 'SKREEN shair', zh: '分享螢幕畫面', tip: '跨國看 Log 必說：Let me share my screen so we can review the log.', audio: 'ex_mtg_03_w', x: 50, y: 29 },
       { key: 'attach', label: '郵件附檔', en: 'attachment', syl: 'a-TACH-ment', zh: '電子郵件附檔', tip: '寄驗收報告開場：Please find attached the acceptance report.', audio: 'ex_off_04_w', x: 80, y: 30 },
       { key: 'agenda', label: '會議議程', en: 'agenda', syl: 'a-JEN-da', zh: '會議議程清單', tip: '開會前先看 agenda，預先抓重點就不怕聽力跟不上。', audio: 'ex_off_01_w', x: 20, y: 74 },
-      { key: 'badge', label: '廠區識別證', en: 'access badge', syl: 'AK-ses baj', zh: '門禁識別證', tip: '進晶圓廠與外商辦公室必帶，遺失或過期須立即通報櫃台。', audio: 'ex_off_11_w', x: 50, y: 74 },
+      { key: 'badge', label: '廠區識別證', en: 'access badge', syl: 'AK-ses baj', zh: '門禁識別證', tip: '進晶圓廠與外商辦公室必帶，遺失或過期須立即通報櫃台。', audio: 'pic_access_badge', x: 50, y: 74 },
       { key: 'receipt', label: '差旅收據', en: 'receipt', syl: 're-SEET', zh: '報帳收據（p 不發音！）', tip: '退房報帳必說：Could I get an itemized receipt for my company?', audio: 'w09_v10_word', x: 80, y: 74 },
     ],
   },
@@ -142,9 +142,9 @@ export function InteractivePictureLab({
                   )}
                   <span
                     className={cn(
-                      'relative flex size-[22px] items-center justify-center rounded-full border-[1.5px] font-mono text-[11px] font-semibold tabular-nums shadow-md transition-transform duration-150',
+                      'relative flex size-[22px] items-center justify-center rounded-full border-[1.5px] font-mono text-[11px] font-semibold tabular-nums shadow-md transition-transform duration-150 motion-reduce:transition-none',
                       isActive
-                        ? 'scale-110 border-[var(--accent-ink)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                        ? 'scale-110 motion-reduce:scale-100 border-[var(--accent-ink)] bg-[var(--accent)] text-[var(--accent-ink)]'
                         : 'border-[#EDF3F8]/90 bg-[#0F1C1E]/85 text-[#EDF3F8]'
                     )}
                   >
@@ -258,9 +258,9 @@ export function FabLineStudioVisual({
                 {active && <span aria-hidden="true" className="pin-ring absolute inset-0 rounded-full bg-[var(--accent)]" />}
                 <span
                   className={cn(
-                    'relative flex size-[22px] items-center justify-center rounded-full border-[1.5px] font-mono text-[11px] font-semibold tabular-nums shadow-md transition-transform duration-150',
+                    'relative flex size-[22px] items-center justify-center rounded-full border-[1.5px] font-mono text-[11px] font-semibold tabular-nums shadow-md transition-transform duration-150 motion-reduce:transition-none',
                     active
-                      ? 'scale-110 border-[var(--accent-ink)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                      ? 'scale-110 motion-reduce:scale-100 border-[var(--accent-ink)] bg-[var(--accent)] text-[var(--accent-ink)]'
                       : 'border-[#EDF3F8]/90 bg-[#0F1C1E]/85 text-[#EDF3F8]'
                   )}
                 >

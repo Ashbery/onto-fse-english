@@ -447,7 +447,7 @@ export default function App() {
         setUpdateReady(true);
         toast.info(`偵測到新版教材 v${fresh.version}`, { id: 'update-check' });
       } else {
-        toast.success(`目前已是最新版 v${data?.manifest.version || '5.2.0'}`, { id: 'update-check' });
+        toast.success(`目前已是最新版 v${data?.manifest.version || '5.2.1'}`, { id: 'update-check' });
       }
     } catch {
       toast.info('目前為離線模式，連線後自動檢查更新', { id: 'update-check' });
@@ -510,8 +510,8 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <Toaster
         position="top-center"
-        offset={64}
-        mobileOffset={64}
+        offset={12}
+        mobileOffset={12}
         duration={1800}
         visibleToasts={2}
         theme={pdata.look === 'night' ? 'dark' : 'light'}
@@ -594,7 +594,7 @@ export default function App() {
           </nav>
 
           <div className="border-t border-[var(--border)] px-4 py-3 font-mono text-[11.5px] text-[var(--ink-3)] tabular-nums">
-            v{data?.manifest.version || '5.2.0'} · 892 段語音
+            v{data?.manifest.version || '5.2.1'} · 895 段語音
           </div>
         </aside>
 

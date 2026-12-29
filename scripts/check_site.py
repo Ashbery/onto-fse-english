@@ -38,7 +38,7 @@ def clip_sentences(aid: str) -> set[str]:
 
 
 manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
-assert manifest.get("version") == "5.2.0", f"unexpected version: {manifest.get('version')}"
+assert manifest.get("version") == "5.2.1", f"unexpected version: {manifest.get('version')}"
 
 # 1. Industry
 ind = json.loads((PUB / manifest["modules"]["industry"]).read_text(encoding="utf-8"))
@@ -187,20 +187,22 @@ for c in fc["cards"]:
 pic_lab_path = SRC / "components" / "visuals" / "InteractivePictureLab.tsx"
 if pic_lab_path.exists():
     pic_lab_txt = pic_lab_path.read_text(encoding="utf-8")
-    for m in re.finditer(r"en:\s*'([^']+)'[^}]*?audio:\s*'([^']+)'", pic_lab_txt):
-        en, aid = m.group(1), m.group(2)
-        need_audio(aid, f"InteractivePictureLab.{en}", check_declared=True)
+    spot_matches = list(
+        re.finditer(
+            r"\{\s*key:\s*'([^']+)'[^}]*?en:\s*'([^']+)'[^}]*?syl:\s*'([^']+)'[^}]*?audio:\s*'([^']+)'",
+            pic_lab_txt,
+        )
+    )
+    assert len(spot_matches) == 18, f"expected 18 Picture Lab hotspots, got {len(spot_matches)}"
+    for m in spot_matches:
+        skey, en, syl, aid = m.group(1), m.group(2), m.group(3), m.group(4)
+        need_audio(aid, f"InteractivePictureLab.{skey}({en})", check_declared=True)
+        if not re.search(r"[A-Z]", syl):
+            errors.append(f"PICTURE LAB MISSING STRESS UPPERCASE: spot={skey!r} ({en}) syl={syl!r}")
         sents = clip_sentences(aid)
         en_clean = generate_audio.spoken_clean(en).lower()
-        en_tokens = en_clean.split()
-        # Accept exact phrase match or core headword/acronym match (e.g., 'optical prism'->'prism', 'ESD wrist strap'->'e s d')
-        ok = (
-            en_clean in sents
-            or (len(en_tokens) > 1 and en_tokens[-1] in sents)
-            or ("e s d" in en_clean and "e s d" in sents)
-        )
-        if not ok:
-            errors.append(f"PICTURE LAB AUDIO MISMATCH: en={en!r} -> {aid}={clip_text.get(aid)!r}")
+        if en_clean not in sents:
+            errors.append(f"PICTURE LAB FULL-PHRASE AUDIO MISMATCH: spot={skey!r} en={en!r} (clean={en_clean!r}) -> {aid}={clip_text.get(aid)!r}")
 
 # 9. Check Roadmap shortTitle CJK length guard (<= 11 chars so 360px phones NEVER wrap awkwardly!)
 rm = json.loads((PUB / manifest["modules"]["roadmap"]).read_text(encoding="utf-8"))

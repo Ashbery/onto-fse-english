@@ -1,11 +1,11 @@
 {
   "schemaVersion": 3,
-  "version": "5.2.0",
+  "version": "5.2.1",
   "updatedAt": "2026-12-29",
   "title": "半導體設備英文手冊",
   "shortTitle": "FSE 英文手冊",
   "subtitle": "發音與音節、記單字方法、常用句型、辦公室與日常英文、12 週課程、練習與看圖認字、72 張閃卡、英文 SOP 6 份與面試 32 題",
-  "releaseNotes": "v5.2.0 更新：修正反義詞與發音對比音檔、移除重複詞彙並補齊重音標記、重平衡 48 題測驗選項與語意品質，並統一術語定義與章節命名。",
+  "releaseNotes": "v5.2.1 更新：補齊看圖認字完整詞組音檔（ESD wrist strap、optical prism、access badge），優化 360px 詞彙配對排版、零位移播放鍵、動畫減弱相容、44px 單字按鍵與抽屜導覽間距。",
   "voices": {
     "teacher_f": {
       "label": "美式女老師",
