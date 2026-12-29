@@ -1,19 +1,47 @@
 {
   "schemaVersion": 3,
-  "version": "5.2.1",
+  "version": "6.0.0",
   "updatedAt": "2026-12-29",
   "title": "半導體設備英文手冊",
   "shortTitle": "FSE 英文手冊",
-  "subtitle": "發音與音節、記單字方法、常用句型、辦公室與日常英文、12 週課程、練習與看圖認字、72 張閃卡、英文 SOP 6 份與面試 32 題",
-  "releaseNotes": "v5.2.1 更新：補齊看圖認字完整詞組音檔（ESD wrist strap、optical prism、access badge），優化 360px 詞彙配對排版、零位移播放鍵、動畫減弱相容、44px 單字按鍵與抽屜導覽間距。",
+  "subtitle": "美式自然拼讀 Lab、KTV 逐字跟讀、3D 看圖認字、72 張滑動閃卡、12 週實戰、英文 SOP 6 份與面試 32 題",
+  "releaseNotes": "v6.0.0 更新：升級為美式 K–5 四模組自然拼讀（Sound Wall 發音牆、Elkonin 推音格、CLOVER 六大音節畫弧與魔法 E、12 個愛心例外字），全面清除 KK 音標與中文諧音，新增 KTV 逐字同步時間軸與 6 位跨口音真人聲線。",
   "voices": {
-    "teacher_f": {
-      "label": "美式女老師",
-      "role": "單字音節、發音、文法例句、辦公室口語與面試示範"
+    "coach_f_us": {
+      "label": "Emma · 美式女教練",
+      "accent": "美式英語",
+      "role": "自然拼讀、單字音節與文法教練",
+      "gender": "female"
     },
-    "interviewer_m": {
-      "label": "美式男主管",
-      "role": "模擬外商主管一面 32 題提問與英文 SOP 追問"
+    "engineer_f_us": {
+      "label": "Maya · 加州女工程師",
+      "accent": "美式西岸",
+      "role": "無塵室日常、現場例句與看圖認字",
+      "gender": "female"
+    },
+    "manager_m_us": {
+      "label": "David · 美式男主管",
+      "accent": "美式英語",
+      "role": "外商主管一面提問與關鍵追問",
+      "gender": "male"
+    },
+    "lead_m_uk": {
+      "label": "Oliver · 英式資深技師",
+      "accent": "英式國際",
+      "role": "跨國會議、郵件溝通與英文 SOP 演練",
+      "gender": "male"
+    },
+    "mentor_f_calm": {
+      "label": "Claire · 沉穩女講師",
+      "accent": "北美中低音",
+      "role": "產業導覽、安全程序與面試完整示範",
+      "gender": "female"
+    },
+    "peer_m_casual": {
+      "label": "Jake · 美式男同事",
+      "accent": "美式日常",
+      "role": "辦公室寒暄、海外出差與輕鬆對答",
+      "gender": "male"
     }
   },
   "modules": {
@@ -25,21 +53,97 @@
     "office": "data/office.json",
     "vocabExtra": "data/vocab_extra.json",
     "weeks": [
-      { "id": "w01", "week": 1, "file": "data/weeks/w01.json", "ready": true },
-      { "id": "w02", "week": 2, "file": "data/weeks/w02.json", "ready": true },
-      { "id": "w03", "week": 3, "file": "data/weeks/w03.json", "ready": true },
-      { "id": "w04", "week": 4, "file": "data/weeks/w04.json", "ready": true },
-      { "id": "w05", "week": 5, "file": "data/weeks/w05.json", "ready": true },
-      { "id": "w06", "week": 6, "file": "data/weeks/w06.json", "ready": true },
-      { "id": "w07", "week": 7, "file": "data/weeks/w07.json", "ready": true },
-      { "id": "w08", "week": 8, "file": "data/weeks/w08.json", "ready": true },
-      { "id": "w09", "week": 9, "file": "data/weeks/w09.json", "ready": true },
-      { "id": "w10", "week": 10, "file": "data/weeks/w10.json", "ready": true },
-      { "id": "w11", "week": 11, "file": "data/weeks/w11.json", "ready": true },
-      { "id": "w12", "week": 12, "file": "data/weeks/w12.json", "ready": true }
+      {
+        "id": "w01",
+        "week": 1,
+        "file": "data/weeks/w01.json",
+        "ready": true
+      },
+      {
+        "id": "w02",
+        "week": 2,
+        "file": "data/weeks/w02.json",
+        "ready": true
+      },
+      {
+        "id": "w03",
+        "week": 3,
+        "file": "data/weeks/w03.json",
+        "ready": true
+      },
+      {
+        "id": "w04",
+        "week": 4,
+        "file": "data/weeks/w04.json",
+        "ready": true
+      },
+      {
+        "id": "w05",
+        "week": 5,
+        "file": "data/weeks/w05.json",
+        "ready": true
+      },
+      {
+        "id": "w06",
+        "week": 6,
+        "file": "data/weeks/w06.json",
+        "ready": true
+      },
+      {
+        "id": "w07",
+        "week": 7,
+        "file": "data/weeks/w07.json",
+        "ready": true
+      },
+      {
+        "id": "w08",
+        "week": 8,
+        "file": "data/weeks/w08.json",
+        "ready": true
+      },
+      {
+        "id": "w09",
+        "week": 9,
+        "file": "data/weeks/w09.json",
+        "ready": true
+      },
+      {
+        "id": "w10",
+        "week": 10,
+        "file": "data/weeks/w10.json",
+        "ready": true
+      },
+      {
+        "id": "w11",
+        "week": 11,
+        "file": "data/weeks/w11.json",
+        "ready": true
+      },
+      {
+        "id": "w12",
+        "week": 12,
+        "file": "data/weeks/w12.json",
+        "ready": true
+      }
     ],
     "interview": "data/interview/all_32_questions.json",
     "sop": "data/sop/all_6_sops.json",
-    "flashcards": "data/flashcards/all_cards.json"
+    "flashcards": "data/flashcards/all_cards.json",
+    "timestamps": "data/timestamps.json"
+  },
+  "voiceMap": {
+    "phonics": "coach_f_us",
+    "grammar": "coach_f_us",
+    "vocabWord": "coach_f_us",
+    "vocabExample": "engineer_f_us",
+    "pictureLab": "engineer_f_us",
+    "interviewQuestion": "manager_m_us",
+    "interviewAnswer": "mentor_f_calm",
+    "sopFollowUpQuestion": "lead_m_uk",
+    "sopFollowUpAnswer": "mentor_f_calm",
+    "industry": "mentor_f_calm",
+    "officeChat": "peer_m_casual",
+    "officeMeeting": "lead_m_uk",
+    "officeTravel": "peer_m_casual"
   }
 }

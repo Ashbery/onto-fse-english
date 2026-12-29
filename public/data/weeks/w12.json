@@ -7,18 +7,226 @@
   "estimatedMinutes": 20,
   "oneLine": "最後一週！把前 11 週的單字、句骨、32 題面試與 6 份 SOP 串成完整實戰節奏，練到聽完男主管提問 3 秒內就能自然開口。",
   "vocab": [
-    { "id": "v01", "en": "rehearse", "syllables": "re-HERS", "mouthTip": "重音在 HERS，意思是「大聲彩排演練」。", "zh": "排練、模擬演練", "analogy": "眼睛看懂不算會講！上陣前一定要計時大聲 rehearse 至少三次。", "exampleEn": "Rehearse your key stories out loud with a sixty-second timer.", "exampleZh": "搭配六十秒計時器，大聲彩排你的代表故事。", "gloss": [{ "en": "out loud", "zh": "大聲唸出來" }], "audioWord": "w12_v01_word", "audioEx": "w12_v01_ex" },
-    { "id": "v02", "en": "confident", "syllables": "KON-fi-dent", "mouthTip": "重音在第一音節 KON，不是追求華麗單字，而是「清楚穩重」。", "zh": "自信的、沉穩的", "analogy": "講慢一點、停頓自然、眼神看鏡頭，看起來就比急著背稿更 confident。", "exampleEn": "Speak at a steady pace so you sound calm and confident.", "exampleZh": "用平穩的語速說話，聽起來就會冷靜又有自信。", "gloss": [{ "en": "steady pace", "zh": "平穩語速" }], "audioWord": "w12_v02_word", "audioEx": "w12_v02_ex" },
-    { "id": "v03", "en": "fluency", "syllables": "FLOO-en-see", "mouthTip": "重音在 FLOO，指講話順暢不卡頓的程度。", "zh": "流利度", "analogy": "工程師英文「準確清楚（clarity）」比「講得飛快（fluency）」更重要！", "exampleEn": "Clear structure matters more than fast fluency in technical interviews.", "exampleZh": "在技術面試裡，結構清楚比講得飛快更重要。", "gloss": [{ "en": "matters more", "zh": "更重要" }], "audioWord": "w12_v03_word", "audioEx": "w12_v03_ex" },
-    { "id": "v04", "en": "accuracy", "syllables": "AK-yoo-ra-see", "mouthTip": "重音在 AK，涵蓋「數據準確」與「陳述精確」。", "zh": "準確度、精確性", "analogy": "與其說十句模糊大話，不如講三句數據與邏輯都精準的短句。", "exampleEn": "Focus on technical accuracy when explaining your results.", "exampleZh": "說明成果時，專注在技術與數據的準確度。", "gloss": [{ "en": "focus on", "zh": "專注於" }], "audioWord": "w12_v04_word", "audioEx": "w12_v04_ex" },
-    { "id": "v05", "en": "concise", "syllables": "kun-SAIS", "mouthTip": "重音在 SAIS，形容「言簡意賅、直中核心」。", "zh": "簡潔扼要的", "analogy": "每一題控制在 30–60 秒內講完核心，把細節留給主管追問。", "exampleEn": "Keep your opening answer concise and structured.", "exampleZh": "讓你的開場回答保持簡潔且有條理。", "gloss": [{ "en": "opening answer", "zh": "開場回答" }], "audioWord": "w12_v05_word", "audioEx": "w12_v05_ex" },
-    { "id": "v06", "en": "follow-up", "syllables": "FO-lo up", "mouthTip": "既指「主管的深入追問」，也指「面試或維修後的後續追蹤」。", "zh": "追問、後續追蹤", "analogy": "主管追問代表他對你的案例有興趣！不是在刁難你。", "exampleEn": "Expect follow-up questions about safety, tools, and verification.", "exampleZh": "預期主管會針對安全、工具與驗證提出追問。", "gloss": [{ "en": "expect", "zh": "預期" }], "audioWord": "w12_v06_word", "audioEx": "w12_v06_ex" },
-    { "id": "v07", "en": "scenario", "syllables": "si-NAIR-ee-o", "mouthTip": "重音在 NAIR，指「情境題、假設現場狀況」。", "zh": "情境、模擬現場狀況", "analogy": "外商超愛考「假設你在客戶端遇到某狀況會怎麼辦？」這類 scenario question。", "exampleEn": "Let me walk through how I handle this site scenario.", "exampleZh": "讓我逐步說明我會如何處理這個現場情境。", "gloss": [{ "en": "walk through", "zh": "逐步走一遍" }], "audioWord": "w12_v07_word", "audioEx": "w12_v07_ex" },
-    { "id": "v08", "en": "summary", "syllables": "SU-ma-ree", "mouthTip": "重音在 SU，講長答案最後補一句 In summary... 立刻加分。", "zh": "總結、重點摘要", "analogy": "幫主管用一句話收尾，避免講到最後不知道怎麼停。", "exampleEn": "In summary, we fixed the root cause and passed customer acceptance.", "exampleZh": "總結來說，我們解決了根因並通過客戶驗收。", "gloss": [{ "en": "in summary", "zh": "總結來說" }], "audioWord": "w12_v08_word", "audioEx": "w12_v08_ex" },
-    { "id": "v09", "en": "clarify", "syllables": "KLAIR-i-fai", "mouthTip": "重音在 KLAIR，確認題意或釐清誤會的禮貌高級詞。", "zh": "釐清、確認清楚", "analogy": "不確定主管想問硬體還是流程？花兩秒 clarify 就能答在點子上。", "exampleEn": "May I clarify whether you are asking about the hardware or the process?", "exampleZh": "我可以先確認一下，您想問的是硬體端還是流程端嗎？", "gloss": [{ "en": "whether", "zh": "是否" }], "audioWord": "w12_v09_word", "audioEx": "w12_v09_ex" },
-    { "id": "v10", "en": "compensation", "syllables": "kom-pen-SAY-shun", "mouthTip": "重音在 SAY，外商談薪資福利套件的正式用語。", "zh": "薪資待遇、薪酬套件", "analogy": "HR 面談時除了月薪（base salary），也會談獎金、津貼與差旅補助。", "exampleEn": "I am open to discussing a fair compensation package based on the role.", "exampleZh": "我樂意依職位內容討論合理的薪酬待遇。", "gloss": [{ "en": "open to", "zh": "樂意／開放討論" }], "audioWord": "w12_v10_word", "audioEx": "w12_v10_ex" },
-    { "id": "v11", "en": "contract", "syllables": "KON-trakt", "mouthTip": "名詞重音在 KON，區分約聘（contract）與正職（permanent／full-time）。", "zh": "合約、約聘", "analogy": "若應徵外商約聘／擴產 Ramp 職位，可大方詢問轉正機制與合約期程。", "exampleEn": "Could you share more about the contract structure and potential growth?", "exampleZh": "請問可以分享更多關於合約型態與後續發展空間嗎？", "gloss": [{ "en": "potential growth", "zh": "潛在發展" }], "audioWord": "w12_v11_word", "audioEx": "w12_v11_ex" },
-    { "id": "v12", "en": "onboarding", "syllables": "ON-bor-ding", "mouthTip": "on + boarding，入職前幾週的訓練、領裝備與上手流程。", "zh": "入職培訓、報到引導", "analogy": "展現你已經把自己當成準備好融入團隊的一員。", "exampleEn": "I look forward to learning the onboarding process and next steps.", "exampleZh": "我很期待了解入職培訓流程與後續安排。", "gloss": [{ "en": "look forward to", "zh": "期待" }, { "en": "next steps", "zh": "後續步驟" }], "audioWord": "w12_v12_word", "audioEx": "w12_v12_ex" }
+    {
+      "id": "v01",
+      "en": "rehearse",
+      "syllables": "re · HEARSE",
+      "mouthTip": "重音在第二拍 R 控音節 HEARSE（ear 合發捲舌 er，字尾 e 靜音），意思是「大聲彩排演練」。",
+      "zh": "排練、模擬演練",
+      "analogy": "眼睛看懂不算會講！上陣前一定要計時大聲 rehearse 至少三次。",
+      "exampleEn": "Rehearse your key stories out loud with a sixty-second timer.",
+      "exampleZh": "搭配六十秒計時器，大聲彩排你的代表故事。",
+      "gloss": [
+        {
+          "en": "out loud",
+          "zh": "大聲唸出來"
+        }
+      ],
+      "audioWord": "w12_v01_word",
+      "audioEx": "w12_v01_ex"
+    },
+    {
+      "id": "v02",
+      "en": "confident",
+      "syllables": "CON · fi · dent",
+      "mouthTip": "重音在第一拍閉音節 CON（短 o），不是追求華麗單字，而是「清楚穩重」。",
+      "zh": "自信的、沉穩的",
+      "analogy": "講慢一點、停頓自然、眼神看鏡頭，看起來就比急著背稿更 confident。",
+      "exampleEn": "Speak at a steady pace so you sound calm and confident.",
+      "exampleZh": "用平穩的語速說話，聽起來就會冷靜又有自信。",
+      "gloss": [
+        {
+          "en": "steady pace",
+          "zh": "平穩語速"
+        }
+      ],
+      "audioWord": "w12_v02_word",
+      "audioEx": "w12_v02_ex"
+    },
+    {
+      "id": "v03",
+      "en": "fluency",
+      "syllables": "FLU · en · cy",
+      "mouthTip": "重音在第一拍開音節 FLU（長 u），指講話順暢不卡頓的程度。",
+      "zh": "流利度",
+      "analogy": "工程師英文「準確清楚（clarity）」比「講得飛快（fluency）」更重要！",
+      "exampleEn": "Clear structure matters more than fast fluency in technical interviews.",
+      "exampleZh": "在技術面試裡，結構清楚比講得飛快更重要。",
+      "gloss": [
+        {
+          "en": "matters more",
+          "zh": "更重要"
+        }
+      ],
+      "audioWord": "w12_v03_word",
+      "audioEx": "w12_v03_ex"
+    },
+    {
+      "id": "v04",
+      "en": "accuracy",
+      "syllables": "AC · cu · ra · cy",
+      "mouthTip": "重音在第一拍閉音節 AC（短 a），涵蓋「數據準確」與「陳述精確」。",
+      "zh": "準確度、精確性",
+      "analogy": "與其說十句模糊大話，不如講三句數據與邏輯都精準的短句。",
+      "exampleEn": "Focus on technical accuracy when explaining your results.",
+      "exampleZh": "說明成果時，專注在技術與數據的準確度。",
+      "gloss": [
+        {
+          "en": "focus on",
+          "zh": "專注於"
+        }
+      ],
+      "audioWord": "w12_v04_word",
+      "audioEx": "w12_v04_ex"
+    },
+    {
+      "id": "v05",
+      "en": "concise",
+      "syllables": "con · CISE",
+      "mouthTip": "重音在第二拍魔法 E 音節 CISE（長 i，字尾 e 靜音），形容「言簡意賅、直中核心」。",
+      "zh": "簡潔扼要的",
+      "analogy": "每一題控制在 30–60 秒內講完核心，把細節留給主管追問。",
+      "exampleEn": "Keep your opening answer concise and structured.",
+      "exampleZh": "讓你的開場回答保持簡潔且有條理。",
+      "gloss": [
+        {
+          "en": "opening answer",
+          "zh": "開場回答"
+        }
+      ],
+      "audioWord": "w12_v05_word",
+      "audioEx": "w12_v05_ex"
+    },
+    {
+      "id": "v06",
+      "en": "follow-up",
+      "syllables": "FOL · low-up",
+      "mouthTip": "既指「主管的深入追問」，也指「面試或維修後的後續追蹤」。",
+      "zh": "追問、後續追蹤",
+      "analogy": "主管追問代表他對你的案例有興趣！不是在刁難你。",
+      "exampleEn": "Expect follow-up questions about safety, tools, and verification.",
+      "exampleZh": "預期主管會針對安全、工具與驗證提出追問。",
+      "gloss": [
+        {
+          "en": "expect",
+          "zh": "預期"
+        }
+      ],
+      "audioWord": "w12_v06_word",
+      "audioEx": "w12_v06_ex"
+    },
+    {
+      "id": "v07",
+      "en": "scenario",
+      "syllables": "sce · NAR · i · o",
+      "mouthTip": "開頭 sc 遇 e 唸 s，重音在第二拍 NAR（a 接 r 唸短 e），指「情境題、假設現場狀況」。",
+      "zh": "情境、模擬現場狀況",
+      "analogy": "外商超愛考「假設你在客戶端遇到某狀況會怎麼辦？」這類 scenario question。",
+      "exampleEn": "Let me walk through how I handle this site scenario.",
+      "exampleZh": "讓我逐步說明我會如何處理這個現場情境。",
+      "gloss": [
+        {
+          "en": "walk through",
+          "zh": "逐步走一遍"
+        }
+      ],
+      "audioWord": "w12_v07_word",
+      "audioEx": "w12_v07_ex"
+    },
+    {
+      "id": "v08",
+      "en": "summary",
+      "syllables": "SUM · ma · ry",
+      "mouthTip": "重音在第一拍閉音節 SUM（短 u），講長答案最後補一句 In summary... 立刻加分。",
+      "zh": "總結、重點摘要",
+      "analogy": "幫主管用一句話收尾，避免講到最後不知道怎麼停。",
+      "exampleEn": "In summary, we fixed the root cause and passed customer acceptance.",
+      "exampleZh": "總結來說，我們解決了根因並通過客戶驗收。",
+      "gloss": [
+        {
+          "en": "in summary",
+          "zh": "總結來說"
+        }
+      ],
+      "audioWord": "w12_v08_word",
+      "audioEx": "w12_v08_ex"
+    },
+    {
+      "id": "v09",
+      "en": "clarify",
+      "syllables": "CLAR · i · fy",
+      "mouthTip": "重音在第一拍 CLAR，字尾開音節 y 唸長 i，確認題意或釐清誤會的禮貌高級詞。",
+      "zh": "釐清、確認清楚",
+      "analogy": "不確定主管想問硬體還是流程？花兩秒 clarify 就能答在點子上。",
+      "exampleEn": "May I clarify whether you are asking about the hardware or the process?",
+      "exampleZh": "我可以先確認一下，您想問的是硬體端還是流程端嗎？",
+      "gloss": [
+        {
+          "en": "whether",
+          "zh": "是否"
+        }
+      ],
+      "audioWord": "w12_v09_word",
+      "audioEx": "w12_v09_ex"
+    },
+    {
+      "id": "v10",
+      "en": "compensation",
+      "syllables": "com · pen · SA · tion",
+      "mouthTip": "黃金字尾 -tion 定重音在前面開音節 SA（長 a），外商談薪資福利套件的正式用語。",
+      "zh": "薪資待遇、薪酬套件",
+      "analogy": "HR 面談時除了月薪（base salary），也會談獎金、津貼與差旅補助。",
+      "exampleEn": "I am open to discussing a fair compensation package based on the role.",
+      "exampleZh": "我樂意依職位內容討論合理的薪酬待遇。",
+      "gloss": [
+        {
+          "en": "open to",
+          "zh": "樂意／開放討論"
+        }
+      ],
+      "audioWord": "w12_v10_word",
+      "audioEx": "w12_v10_ex"
+    },
+    {
+      "id": "v11",
+      "en": "contract",
+      "syllables": "CON · tract",
+      "mouthTip": "名詞重音在第一拍閉音節 CON（短 o），區分約聘（contract）與正職（permanent／full-time）。",
+      "zh": "合約、約聘",
+      "analogy": "若應徵外商約聘／擴產 Ramp 職位，可大方詢問轉正機制與合約期程。",
+      "exampleEn": "Could you share more about the contract structure and potential growth?",
+      "exampleZh": "請問可以分享更多關於合約型態與後續發展空間嗎？",
+      "gloss": [
+        {
+          "en": "potential growth",
+          "zh": "潛在發展"
+        }
+      ],
+      "audioWord": "w12_v11_word",
+      "audioEx": "w12_v11_ex"
+    },
+    {
+      "id": "v12",
+      "en": "onboarding",
+      "syllables": "ON · board · ing",
+      "mouthTip": "on + boarding，入職前幾週的訓練、領裝備與上手流程。",
+      "zh": "入職培訓、報到引導",
+      "analogy": "展現你已經把自己當成準備好融入團隊的一員。",
+      "exampleEn": "I look forward to learning the onboarding process and next steps.",
+      "exampleZh": "我很期待了解入職培訓流程與後續安排。",
+      "gloss": [
+        {
+          "en": "look forward to",
+          "zh": "期待"
+        },
+        {
+          "en": "next steps",
+          "zh": "後續步驟"
+        }
+      ],
+      "audioWord": "w12_v12_word",
+      "audioEx": "w12_v12_ex"
+    }
   ],
   "frames": [
     {
@@ -27,7 +235,11 @@
       "zh": "簡而言之：問題是 [問題]，我做了 [關鍵處置]，結果是 [驗證結果]。",
       "whyItWorks": "三格萬用收尾骨！面試中任何技術故事卡住時，立刻拉回這三格就能穩穩過關。",
       "examples": [
-        { "en": "To keep it concise: the issue was unstable 3D thickness inspection, I isolated low optical contrast with R&D, and the result was over 99.7 percent yield.", "zh": "簡而言之：問題是 3D 厚度檢測不穩，我和研發隔離出光學對比不足，最後良率達到 99.7% 以上。", "audioId": "w12_f01_e1" }
+        {
+          "en": "To keep it concise: the issue was unstable 3D thickness inspection, I isolated low optical contrast with R&D, and the result was over 99.7 percent yield.",
+          "zh": "簡而言之：問題是 3D 厚度檢測不穩，我和研發隔離出光學對比不足，最後良率達到 99.7% 以上。",
+          "audioId": "w12_f01_e1"
+        }
       ]
     },
     {
@@ -36,24 +248,64 @@
       "zh": "總結來說，我具備 [核心能力 1] 和 [核心能力 2]，並已準備好為團隊貢獻。",
       "whyItWorks": "最後一題「為什麼要錄取你」的自信簡潔總結句。",
       "examples": [
-        { "en": "In summary, I bring hands-on installation experience and disciplined troubleshooting, and I am ready to contribute to the team.", "zh": "總結來說，我具備實戰裝機經驗與有紀律的排錯能力，並準備好為團隊做出貢獻。", "audioId": "w12_f02_e1" }
+        {
+          "en": "In summary, I bring hands-on installation experience and disciplined troubleshooting, and I am ready to contribute to the team.",
+          "zh": "總結來說，我具備實戰裝機經驗與有紀律的排錯能力，並準備好為團隊做出貢獻。",
+          "audioId": "w12_f02_e1"
+        }
       ]
     }
   ],
   "spoken": [
-    { "id": "s01", "situation": "線上面試前 10 秒確認影音設備", "en": "Hello, can you hear me clearly and see my video okay?", "syllables": "he-LO, kan yoo heer mee KLEER-lee and see mai VI-dee-o o-KAY?", "zh": "您好，請問您聽得清楚我的聲音、看得到我的畫面嗎？", "tip": "開場第一句大方確認音畫，瞬間打破緊張僵局。", "audioId": "w12_s01" },
-    { "id": "s02", "situation": "詢問面試後續時程", "en": "Could you let me know the expected timeline for the next round?", "syllables": "kud yoo let mee no the ik-SPEK-tid TAIM-lain for the nekst rownd?", "zh": "請問可以讓我知道下一輪面試的預計時程嗎？", "tip": "自然問出後續進度，展現積極度。", "audioId": "w12_s02" },
-    { "id": "s03", "situation": "面對難題冷靜爭取思考時間並接續作答", "en": "That is a good question. Let me organize my thoughts in two short points.", "syllables": "that iz a gud KWES-chun. let mee OR-ga-naiz mai thots in too short points.", "zh": "這是個很好的問題，讓我整理一下用兩個簡短重點來回答。", "tip": "給自己 3 秒喘息思考，同時展現邏輯結構力！", "audioId": "w12_s03" }
+    {
+      "id": "s01",
+      "situation": "線上面試前 10 秒確認影音設備",
+      "en": "Hello, can you hear me clearly and see my video okay?",
+      "syllables": "Hel · LO, can you hear me CLEAR · ly and see my VID · e · o o · KAY?",
+      "zh": "您好，請問您聽得清楚我的聲音、看得到我的畫面嗎？",
+      "tip": "開場第一句大方確認音畫，瞬間打破緊張僵局。",
+      "audioId": "w12_s01"
+    },
+    {
+      "id": "s02",
+      "situation": "詢問面試後續時程",
+      "en": "Could you let me know the expected timeline for the next round?",
+      "syllables": "Could you let me know the ex · PEC · ted TIME · line for the next round?",
+      "zh": "請問可以讓我知道下一輪面試的預計時程嗎？",
+      "tip": "自然問出後續進度，展現積極度。",
+      "audioId": "w12_s02"
+    },
+    {
+      "id": "s03",
+      "situation": "面對難題冷靜爭取思考時間並接續作答",
+      "en": "That is a good question. Let me organize my thoughts in two short points.",
+      "syllables": "That is a good QUES · tion. Let me OR · ga · nize my thoughts in two short points.",
+      "zh": "這是個很好的問題，讓我整理一下用兩個簡短重點來回答。",
+      "tip": "給自己 3 秒喘息思考，同時展現邏輯結構力！",
+      "audioId": "w12_s03"
+    }
   ],
   "quickCheck": [
     {
       "id": "q01",
       "prompt": "距離外商面試剩 1 週時，哪種練習方式最能把實力轉化為臨場表現？",
       "options": [
-        { "text": "在通勤或睡前只用眼睛默讀中文字幕，不刻意出聲練習", "explain": "沒開過口，真正在鏡頭前面一定會舌頭打結。" },
-        { "text": "切到盲測模式，聽提問計時 60 秒開口講再對照", "explain": "滿分！主動提取＋出聲演練（Active Recall）效果遠勝默看十遍文字。" },
-        { "text": "考前幾天臨時去背 500 個沒見過的冷門英文專業生字", "explain": "考前應把核心 144 詞與 32 題骨架講順，而不是塞新負擔。" },
-        { "text": "把 32 題英文完整長稿印出來或貼在螢幕上低頭照唸", "explain": "面試官一眼就看得出來你在照唸，反而大扣分！只放 3–5 個提示關鍵字即可。" }
+        {
+          "text": "在通勤或睡前只用眼睛默讀中文字幕，不刻意出聲練習",
+          "explain": "沒開過口，真正在鏡頭前面一定會舌頭打結。"
+        },
+        {
+          "text": "切到盲測模式，聽提問計時 60 秒開口講再對照",
+          "explain": "滿分！主動提取＋出聲演練（Active Recall）效果遠勝默看十遍文字。"
+        },
+        {
+          "text": "考前幾天臨時去背 500 個沒見過的冷門英文專業生字",
+          "explain": "考前應把核心 144 詞與 32 題骨架講順，而不是塞新負擔。"
+        },
+        {
+          "text": "把 32 題英文完整長稿印出來或貼在螢幕上低頭照唸",
+          "explain": "面試官一眼就看得出來你在照唸，反而大扣分！只放 3–5 個提示關鍵字即可。"
+        }
       ],
       "correct": 1,
       "topicTag": "考前實戰演練"
@@ -62,10 +314,22 @@
       "id": "q02",
       "prompt": "線上面試中如果突然腦袋空白忘記某個英文單字，最好怎麼救場？",
       "options": [
-        { "text": "愣在鏡頭前完全沉默 30 秒，直到主管主動開口提示或跳題", "explain": "冷場太久容易讓氣氛尷尬，先講一句緩衝句就能穩住節奏。" },
-        { "text": "立刻道歉說自己英文不夠好，請面試官直接結束這一段問答", "explain": "千萬別自己先放棄！" },
-        { "text": "停頓兩秒深呼吸，改用簡單字換句話說並講完核心邏輯", "explain": "滿分！工程面試看重的是你能不能把事情講清楚，換簡單詞完全不扣分。" },
-        { "text": "隨便講一個聽起來相似的數字或專有名詞先蒙混過關再說", "explain": "寧可講簡單誠實的句子，絕不編造事實。" }
+        {
+          "text": "愣在鏡頭前完全沉默 30 秒，直到主管主動開口提示或跳題",
+          "explain": "冷場太久容易讓氣氛尷尬，先講一句緩衝句就能穩住節奏。"
+        },
+        {
+          "text": "立刻道歉說自己英文不夠好，請面試官直接結束這一段問答",
+          "explain": "千萬別自己先放棄！"
+        },
+        {
+          "text": "停頓兩秒深呼吸，改用簡單字換句話說並講完核心邏輯",
+          "explain": "滿分！工程面試看重的是你能不能把事情講清楚，換簡單詞完全不扣分。"
+        },
+        {
+          "text": "隨便講一個聽起來相似的數字或專有名詞先蒙混過關再說",
+          "explain": "寧可講簡單誠實的句子，絕不編造事實。"
+        }
       ],
       "correct": 2,
       "topicTag": "臨場穩住節奏"
@@ -74,10 +338,22 @@
       "id": "q03",
       "prompt": "在技術面試裡，以下哪一項比「講英文像母語者一樣快」更重要？",
       "options": [
-        { "text": "清楚的步驟結構、正確工程邏輯、誠實數據與安全紀律", "explain": "完全正確！放慢語速講清楚，外商技術主管反而更容易聽懂也更信任你。" },
-        { "text": "在自我介紹與回答中多背誦幾個艱深的商業與文學成語", "explain": "工程現場不需要華麗修辭，短句準確才是王道。" },
-        { "text": "不管面試官問什麼技術問題，都把準備好的自介重唸一遍", "explain": "答非所問是最常見扣分原因，沒聽懂就先 clarify。" },
-        { "text": "全程語速極快地連續輸出，不留任何空檔給主管插話追問", "explain": "語速平穩留停頓才是雙向專業對談。" }
+        {
+          "text": "清楚的步驟結構、正確工程邏輯、誠實數據與安全紀律",
+          "explain": "完全正確！放慢語速講清楚，外商技術主管反而更容易聽懂也更信任你。"
+        },
+        {
+          "text": "在自我介紹與回答中多背誦幾個艱深的商業與文學成語",
+          "explain": "工程現場不需要華麗修辭，短句準確才是王道。"
+        },
+        {
+          "text": "不管面試官問什麼技術問題，都把準備好的自介重唸一遍",
+          "explain": "答非所問是最常見扣分原因，沒聽懂就先 clarify。"
+        },
+        {
+          "text": "全程語速極快地連續輸出，不留任何空檔給主管插話追問",
+          "explain": "語速平穩留停頓才是雙向專業對談。"
+        }
       ],
       "correct": 0,
       "topicTag": "外商評分核心"
@@ -86,10 +362,22 @@
       "id": "q04",
       "prompt": "線上面試開始前 15 分鐘，必做的 3 件事檢核是？",
       "options": [
-        { "text": "先點開手機遊戲放鬆心情，同時把面試連結留到最後兩分鐘才開啟", "explain": "背景雜音與手忙腳亂會嚴重破壞第一印象。" },
-        { "text": "到外面熱鬧的咖啡廳找座位，不戴耳機直接連接公共免費無線網路", "explain": "找安靜光線充足的室內、穩定網路與清晰收音是基本盤。" },
-        { "text": "把整份 32 題長篇逐字稿印出來鋪在桌上，面試時邊低頭看稿邊唸", "explain": "只放關鍵字小卡（數字、步驟詞），眼神看鏡頭才自然。" },
-        { "text": "測試麥克風與鏡頭光線、關通知調平視、備關鍵字卡與水", "explain": "滿分上陣檢核！準備妥當就能專心把 12 週累積的實力發揮出來。" }
+        {
+          "text": "先點開手機遊戲放鬆心情，同時把面試連結留到最後兩分鐘才開啟",
+          "explain": "背景雜音與手忙腳亂會嚴重破壞第一印象。"
+        },
+        {
+          "text": "到外面熱鬧的咖啡廳找座位，不戴耳機直接連接公共免費無線網路",
+          "explain": "找安靜光線充足的室內、穩定網路與清晰收音是基本盤。"
+        },
+        {
+          "text": "把整份 32 題長篇逐字稿印出來鋪在桌上，面試時邊低頭看稿邊唸",
+          "explain": "只放關鍵字小卡（數字、步驟詞），眼神看鏡頭才自然。"
+        },
+        {
+          "text": "測試麥克風與鏡頭光線、關通知調平視、備關鍵字卡與水",
+          "explain": "滿分上陣檢核！準備妥當就能專心把 12 週累積的實力發揮出來。"
+        }
       ],
       "correct": 3,
       "topicTag": "上陣前檢核"

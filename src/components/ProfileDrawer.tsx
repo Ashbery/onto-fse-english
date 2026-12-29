@@ -3,6 +3,7 @@ import { Drawer } from 'vaul';
 import { Check, MonitorSmartphone, Moon, Plus, RefreshCw, Sun, BookOpen, UserCheck, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { CompassIcon } from '@/components/icons/AnimatedIcons';
 import { Button, Badge } from '@/components/ui/primitives';
 import type { LookId, ProfileStore } from '@/lib/types';
 
@@ -14,6 +15,7 @@ export function ProfileDrawer({
   version,
   updatedAt,
   onCheckUpdate,
+  onReplayTour,
   onSelectProfile,
   onAddProfile,
   onRenameProfile,
@@ -26,6 +28,7 @@ export function ProfileDrawer({
   version?: string;
   updatedAt?: string;
   onCheckUpdate?: () => void;
+  onReplayTour?: () => void;
   onSelectProfile: (id: string) => void;
   onAddProfile: (name: string) => void;
   onRenameProfile: (id: string, name: string) => void;
@@ -40,9 +43,9 @@ export function ProfileDrawer({
   }, [active.id, active.name]);
 
   const looks: { id: LookId; name: string; desc: string; icon: React.ReactNode; swatch: string; ink: string }[] = [
-    { id: 'field', name: '淺白', desc: '標準淺色', icon: <Sun className="size-4" />, swatch: '#0D7377', ink: '#FFFFFF' },
-    { id: 'paper', name: '米紙', desc: '暖色低反光', icon: <BookOpen className="size-4" />, swatch: '#B85D14', ink: '#FFFFFF' },
-    { id: 'night', name: '深色', desc: '夜間閱讀', icon: <Moon className="size-4" />, swatch: '#2DD4BF', ink: '#071919' },
+    { id: 'field', name: '淺白', desc: 'Cleanroom 淺白', icon: <Sun className="size-4" />, swatch: '#0D7377', ink: '#FFFFFF' },
+    { id: 'paper', name: '米紙', desc: 'Editorial 米紙', icon: <BookOpen className="size-4" />, swatch: '#B85D14', ink: '#FFFFFF' },
+    { id: 'night', name: '深色', desc: 'Nightshift 深色', icon: <Moon className="size-4" />, swatch: '#2DD4BF', ink: '#071919' },
   ];
 
   const handleRenameSubmit = (e: React.FormEvent) => {
@@ -71,7 +74,7 @@ export function ProfileDrawer({
               returnFocusRef.current.focus();
             }
           }}
-          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[82dvh] w-full max-w-[520px] flex-col rounded-t-3xl border border-b-0 border-[var(--border)] bg-[var(--surface)] pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] shadow-2xl focus:outline-none"
+          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[76dvh] w-full max-w-[520px] flex-col rounded-t-3xl border border-b-0 border-[var(--border)] bg-[var(--surface)] pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] shadow-2xl focus:outline-none"
         >
           <div className="mx-auto mt-3 mb-1 h-1.5 w-11 shrink-0 rounded-full bg-[var(--border)]" />
 
@@ -226,6 +229,24 @@ export function ProfileDrawer({
               </div>
             </form>
 
+            {/* Replay Onboarding Tour */}
+            {onReplayTour && (
+              <div data-vaul-no-drag>
+                <Button
+                  type="button"
+                  variant="soft"
+                  className="w-full justify-start"
+                  onClick={() => {
+                    onOpenChange(false);
+                    onReplayTour();
+                  }}
+                >
+                  <CompassIcon size={18} active={false} />
+                  <span>重播新手導覽（3 步快速認識功能）</span>
+                </Button>
+              </div>
+            )}
+
             {/* Version & Check Update */}
             {onCheckUpdate && (
               <div
@@ -234,7 +255,7 @@ export function ProfileDrawer({
               >
                 <div>
                   <div className="text-[13.5px] font-semibold text-[var(--ink)]">
-                    教材版本 <span className="font-mono text-[var(--accent)] tabular-nums">v{version || '5.2.1'}</span>
+                    教材版本 <span className="font-mono text-[var(--accent)] tabular-nums">v{version || '6.0.0'}</span>
                   </div>
                   {updatedAt && <div className="text-[12px] text-[var(--ink-2)]">更新：{updatedAt}</div>}
                 </div>

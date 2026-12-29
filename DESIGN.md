@@ -1,15 +1,23 @@
-# Design System & Open-Source Stack — FSE 英文實戰手冊 v5.2.1
+# FabVoice Studio v6.0 — Design System & Architecture
 
-## 1. Open-Source UI, Motion & Illustration Stack
-- **Framework**: React 19 + TypeScript + Vite 6 + Tailwind CSS v4 (compiled cleanly to static `dist/` for GitHub Pages)
-- **UI Primitives & Tokens**: Radix UI (`@radix-ui/react-progress`), CVA + Tailwind CSS semantic tokens
-- **Physics & Native Components**:
-  - **Motion** (`motiondivision/motion`): spring `layoutId` sliding tab indicators, `layoutId` flying-tile sentence builder, 3D `rotateY(180deg)` perspective flashcard flip, horizontal shake feedback, `<MotionConfig reducedMotion="user">`
-  - **Vaul** (`emilkowalski/vaul`): native iOS drag-to-dismiss spring bottom sheet drawer
-  - **Sonner** (`emilkowalski/sonner`): silky stacked toast notifications
-  - **Lucide React** (`lucide-icons/lucide`): 100% designer-crafted vector icons
-  - **Canvas Confetti** (`catdad/canvas-confetti`): celebration bursts on mastery
-- **Studio-Grade 3D Illustrations**: 4 custom zero-text studio 3D WebP illustrations (`pic_tools.webp`, `pic_machine.webp`, `pic_office.webp`, `pic_fab.webp`) with interactive pulsing Motion hotspot pins overlaid on real object coordinates.
+## 1. Cleanroom Precision × Tactile Literacy Studio Aesthetic
+- **Themes**: 3 WCAG AA validated themes (`field` cleanroom mint, `paper` technical cream, `night` fab obsidian).
+- **Typography**: Plus Jakarta Sans for UI headers, IBM Plex Sans for body text, IBM Plex Mono for code/technical identifiers. Zero KK/IPA phonetic symbols and zero Chinese katakana transliterations.
 
-## 2. Motion & Mobile-Native Rules Enforced
-- Grounded in modern design principles: strict typography hierarchy, CJK font stack, responsive layouts, and proper contrast ratios across all components.
+## 2. CLOVER 6-Color Syllable Type Semantic Palette & Heart Words
+- Closed, Le-Consonant, Open, Vowel-Team, E-Magic, R-Controlled syllable types rendered with distinct semantic color tokens. Crimson badges for high-frequency irregular Heart Words.
+
+## 3. American K–5 Natural Phonics 4-Module Studio
+- **Sound Wall**: 5 phonetic families with mouth and airflow SVG articulation guides.
+- **Elkonin Sound Boxes**: Interactive phoneme segmentation with continuous blending.
+- **CLOVER Syllable Scooping**: Syllable division rules and Magic-E jump arcs.
+- **12 Heart Words**: Irregular sight word spelling mastery.
+
+## 4. Real-Time KTV Synced Karaoke Player
+- Built with `faster-whisper-small` `timestamps.json` alignment, `requestAnimationFrame` `--ktv-p` dual-layer clip sweep, tap-to-seek, A-B phrase loop, and 6-speaker persona voice badges.
+
+## 5. 12 Studio 3D WebP Illustrations & 5-Scene / 30-Hotspot Picture Lab
+- Includes `pic_tools.webp`, `pic_machine.webp`, `pic_office.webp`, `pic_fab.webp`, `hero_fse_studio.webp`, `scene_cleanroom_gowning.webp`, `scene_metrology_optics.webp`, `scene_business_travel.webp`, `phase_1_icebreaker.webp`, `phase_2_field_ops.webp`, `phase_3_troubleshoot.webp`, `phase_4_interview_sop.webp`. 30 interactive hotspots across immersive fab scenes.
+
+## 6. Motion Foundations (`motion/react`)
+- Strict adherence to `motionTokens` and `springs`, wrapped with `useSafeMotion` and `useVisibilityPause`. `SwipeFlashcardDeck` implements robust 1:1 gesture physics.

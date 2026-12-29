@@ -1,16 +1,98 @@
 {
+  "coach_f_us": {
+    "persona": "Emma · Warm American Woman Coach",
+    "wav": "H:\\Projects\\onto-fse-english\\scripts\\anchors\\coach_f_us_48k.wav",
+    "transcript": "Hey there! Welcome back. Today, we are going to walk through a few everyday phrases you will hear in a semiconductor fab. Just relax, listen to the rhythm, and follow along at your own pace.",
+    "seed": 261404,
+    "duration_s": 12.29,
+    "peak": 0.812,
+    "utmos_mean": 3.275,
+    "asr_pass_100pct": true,
+    "asr_accuracy_pct": 100.0,
+    "asr_transcript": "Hey there! Welcome back! Today we are going to walk through a few everyday phrases you will hear in a semiconductor fab. Just relax, listen to the rhythm, and follow along at your own pace."
+  },
+  "manager_m_us": {
+    "persona": "David · Warm American Male Hiring Manager",
+    "wav": "H:\\Projects\\onto-fse-english\\scripts\\anchors\\manager_m_us_48k.wav",
+    "transcript": "Good afternoon, thanks for making time to chat with me today. I would love to hear about your hands-on experience installing and troubleshooting semiconductor tools in the field.",
+    "seed": 262202,
+    "duration_s": 8.99,
+    "peak": 0.822,
+    "utmos_mean": 3.4887,
+    "asr_pass_100pct": false,
+    "asr_accuracy_pct": 96.55,
+    "asr_transcript": "Good afternoon and thanks for making time to chat with me today. I would love to hear about your hands-on experience, installing and troubleshooting semiconductor tools in the field."
+  },
+  "engineer_f_us": {
+    "persona": "Maya · Bright West-Coast Young American Woman FSE",
+    "wav": "H:\\Projects\\onto-fse-english\\scripts\\anchors\\engineer_f_us_48k.wav",
+    "transcript": "Hey, quick update from bay four. I just finished checking the vacuum line and calibrating the optical sensor, so the tool is ready for the morning run.",
+    "seed": 271101,
+    "duration_s": 7.67,
+    "peak": 0.887,
+    "utmos_mean": 3.2551,
+    "asr_pass_100pct": true,
+    "asr_accuracy_pct": 100.0,
+    "asr_transcript": "Hey, quick update from Bay 4. I just finished checking the vacuum line and calibrating the optical sensor, so the tool is ready for the morning run."
+  },
+  "lead_m_uk": {
+    "persona": "Oliver · Clear Articulated British International Senior FSE",
+    "wav": "H:\\Projects\\onto-fse-english\\scripts\\anchors\\lead_m_uk_48k.wav",
+    "transcript": "Good morning everyone. Let us review the maintenance schedule for the metrology bay and confirm our spare parts before the customer meeting starts.",
+    "seed": 272101,
+    "duration_s": 6.4,
+    "peak": 0.792,
+    "utmos_mean": 3.0121,
+    "asr_pass_100pct": true,
+    "asr_accuracy_pct": 100.0,
+    "asr_transcript": "Good morning everyone, let us review the maintenance schedule for the Metrology Bay and confirm our spare parts before the customer meeting starts."
+  },
+  "mentor_f_calm": {
+    "persona": "Claire · Calm Mature North American Woman Senior Technical Trainer",
+    "wav": "H:\\Projects\\onto-fse-english\\scripts\\anchors\\mentor_f_calm_48k.wav",
+    "transcript": "Before opening any high voltage cabinet, take a steady breath, follow the lockout tagout checklist step by step, and verify zero volts with your meter.",
+    "seed": 273303,
+    "duration_s": 9.97,
+    "peak": 0.742,
+    "utmos_mean": 3.3106,
+    "asr_pass_100pct": true,
+    "asr_accuracy_pct": 100.0,
+    "asr_transcript": "Before opening any high voltage cabinet, take a steady breath, follow the lockout tagout checklist step by step, and verify 0 volts with your meter."
+  },
+  "peer_m_casual": {
+    "persona": "Jake · Relaxed Everyday American Male Coworker",
+    "wav": "H:\\Projects\\onto-fse-english\\scripts\\anchors\\peer_m_casual_48k.wav",
+    "transcript": "Hey, how was your flight in? Grab a coffee first, settle in at your desk, and let me know whenever you are ready to walk down to the fab together.",
+    "seed": 274101,
+    "duration_s": 8.17,
+    "peak": 0.909,
+    "utmos_mean": 3.3961,
+    "asr_pass_100pct": true,
+    "asr_accuracy_pct": 100.0,
+    "asr_transcript": "Hey, how was your flight in? Grab a coffee first, settle in at your desk, and let me know whenever you are ready to walk down to the fab together."
+  },
   "teacher_f": {
-    "wav": "H:\\Projects\\onto-fse-english\\scripts\\anchors\\teacher_f_48k.wav",
-    "transcript": "Welcome to your daily practice. Take a breath, listen carefully, and repeat each short phrase after me. You can build real confidence one clear step at a time.",
-    "seed": 202601,
-    "duration_s": 11.04,
-    "peak": 0.841
+    "persona": "Emma · Warm American Woman Coach",
+    "wav": "H:\\Projects\\onto-fse-english\\scripts\\anchors\\coach_f_us_48k.wav",
+    "transcript": "Hey there! Welcome back. Today, we are going to walk through a few everyday phrases you will hear in a semiconductor fab. Just relax, listen to the rhythm, and follow along at your own pace.",
+    "seed": 261404,
+    "duration_s": 12.29,
+    "peak": 0.812,
+    "utmos_mean": 3.275,
+    "asr_pass_100pct": true,
+    "asr_accuracy_pct": 100.0,
+    "asr_transcript": "Hey there! Welcome back! Today we are going to walk through a few everyday phrases you will hear in a semiconductor fab. Just relax, listen to the rhythm, and follow along at your own pace."
   },
   "interviewer_m": {
-    "wav": "H:\\Projects\\onto-fse-english\\scripts\\anchors\\interviewer_m_48k.wav",
-    "transcript": "Good afternoon. Thanks for joining today. I would like to learn about your equipment installation experience, how you troubleshoot technical issues, and how you follow safety procedures.",
-    "seed": 202612,
-    "duration_s": 10.88,
-    "peak": 0.841
+    "persona": "David · Warm American Male Hiring Manager",
+    "wav": "H:\\Projects\\onto-fse-english\\scripts\\anchors\\manager_m_us_48k.wav",
+    "transcript": "Good afternoon, thanks for making time to chat with me today. I would love to hear about your hands-on experience installing and troubleshooting semiconductor tools in the field.",
+    "seed": 262202,
+    "duration_s": 8.99,
+    "peak": 0.822,
+    "utmos_mean": 3.4887,
+    "asr_pass_100pct": false,
+    "asr_accuracy_pct": 96.55,
+    "asr_transcript": "Good afternoon and thanks for making time to chat with me today. I would love to hear about your hands-on experience, installing and troubleshooting semiconductor tools in the field."
   }
 }

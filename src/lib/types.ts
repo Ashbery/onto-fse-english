@@ -1,6 +1,27 @@
 export type LookId = 'field' | 'paper' | 'night';
 export type ScaffoldMode = 'full' | 'bilingual' | 'en_only' | 'blind';
 
+export type VoiceKey =
+  | 'coach_f_us'
+  | 'engineer_f_us'
+  | 'manager_m_us'
+  | 'lead_m_uk'
+  | 'mentor_f_calm'
+  | 'peer_m_casual';
+
+export interface VoiceMeta {
+  label: string;
+  accent: string;
+  role: string;
+  gender: 'female' | 'male';
+}
+
+export interface TimestampsManifest {
+  version: number;
+  voices: Record<string, VoiceKey>;
+  clips: Record<string, { d: number; w: [string, number, number][] }>;
+}
+
 export interface ManifestData {
   schemaVersion: number;
   version: string;
@@ -9,6 +30,8 @@ export interface ManifestData {
   shortTitle: string;
   subtitle: string;
   releaseNotes: string;
+  voices?: Record<VoiceKey, VoiceMeta>;
+  voiceMap?: Record<string, VoiceKey>;
   modules: {
     industry: string;
     roadmap: string;
@@ -21,6 +44,7 @@ export interface ManifestData {
     interview: string;
     sop: string;
     flashcards: string;
+    timestamps?: string;
   };
 }
 
@@ -62,9 +86,121 @@ export interface RoadmapData {
   }[];
 }
 
+export type MouthDiagramType =
+  | 'open_vowel'
+  | 'stop_burst'
+  | 'lip_bite_v'
+  | 'round_lips_w'
+  | 'tongue_teeth_th'
+  | 'airflow_sh'
+  | 'tongue_up_l'
+  | 'tongue_curl_r';
+
+export type CloverTypeId =
+  | 'closed'
+  | 'cle'
+  | 'open'
+  | 'vowel_team'
+  | 'vce'
+  | 'bossy_r'
+  | 'schwa';
+
+export interface SoundWallFamily {
+  id: string;
+  nameZh: string;
+  descZh: string;
+}
+
+export interface SoundWallItem {
+  id: string;
+  family: string;
+  grapheme: string;
+  labelZh: string;
+  mouthCueZh: string;
+  mouthDiagramType: MouthDiagramType;
+  voiced: boolean;
+  anchorWord: string;
+  anchorZh: string;
+  highlightPart: string;
+  audioId: string;
+}
+
+export interface ElkoninBox {
+  letters: string;
+  soundCueZh: string;
+  type: 'consonant' | 'vowel' | 'digraph' | 'bossy_r' | 'silent';
+  silent?: boolean;
+}
+
+export interface ElkoninWord {
+  id: string;
+  word: string;
+  zh: string;
+  audioId: string;
+  boxes: ElkoninBox[];
+}
+
+export interface CloverTypeCard {
+  code: 'C' | 'L' | 'O' | 'V' | 'E' | 'R';
+  id: Exclude<CloverTypeId, 'schwa'>;
+  nameEn: string;
+  nameZh: string;
+  ruleZh: string;
+  vowelRuleZh: string;
+  examples: { word: string; split: string; zh: string; audioId: string }[];
+}
+
+export interface MagicEPair {
+  shortWord: string;
+  longWord: string;
+  shortZh: string;
+  longZh: string;
+  vowel: string;
+  consonant: string;
+  audioId: string;
+}
+
+export interface ScoopSyllable {
+  text: string;
+  clover: CloverTypeId;
+  stressed?: boolean;
+  tipZh?: string;
+}
+
+export interface ScoopWordEntry {
+  word: string;
+  zh: string;
+  audioId: string;
+  syllables: ScoopSyllable[];
+}
+
+export interface HeartWordPart {
+  text: string;
+  heart?: boolean;
+  hintZh: string;
+}
+
+export interface HeartWordEntry {
+  word: string;
+  zh: string;
+  audioId: string;
+  reasonZh: string;
+  parts: HeartWordPart[];
+  quizChoices: string[];
+}
+
 export interface PhonicsData {
   title: string;
   oneLine: string;
+  soundWall: {
+    families: SoundWallFamily[];
+    sounds: SoundWallItem[];
+  };
+  elkoninWords: ElkoninWord[];
+  cloverTypes: CloverTypeCard[];
+  magicEPairs: MagicEPair[];
+  scoopWords: ScoopWordEntry[];
+  heartWords: HeartWordEntry[];
   syllableRules: { no: string; title: string; short: string; detail: string; example: string }[];
   alphabet: { letter: string; sound: string; sample: string; zh: string; tip: string }[];
   traps: { id: string; pair: string; wrong: string; right: string; mouth: string; audio: string }[];
@@ -282,6 +418,7 @@ export interface ProfileData {
   look: LookId;
   speed: number;
   scaffold: ScaffoldMode;
+  tourCompleted: boolean;
   lastRead: LastReadEntry | null;
   bookmarks: BookmarkEntry[];
   visitedChapters: Record<string, { seen: string[]; total: number }>;

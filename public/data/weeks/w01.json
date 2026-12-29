@@ -8,18 +8,274 @@
   "oneLine": "不用背複雜文法！這週先認得 12 個所有外商半導體設備廠（檢測、量測、微影、自動化）天天講的核心英文詞，學會看大寫音節唸出來。",
   "diagram": "lego",
   "vocab": [
-    { "id": "v01", "en": "installation", "syllables": "in-sta-LAY-shun", "mouthTip": "重音在第 3 音節 LAY，字尾 -tion 固定唸「筍 shun」。", "zh": "裝機、安裝設備", "analogy": "把全新設備搬進無塵室組裝到能運作的第一階段任務。", "exampleEn": "I support equipment installation at the customer site.", "exampleZh": "我在客戶現場支援設備裝機。", "gloss": [{ "en": "support", "zh": "支援" }, { "en": "equipment", "zh": "設備" }, { "en": "customer site", "zh": "客戶現場" }], "audioWord": "w01_v01_word", "audioEx": "w01_v01_ex" },
-    { "id": "v02", "en": "troubleshooting", "syllables": "TRU-bul-shoo-ting", "mouthTip": "由 trouble（問題）+ shooting（排除）組成，合起來就是查修排錯。", "zh": "故障排除、查修異常", "analogy": "機台跳警報時，一步一步縮小範圍找出壞掉的零件。", "exampleEn": "I enjoy systematic troubleshooting.", "exampleZh": "我喜歡有系統地排除故障。", "gloss": [{ "en": "enjoy", "zh": "喜歡" }, { "en": "systematic", "zh": "有系統的" }], "audioWord": "w01_v02_word", "audioEx": "w01_v02_ex" },
-    { "id": "v03", "en": "inspection", "syllables": "in-SPEK-shun", "mouthTip": "重音在 SPEK，結尾別漏掉 k 的輕氣音。", "zh": "檢測（外觀與 2D/3D 缺陷檢查）", "analogy": "用高解析度相機與光學檢查晶圓或封裝有沒有裂紋與微粒。", "exampleEn": "This machine does 2D and 3D inspection.", "exampleZh": "這台機台負責 2D 與 3D 檢測。", "gloss": [{ "en": "machine", "zh": "機台" }, { "en": "does", "zh": "執行" }], "audioWord": "w01_v03_word", "audioEx": "w01_v03_ex" },
-    { "id": "v04", "en": "metrology", "syllables": "me-TRO-lo-gy", "mouthTip": "台灣工程師最常唸錯成 meter-logy！正確重音在第二音節 TRO（美-搓-樂-吉）。", "zh": "量測（精準量膜厚、線寬與 3D 尺寸）", "analogy": "檢測是找瑕疵，量測是量精準數字（如 Onto、KLA、Nova 主力領域）。", "exampleEn": "Process control relies on optical inspection and 3D metrology.", "exampleZh": "製程控制仰賴光學檢測與 3D 量測。", "gloss": [{ "en": "process control", "zh": "製程控制" }, { "en": "relies on", "zh": "仰賴" }], "audioWord": "w01_v04_word", "audioEx": "w01_v04_ex" },
-    { "id": "v05", "en": "calibration", "syllables": "ka-li-BRAY-shun", "mouthTip": "重音在 BRAY，像唸「卡-里-布雷-筍」。", "zh": "校正、對準標準基準", "analogy": "像電子秤歸零，確保機台量出來的數字和標準片一致。", "exampleEn": "We check calibration before customer acceptance.", "exampleZh": "我們在客戶驗收前會先確認校正。", "gloss": [{ "en": "before", "zh": "在…之前" }, { "en": "acceptance", "zh": "驗收" }], "audioWord": "w01_v05_word", "audioEx": "w01_v05_ex" },
-    { "id": "v06", "en": "procedure", "syllables": "pro-SEE-jer", "mouthTip": "重音在 SEE，字尾 -dure 唸輕輕的「爵 jer」。", "zh": "標準作業程序（SOP 文件）", "analogy": "外商設備面試高頻實測：主管常當場拿一段英文 Procedure 請你解釋重點。", "exampleEn": "I always follow the approved procedure.", "exampleZh": "我一律照核准的作業程序操作。", "gloss": [{ "en": "always", "zh": "一律／總是" }, { "en": "approved", "zh": "核准的" }], "audioWord": "w01_v06_word", "audioEx": "w01_v06_ex" },
-    { "id": "v07", "en": "safety", "syllables": "SAYF-tee", "mouthTip": "重音在第一音節 SAYF，f 上牙輕碰下嘴唇。", "zh": "安全（人員與機台安全）", "analogy": "外商第一紅線：談查修、換板或裝機，永遠第一句先講確認 safety。", "exampleEn": "First, I confirm the machine is in a safe state.", "exampleZh": "首先，我確認機台處於安全狀態。", "gloss": [{ "en": "confirm", "zh": "確認" }, { "en": "safe state", "zh": "安全狀態" }], "audioWord": "w01_v07_word", "audioEx": "w01_v07_ex" },
-    { "id": "v08", "en": "acceptance", "syllables": "ak-SEP-tans", "mouthTip": "重音在 SEP，和 accept（接受）同字根。", "zh": "客戶驗收、交機簽收", "analogy": "機台跑完規格測試全部達標，客戶簽名正式收下。", "exampleEn": "The test result met the acceptance criteria.", "exampleZh": "測試結果符合驗收標準。", "gloss": [{ "en": "met", "zh": "達到／符合" }, { "en": "criteria", "zh": "標準" }], "audioWord": "w01_v08_word", "audioEx": "w01_v08_ex" },
-    { "id": "v09", "en": "verify", "syllables": "VE-ri-fai", "mouthTip": "開頭 v 上牙輕咬下唇（別唸成 w），重音在 VE。", "zh": "驗證、確認修好且穩定", "analogy": "比 check 更專業：做完處置後再測一次證明問題真的消失。", "exampleEn": "After repair, I verify the result.", "exampleZh": "修好之後，我會驗證結果。", "gloss": [{ "en": "repair", "zh": "維修" }, { "en": "result", "zh": "結果" }], "audioWord": "w01_v09_word", "audioEx": "w01_v09_ex" },
-    { "id": "v10", "en": "yield", "syllables": "YEELD", "mouthTip": "長母音 ee，拉長唸「伊爾德」，結尾輕點 d。", "zh": "良率（合格品比例）", "analogy": "半導體業最看重的 KPI；也是面試陷阱常客（良率≠誤判率）。", "exampleEn": "The inspection yield improved to over 99 percent.", "exampleZh": "檢測良率提升到 99% 以上。", "gloss": [{ "en": "improved to", "zh": "提升到" }, { "en": "over", "zh": "超過" }], "audioWord": "w01_v10_word", "audioEx": "w01_v10_ex" },
-    { "id": "v11", "en": "sensor", "syllables": "SEN-ser", "mouthTip": "重音在 SEN，接近台灣現場常說的「森瑟」。", "zh": "感測器", "analogy": "機台的眼睛與觸覺，負責把位置或訊號回報給控制系統。", "exampleEn": "I checked the PLC command and sensor feedback.", "exampleZh": "我檢查了 PLC 指令和感測器回饋。", "gloss": [{ "en": "command", "zh": "指令" }, { "en": "feedback", "zh": "回饋訊號" }], "audioWord": "w01_v11_word", "audioEx": "w01_v11_ex" },
-    { "id": "v12", "en": "torque", "syllables": "TORK", "mouthTip": "單音節！千萬別唸成「透-Q」，直接唸 TORK，跟 fork（叉子）押韻。", "zh": "扭力（鎖螺絲的規定力道）", "analogy": "精密設備鎖保護蓋與模組絕不能憑手感猜，必看規格值。", "exampleEn": "I check the torque value in the procedure.", "exampleZh": "我會依作業程序確認扭力數值。", "gloss": [{ "en": "torque value", "zh": "扭力數值" }, { "en": "in the procedure", "zh": "在程序裡" }], "audioWord": "w01_v12_word", "audioEx": "w01_v12_ex" }
+    {
+      "id": "v01",
+      "en": "installation",
+      "syllables": "in · stal · LA · tion",
+      "mouthTip": "黃金字尾 -tion 永遠把重音定在它正前面一拍 LA（開音節長 a）。",
+      "zh": "裝機、安裝設備",
+      "analogy": "把全新設備搬進無塵室組裝到能運作的第一階段任務。",
+      "exampleEn": "I support equipment installation at the customer site.",
+      "exampleZh": "我在客戶現場支援設備裝機。",
+      "gloss": [
+        {
+          "en": "support",
+          "zh": "支援"
+        },
+        {
+          "en": "equipment",
+          "zh": "設備"
+        },
+        {
+          "en": "customer site",
+          "zh": "客戶現場"
+        }
+      ],
+      "audioWord": "w01_v01_word",
+      "audioEx": "w01_v01_ex"
+    },
+    {
+      "id": "v02",
+      "en": "troubleshooting",
+      "syllables": "TROU · ble · shoot · ing",
+      "mouthTip": "由 trouble（問題）+ shooting（排除）組成，合起來就是查修排錯。",
+      "zh": "故障排除、查修異常",
+      "analogy": "機台跳警報時，一步一步縮小範圍找出壞掉的零件。",
+      "exampleEn": "I enjoy systematic troubleshooting.",
+      "exampleZh": "我喜歡有系統地排除故障。",
+      "gloss": [
+        {
+          "en": "enjoy",
+          "zh": "喜歡"
+        },
+        {
+          "en": "systematic",
+          "zh": "有系統的"
+        }
+      ],
+      "audioWord": "w01_v02_word",
+      "audioEx": "w01_v02_ex"
+    },
+    {
+      "id": "v03",
+      "en": "inspection",
+      "syllables": "in · SPEC · tion",
+      "mouthTip": "重音在第二拍閉音節 SPEC（短 e），結尾 -tion 固定輕收，別漏掉 c 的無聲 k 音。",
+      "zh": "檢測（外觀與 2D/3D 缺陷檢查）",
+      "analogy": "用高解析度相機與光學檢查晶圓或封裝有沒有裂紋與微粒。",
+      "exampleEn": "This machine does 2D and 3D inspection.",
+      "exampleZh": "這台機台負責 2D 與 3D 檢測。",
+      "gloss": [
+        {
+          "en": "machine",
+          "zh": "機台"
+        },
+        {
+          "en": "does",
+          "zh": "執行"
+        }
+      ],
+      "audioWord": "w01_v03_word",
+      "audioEx": "w01_v03_ex"
+    },
+    {
+      "id": "v04",
+      "en": "metrology",
+      "syllables": "me · TROL · o · gy",
+      "mouthTip": "台灣工程師最常誤唸成 meter-logy！正確重音在第 2 拍閉音節 TROL（短 o），前後輕拍帶過。",
+      "zh": "量測（精準量膜厚、線寬與 3D 尺寸）",
+      "analogy": "檢測是找瑕疵，量測是量精準數字（如 Onto、KLA、Nova 主力領域）。",
+      "exampleEn": "Process control relies on optical inspection and 3D metrology.",
+      "exampleZh": "製程控制仰賴光學檢測與 3D 量測。",
+      "gloss": [
+        {
+          "en": "process control",
+          "zh": "製程控制"
+        },
+        {
+          "en": "relies on",
+          "zh": "仰賴"
+        }
+      ],
+      "audioWord": "w01_v04_word",
+      "audioEx": "w01_v04_ex"
+    },
+    {
+      "id": "v05",
+      "en": "calibration",
+      "syllables": "cal · i · BRA · tion",
+      "mouthTip": "重音在開音節 BRA（長 a），後接固定字尾 -tion（cal · i · BRA · tion）。",
+      "zh": "校正、對準標準基準",
+      "analogy": "像電子秤歸零，確保機台量出來的數字和標準片一致。",
+      "exampleEn": "We check calibration before customer acceptance.",
+      "exampleZh": "我們在客戶驗收前會先確認校正。",
+      "gloss": [
+        {
+          "en": "before",
+          "zh": "在…之前"
+        },
+        {
+          "en": "acceptance",
+          "zh": "驗收"
+        }
+      ],
+      "audioWord": "w01_v05_word",
+      "audioEx": "w01_v05_ex"
+    },
+    {
+      "id": "v06",
+      "en": "procedure",
+      "syllables": "pro · CE · dure",
+      "mouthTip": "重音在開音節 CE（c 遇 e 唸 s，長 e），字尾魔法 E 音塊 -dure 輕輕帶過。",
+      "zh": "標準作業程序（SOP 文件）",
+      "analogy": "外商設備面試高頻實測：主管常當場拿一段英文 Procedure 請你解釋重點。",
+      "exampleEn": "I always follow the approved procedure.",
+      "exampleZh": "我一律照核准的作業程序操作。",
+      "gloss": [
+        {
+          "en": "always",
+          "zh": "一律／總是"
+        },
+        {
+          "en": "approved",
+          "zh": "核准的"
+        }
+      ],
+      "audioWord": "w01_v06_word",
+      "audioEx": "w01_v06_ex"
+    },
+    {
+      "id": "v07",
+      "en": "safety",
+      "syllables": "SAFE · ty",
+      "mouthTip": "重音在第一拍魔法 E 音節 SAFE（長 a，字尾 e 靜音），f 上牙輕碰下嘴唇。",
+      "zh": "安全（人員與機台安全）",
+      "analogy": "外商第一紅線：談查修、換板或裝機，永遠第一句先講確認 safety。",
+      "exampleEn": "First, I confirm the machine is in a safe state.",
+      "exampleZh": "首先，我確認機台處於安全狀態。",
+      "gloss": [
+        {
+          "en": "confirm",
+          "zh": "確認"
+        },
+        {
+          "en": "safe state",
+          "zh": "安全狀態"
+        }
+      ],
+      "audioWord": "w01_v07_word",
+      "audioEx": "w01_v07_ex"
+    },
+    {
+      "id": "v08",
+      "en": "acceptance",
+      "syllables": "ac · CEP · tance",
+      "mouthTip": "重音在第二拍閉音節 CEP（短 e，和 accept 同字根），字尾 -tance 輕帶過。",
+      "zh": "客戶驗收、交機簽收",
+      "analogy": "機台跑完規格測試全部達標，客戶簽名正式收下。",
+      "exampleEn": "The test result met the acceptance criteria.",
+      "exampleZh": "測試結果符合驗收標準。",
+      "gloss": [
+        {
+          "en": "met",
+          "zh": "達到／符合"
+        },
+        {
+          "en": "criteria",
+          "zh": "標準"
+        }
+      ],
+      "audioWord": "w01_v08_word",
+      "audioEx": "w01_v08_ex"
+    },
+    {
+      "id": "v09",
+      "en": "verify",
+      "syllables": "VER · i · fy",
+      "mouthTip": "開頭 v 上牙輕咬下唇（別唸成 w），重音在第一拍 VER，字尾開音節 y 唸長 i。",
+      "zh": "驗證、確認修好且穩定",
+      "analogy": "比 check 更專業：做完處置後再測一次證明問題真的消失。",
+      "exampleEn": "After repair, I verify the result.",
+      "exampleZh": "修好之後，我會驗證結果。",
+      "gloss": [
+        {
+          "en": "repair",
+          "zh": "維修"
+        },
+        {
+          "en": "result",
+          "zh": "結果"
+        }
+      ],
+      "audioWord": "w01_v09_word",
+      "audioEx": "w01_v09_ex"
+    },
+    {
+      "id": "v10",
+      "en": "yield",
+      "syllables": "yield",
+      "mouthTip": "雙母音 ie 在此例外合發長音 e（同 field，愛心例外字），結尾輕點出 d。",
+      "zh": "良率（合格品比例）",
+      "analogy": "半導體業最看重的 KPI；也是面試陷阱常客（良率≠誤判率）。",
+      "exampleEn": "The inspection yield improved to over 99 percent.",
+      "exampleZh": "檢測良率提升到 99% 以上。",
+      "gloss": [
+        {
+          "en": "improved to",
+          "zh": "提升到"
+        },
+        {
+          "en": "over",
+          "zh": "超過"
+        }
+      ],
+      "audioWord": "w01_v10_word",
+      "audioEx": "w01_v10_ex"
+    },
+    {
+      "id": "v11",
+      "en": "sensor",
+      "syllables": "SEN · sor",
+      "mouthTip": "先唸閉音節短 e（SEN），再輕收 R 控弱拍（sor），重音落在第一拍 SEN。",
+      "zh": "感測器",
+      "analogy": "機台的眼睛與觸覺，負責把位置或訊號回報給控制系統。",
+      "exampleEn": "I checked the PLC command and sensor feedback.",
+      "exampleZh": "我檢查了 PLC 指令和感測器回饋。",
+      "gloss": [
+        {
+          "en": "command",
+          "zh": "指令"
+        },
+        {
+          "en": "feedback",
+          "zh": "回饋訊號"
+        }
+      ],
+      "audioWord": "w01_v11_word",
+      "audioEx": "w01_v11_ex"
+    },
+    {
+      "id": "v12",
+      "en": "torque",
+      "syllables": "torque",
+      "mouthTip": "單音節！R 控母音 or 加上不唸兩拍的字尾 -que（合發 1 個 k 音），整字與 fork 押韻。",
+      "zh": "扭力（鎖螺絲的規定力道）",
+      "analogy": "精密設備鎖保護蓋與模組絕不能憑手感猜，必看規格值。",
+      "exampleEn": "I check the torque value in the procedure.",
+      "exampleZh": "我會依作業程序確認扭力數值。",
+      "gloss": [
+        {
+          "en": "torque value",
+          "zh": "扭力數值"
+        },
+        {
+          "en": "in the procedure",
+          "zh": "在程序裡"
+        }
+      ],
+      "audioWord": "w01_v12_word",
+      "audioEx": "w01_v12_ex"
+    }
   ],
   "frames": [
     {
@@ -28,8 +284,16 @@
       "zh": "首先，我檢查 [A]。接著，我驗證 [B]。",
       "whyItWorks": "零基礎最強「條理骨架」：裝機、換板、排錯、講 SOP 套這句立刻有系統感。",
       "examples": [
-        { "en": "First, I check the safety state. Then, I verify the sensor feedback.", "zh": "首先，我檢查安全狀態。接著，我驗證感測器回饋。", "audioId": "w01_f01_e1" },
-        { "en": "First, I check the torque value. Then, I verify the cover is seated.", "zh": "首先，我檢查扭力值。接著，我驗證保護蓋有裝妥。", "audioId": "w01_f01_e2" }
+        {
+          "en": "First, I check the safety state. Then, I verify the sensor feedback.",
+          "zh": "首先，我檢查安全狀態。接著，我驗證感測器回饋。",
+          "audioId": "w01_f01_e1"
+        },
+        {
+          "en": "First, I check the torque value. Then, I verify the cover is seated.",
+          "zh": "首先，我檢查扭力值。接著，我驗證保護蓋有裝妥。",
+          "audioId": "w01_f01_e2"
+        }
       ]
     },
     {
@@ -38,8 +302,16 @@
       "zh": "我負責 [設備或領域]，包含 [項目 1] 和 [項目 2]。",
       "whyItWorks": "自介、工作職責、機台介紹通用，不需要任何複雜子句。",
       "examples": [
-        { "en": "I work on semiconductor equipment, including installation and troubleshooting.", "zh": "我負責半導體設備，包含裝機和故障排除。", "audioId": "w01_f02_e1" },
-        { "en": "I work on vision systems, including 2D and 3D inspection.", "zh": "我負責視覺系統，包含 2D 和 3D 檢測。", "audioId": "w01_f02_e2" }
+        {
+          "en": "I work on semiconductor equipment, including installation and troubleshooting.",
+          "zh": "我負責半導體設備，包含裝機和故障排除。",
+          "audioId": "w01_f02_e1"
+        },
+        {
+          "en": "I work on vision systems, including 2D and 3D inspection.",
+          "zh": "我負責視覺系統，包含 2D 和 3D 檢測。",
+          "audioId": "w01_f02_e2"
+        }
       ]
     },
     {
@@ -48,25 +320,69 @@
       "zh": "在沒有 [必要檢查] 之前，我不會 [危險動作]。",
       "whyItWorks": "所有外商設備主管最看重的安全與品質紀律金句。",
       "examples": [
-        { "en": "I would not skip safety checks to save time.", "zh": "我不會為了省時間而跳過安全檢查。", "audioId": "w01_f04_e1" },
-        { "en": "I would not release the machine without validation.", "zh": "在沒有做完驗證前，我不會放行機台。", "audioId": "w01_f04_e2" }
+        {
+          "en": "I would not skip safety checks to save time.",
+          "zh": "我不會為了省時間而跳過安全檢查。",
+          "audioId": "w01_f04_e1"
+        },
+        {
+          "en": "I would not release the machine without validation.",
+          "zh": "在沒有做完驗證前，我不會放行機台。",
+          "audioId": "w01_f04_e2"
+        }
       ]
     }
   ],
   "spoken": [
-    { "id": "s01", "situation": "沒聽清楚對方問題", "en": "Could you repeat the question, please?", "syllables": "kud yoo re-PEET the KWES-chun, pleez?", "zh": "可以請您再說一次問題嗎？", "tip": "大方請對方重說遠比聽錯亂答安全。", "audioId": "w01_r01" },
-    { "id": "s02", "situation": "對方講太快跟不上", "en": "Could you say that a little more slowly?", "syllables": "kud yoo SAY that a LI-tul mor SLO-lee?", "zh": "可以請您稍微講慢一點嗎？", "tip": "零基礎面試與外商會議第一實用句。", "audioId": "w01_r02" },
-    { "id": "s03", "situation": "怕講太亂，先分步驟", "en": "I would like to explain this step by step.", "syllables": "ai wud laik too ik-SPLAYN this STEP bai STEP.", "zh": "我想一步一步來說明。", "tip": "講完立刻接 First... Then... Finally...。", "audioId": "w01_r04" }
+    {
+      "id": "s01",
+      "situation": "沒聽清楚對方問題",
+      "en": "Could you repeat the question, please?",
+      "syllables": "Could you re · PEAT the QUES · tion, please?",
+      "zh": "可以請您再說一次問題嗎？",
+      "tip": "大方請對方重說遠比聽錯亂答安全。",
+      "audioId": "w01_r01"
+    },
+    {
+      "id": "s02",
+      "situation": "對方講太快跟不上",
+      "en": "Could you say that a little more slowly?",
+      "syllables": "Could you say that a LIT · tle more SLOW · ly?",
+      "zh": "可以請您稍微講慢一點嗎？",
+      "tip": "零基礎面試與外商會議第一實用句。",
+      "audioId": "w01_r02"
+    },
+    {
+      "id": "s03",
+      "situation": "怕講太亂，先分步驟",
+      "en": "I would like to explain this step by step.",
+      "syllables": "I would like to ex · PLAIN this step by step.",
+      "zh": "我想一步一步來說明。",
+      "tip": "講完立刻接 First... Then... Finally...。",
+      "audioId": "w01_r04"
+    }
   ],
   "quickCheck": [
     {
       "id": "q01",
       "prompt": "半導體設備中，「metrology」和「inspection」最主要的差別是？",
       "options": [
-        { "text": "Metrology 是預測機台零件壽命的軟體；Inspection 是幫新進人員測驗的制度", "explain": "兩者都是設備製程控制領域的實體工作分類，不是軟體預測或人員測驗。" },
-        { "text": "兩者意思完全相同，只是美商和歐商不同工程團隊習慣使用的名稱差異", "explain": "在製程控制領域這兩個是截然不同的技術分類，務必分清。" },
-        { "text": "Metrology 是精準量尺寸與厚度；Inspection 是找外觀或 3D 缺陷", "explain": "完全正確！一個像雷射尺量數據，一個像高解析相機抓瑕疵。" },
-        { "text": "Metrology 是撰寫機台量測程式與調整門檻；Inspection 是裝機時鎖緊螺絲", "explain": "都不對，metrology 是量測，inspection 是檢測。" }
+        {
+          "text": "Metrology 是預測機台零件壽命的軟體；Inspection 是幫新進人員測驗的制度",
+          "explain": "兩者都是設備製程控制領域的實體工作分類，不是軟體預測或人員測驗。"
+        },
+        {
+          "text": "兩者意思完全相同，只是美商和歐商不同工程團隊習慣使用的名稱差異",
+          "explain": "在製程控制領域這兩個是截然不同的技術分類，務必分清。"
+        },
+        {
+          "text": "Metrology 是精準量尺寸與厚度；Inspection 是找外觀或 3D 缺陷",
+          "explain": "完全正確！一個像雷射尺量數據，一個像高解析相機抓瑕疵。"
+        },
+        {
+          "text": "Metrology 是撰寫機台量測程式與調整門檻；Inspection 是裝機時鎖緊螺絲",
+          "explain": "都不對，metrology 是量測，inspection 是檢測。"
+        }
       ],
       "correct": 2,
       "topicTag": "產業核心術語"
@@ -75,10 +391,22 @@
       "id": "q02",
       "prompt": "「torque」正確的發音與意思是什麼？",
       "options": [
-        { "text": "唸「TORK（托克）」，指鎖螺絲規定的扭力", "explain": "答對了！外商 SOP 實測常考扭力規格與扭力起子。" },
-        { "text": "唸「透-Q（tor-que）」，指電源供應器電壓", "explain": "這是常見誤讀！torque 是單音節 TORK，跟 fork 押韻，且指扭力。" },
-        { "text": "唸「特-克（terk）」，指機台外層保護蓋", "explain": "保護蓋是 protective cover；torque 是扭力。" },
-        { "text": "唸「托-基（tor-kee）」，指感測器回饋訊號", "explain": "感測器是 sensor；torque 是扭力。" }
+        {
+          "text": "單音節讀法（R 控 or 押韻 fork，-que 合發 k 音），指鎖螺絲規定的扭力",
+          "explain": "答對了！外商 SOP 實測常考扭力規格與扭力起子。"
+        },
+        {
+          "text": "拆成兩拍（tor · que 把字尾唸成 Q），指電源供應器電壓",
+          "explain": "這是常見誤讀！torque 只有 1 個音節（與 fork 押韻），字尾 -que 合發 k 音，指扭力。"
+        },
+        {
+          "text": "單音節短母音（押韻 term），指機台外層保護蓋",
+          "explain": "保護蓋是 protective cover；torque 是扭力。"
+        },
+        {
+          "text": "兩拍長尾音（字尾唸成 key），指感測器回饋訊號",
+          "explain": "感測器是 sensor；torque 是扭力。"
+        }
       ],
       "correct": 0,
       "topicTag": "發音與 SOP"
@@ -87,10 +415,22 @@
       "id": "q03",
       "prompt": "客戶催你趕快放行機台，套用安全底線句骨該怎麼說？",
       "options": [
-        { "text": "OK, I will skip the final check just this once.", "explain": "千萬不能答應跳過檢查，這是外商零容忍紅線。" },
-        { "text": "Let us guess the calibration value and start running.", "explain": "校正值與扭力值絕不可用猜的。" },
-        { "text": "I do not care about your fab downtime schedule.", "explain": "要同理客戶停機焦慮，同時堅守驗證底線，口氣不能硬嗆。" },
-        { "text": "I would not release the machine without validation.", "explain": "滿分！穩守驗證底線正是設備 FSE 最核心的專業紀律。" }
+        {
+          "text": "OK, I will skip the final check just this once.",
+          "explain": "千萬不能答應跳過檢查，這是外商零容忍紅線。"
+        },
+        {
+          "text": "Let us guess the calibration value and start running.",
+          "explain": "校正值與扭力值絕不可用猜的。"
+        },
+        {
+          "text": "I do not care about your fab downtime schedule.",
+          "explain": "要同理客戶停機焦慮，同時堅守驗證底線，口氣不能硬嗆。"
+        },
+        {
+          "text": "I would not release the machine without validation.",
+          "explain": "滿分！穩守驗證底線正是設備 FSE 最核心的專業紀律。"
+        }
       ],
       "correct": 3,
       "topicTag": "萬用句骨"
@@ -99,10 +439,22 @@
       "id": "q04",
       "prompt": "英文對談時對方講太快沒聽懂，哪句最禮貌自然？",
       "options": [
-        { "text": "Sorry, what did you mean by saying all of that?", "explain": "語氣略微生硬且沒點出請對方放慢語速，改用 Could you... 更清楚。" },
-        { "text": "Could you say that a little more slowly?", "explain": "滿分！禮貌清楚，外籍同事與主管都很習慣這句。" },
-        { "text": "My English is very poor, please stop talking now.", "explain": "不要貶低自己或叫對方停止說話，大方請對方放慢語速就好。" },
-        { "text": "先點頭假裝聽懂，等會議結束再自己慢慢猜意思", "explain": "亂猜最容易答非所問，寧可花 3 秒確認清楚。" }
+        {
+          "text": "Sorry, what did you mean by saying all of that?",
+          "explain": "語氣略微生硬且沒點出請對方放慢語速，改用 Could you... 更清楚。"
+        },
+        {
+          "text": "Could you say that a little more slowly?",
+          "explain": "滿分！禮貌清楚，外籍同事與主管都很習慣這句。"
+        },
+        {
+          "text": "My English is very poor, please stop talking now.",
+          "explain": "不要貶低自己或叫對方停止說話，大方請對方放慢語速就好。"
+        },
+        {
+          "text": "先點頭假裝聽懂，等會議結束再自己慢慢猜意思",
+          "explain": "亂猜最容易答非所問，寧可花 3 秒確認清楚。"
+        }
       ],
       "correct": 1,
       "topicTag": "基本實用口語"

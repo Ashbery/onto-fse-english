@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig, motion } from 'motion/react';
 import { Toaster, toast } from 'sonner';
@@ -18,6 +20,8 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { audioEngine } from '@/lib/audio';
+import { loadTimestamps } from '@/lib/data';
+import { motionTokens, springs } from '@/lib/motion-tokens';
 import {
   addProfileToStore,
   applyLookToDom,
@@ -37,6 +41,7 @@ import {
 } from '@/lib/profiles';
 import { SegmentedTabs } from '@/components/ui/primitives';
 import { ProfileDrawer } from '@/components/ProfileDrawer';
+import { BeginnerCoachTour } from '@/components/onboarding/BeginnerCoachTour';
 import { HomeView } from '@/views/HomeView';
 import { CatalogView, IndustryView } from '@/views/CatalogAndIndustryView';
 import { MemoryView, PhonicsView } from '@/views/PhonicsAndMemoryView';
@@ -71,7 +76,12 @@ function parseHash(raw: string): RouteState {
   if (head === 'catalog') return { view: 'catalog', sub: '', id: '', idx: 0 };
   if (head === 'industry') return { view: 'industry', sub: '', id: '', idx: 0 };
   if (head === 'glossary') return { view: 'glossary', sub: '', id: '', idx: 0 };
-  if (head === 'phonics') return { view: 'phonics', sub: parts[1] || 'syllables', id: '', idx: 0 };
+  if (head === 'phonics') {
+    const validSub = ['soundwall', 'elkonin', 'clover', 'hearts', 'traps', 'syllables', 'alphabet'].includes(parts[1])
+      ? parts[1]
+      : 'soundwall';
+    return { view: 'phonics', sub: validSub, id: '', idx: 0 };
+  }
   if (head === 'memory') return { view: 'memory', sub: parts[1] || 'methods', id: '', idx: 0 };
   if (head === 'grammar') return { view: 'grammar', sub: '', id: '', idx: Math.max(0, Number(parts[1] || 0) || 0) };
   if (head === 'office') {
@@ -118,9 +128,11 @@ export default function App() {
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [route, setRoute] = useState<RouteState>(() => parseHash(window.location.hash));
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
   const [updateReady, setUpdateReady] = useState(false);
   const [waitingWorker, setWaitingWorker] = useState<ServiceWorker | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const autoTourCheckedRef = useRef(false);
 
   const openDrawerFrom = useCallback((el?: HTMLElement | null) => {
     lastTriggerRef.current = el ?? (document.activeElement as HTMLElement | null);
@@ -148,74 +160,74 @@ export default function App() {
     });
   }, []);
 
-  // Load all curriculum JSON bundles in parallel
-  useEffect(() => {
-    let alive = true;
-    (async () => {
-      try {
-        const manifest = await fetchJson<ManifestData>('data/manifest.json');
-        const [industry, roadmap, phonics, memory, grammar, office, vocabExtra, interview, sop, flashcards, ...weeks] =
-          await Promise.all([
-            fetchJson<AllCurriculumData['industry']>(manifest.modules.industry),
-            fetchJson<AllCurriculumData['roadmap']>(manifest.modules.roadmap),
-            fetchJson<AllCurriculumData['phonics']>(manifest.modules.phonics),
-            fetchJson<AllCurriculumData['memory']>(manifest.modules.memory),
-            fetchJson<AllCurriculumData['grammar']>(manifest.modules.grammar),
-            fetchJson<AllCurriculumData['office']>(manifest.modules.office),
-            fetchJson<AllCurriculumData['vocabExtra']>(manifest.modules.vocabExtra),
-            fetchJson<AllCurriculumData['interview']>(manifest.modules.interview),
-            fetchJson<AllCurriculumData['sop']>(manifest.modules.sop),
-            fetchJson<AllCurriculumData['flashcards']>(manifest.modules.flashcards),
-            ...manifest.modules.weeks.map((w) => fetchJson<WeekData>(w.file)),
-          ]);
+  const loadCurriculum = useCallback(async () => {
+    setLoadErr(null);
+    try {
+      const manifest = await fetchJson<ManifestData>('data/manifest.json');
+      const [industry, roadmap, phonics, memory, grammar, office, vocabExtra, interview, sop, flashcards, ...weeks] =
+        await Promise.all([
+          fetchJson<AllCurriculumData['industry']>(manifest.modules.industry),
+          fetchJson<AllCurriculumData['roadmap']>(manifest.modules.roadmap),
+          fetchJson<AllCurriculumData['phonics']>(manifest.modules.phonics),
+          fetchJson<AllCurriculumData['memory']>(manifest.modules.memory),
+          fetchJson<AllCurriculumData['grammar']>(manifest.modules.grammar),
+          fetchJson<AllCurriculumData['office']>(manifest.modules.office),
+          fetchJson<AllCurriculumData['vocabExtra']>(manifest.modules.vocabExtra),
+          fetchJson<AllCurriculumData['interview']>(manifest.modules.interview),
+          fetchJson<AllCurriculumData['sop']>(manifest.modules.sop),
+          fetchJson<AllCurriculumData['flashcards']>(manifest.modules.flashcards),
+          ...manifest.modules.weeks.map((w) => fetchJson<WeekData>(w.file)),
+        ]);
 
-        if (!alive) return;
-        const weekMap: Record<string, WeekData> = {};
-        const all300: UnifiedWord[] = [];
-        for (const wk of weeks) {
-          weekMap[wk.id] = wk;
-          for (const v of wk.vocab) {
-            all300.push({
-              ...v,
-              catGroup: 'week',
-              badgeLabel: `W${String(wk.week).padStart(2, '0')}`,
-              memoryTip: v.mouthTip || v.analogy || '',
-            });
-          }
-        }
-        for (const v of vocabExtra.words) {
+      const weekMap: Record<string, WeekData> = {};
+      const all300: UnifiedWord[] = [];
+      for (const wk of weeks) {
+        weekMap[wk.id] = wk;
+        for (const v of wk.vocab) {
           all300.push({
             ...v,
-            catGroup: v.cat,
-            badgeLabel: EXTRA_CAT_BADGE[v.cat] || '行業',
-            memoryTip: v.memoryTip || '',
+            catGroup: 'week',
+            badgeLabel: `W${String(wk.week).padStart(2, '0')}`,
+            memoryTip: v.mouthTip || v.analogy || '',
           });
         }
-
-        setData({
-          manifest,
-          industry,
-          roadmap,
-          phonics,
-          memory,
-          grammar,
-          office,
-          vocabExtra,
-          weeks,
-          weekMap,
-          interview,
-          sop,
-          flashcards,
-          all300,
-        });
-      } catch (err) {
-        if (alive) setLoadErr(String(err));
       }
-    })();
-    return () => {
-      alive = false;
-    };
+      for (const v of vocabExtra.words) {
+        all300.push({
+          ...v,
+          catGroup: v.cat,
+          badgeLabel: EXTRA_CAT_BADGE[v.cat] || '行業',
+          memoryTip: v.memoryTip || '',
+        });
+      }
+
+      setData({
+        manifest,
+        industry,
+        roadmap,
+        phonics,
+        memory,
+        grammar,
+        office,
+        vocabExtra,
+        weeks,
+        weekMap,
+        interview,
+        sop,
+        flashcards,
+        all300,
+      });
+
+      // Warm up KTV timestamps asynchronously in the background
+      void loadTimestamps();
+    } catch (err) {
+      setLoadErr(String(err));
+    }
   }, []);
+
+  useEffect(() => {
+    void loadCurriculum();
+  }, [loadCurriculum]);
 
   // Register Service Worker for offline + non-blocking update strip
   useEffect(() => {
@@ -250,7 +262,6 @@ export default function App() {
 
   const routeKey = `${route.view}-${route.sub}-${route.id}-${route.idx}`;
 
-  // Hash routing sync
   useEffect(() => {
     const onHash = () => {
       audioEngine.stop();
@@ -260,7 +271,6 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  // Scroll to top AFTER route state commits
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [routeKey]);
@@ -275,6 +285,24 @@ export default function App() {
     }
   }, []);
 
+  const markTourComplete = useCallback(() => {
+    setTourOpen(false);
+    setStore((prev) => {
+      const next = cloneStore(prev);
+      getActiveProfile(next).data.tourCompleted = true;
+      saveStore(next);
+      return next;
+    });
+  }, []);
+
+  useEffect(() => {
+    if (autoTourCheckedRef.current || !data) return;
+    autoTourCheckedRef.current = true;
+    if (route.view === 'home' && !pdata.tourCompleted && !pdata.lastRead) {
+      setTourOpen(true);
+    }
+  }, [data, route.view, pdata.tourCompleted, pdata.lastRead]);
+
   const getWeekPct = useCallback(
     (wk: WeekData) => {
       const total = wk.vocab.length + wk.frames.length + wk.spoken.length + wk.quickCheck.length;
@@ -284,6 +312,17 @@ export default function App() {
       return Math.min(100, Math.round(((seen + qDone) / total) * 100));
     },
     [pdata.visitedChapters, pdata.quizDone]
+  );
+
+  const getPhasePct = useCallback(
+    (phaseId: string) => {
+      if (!data) return 0;
+      const phase = data.roadmap.phases.find((p) => p.id === phaseId);
+      if (!phase || !phase.weeks.length) return 0;
+      const sum = phase.weeks.reduce((acc, w) => acc + (data.weekMap[w.id] ? getWeekPct(data.weekMap[w.id]) : 0), 0);
+      return Math.round(sum / phase.weeks.length);
+    },
+    [data, getWeekPct]
   );
 
   // Track lastRead & visited automatically whenever route changes
@@ -303,12 +342,12 @@ export default function App() {
           progressPct: 100,
         });
       } else if (r.view === 'phonics') {
-        next = markVisited(next, 'phonics', r.sub || 'syllables', 3);
-        const pct = getChapterPct(getActiveProfile(next).data, 'phonics', 3);
+        next = markVisited(next, 'phonics', r.sub || 'soundwall', 5);
+        const pct = getChapterPct(getActiveProfile(next).data, 'phonics', 5);
         next = recordLastRead(next, {
-          route: `#/phonics/${r.sub || 'syllables'}`,
-          title: '發音與音節',
-          subtitle: '26 字母發音、拆音節、常見唸錯字',
+          route: `#/phonics/${r.sub || 'soundwall'}`,
+          title: '美式自然拼讀 Lab',
+          subtitle: '發音牆・Elkonin 推音格・CLOVER 畫弧・愛心字',
           progressPct: pct,
         });
       } else if (r.view === 'memory') {
@@ -316,8 +355,8 @@ export default function App() {
         const pct = getChapterPct(getActiveProfile(next).data, 'memory', 3);
         next = recordLastRead(next, {
           route: `#/memory/${r.sub || 'methods'}`,
-          title: '記單字方法',
-          subtitle: '16 組字根字首、12 組反義詞',
+          title: '記單字方法與字根樹',
+          subtitle: '16 組字根積木、12 組反義詞',
           progressPct: pct,
         });
       } else if (r.view === 'grammar') {
@@ -413,8 +452,9 @@ export default function App() {
   };
 
   const handleCycleSpeed = () => {
-    const speeds = [0.75, 0.85, 1.0];
-    const nextSpeed = speeds[(speeds.indexOf(pdata.speed) + 1) % speeds.length] ?? 0.85;
+    const speeds = [0.75, 0.9, 1.0];
+    const curIdx = speeds.indexOf(pdata.speed);
+    const nextSpeed = speeds[(curIdx + 1) % speeds.length] ?? 0.9;
     const next = cloneStore(store);
     getActiveProfile(next).data.speed = nextSpeed;
     saveStore(next);
@@ -447,7 +487,7 @@ export default function App() {
         setUpdateReady(true);
         toast.info(`偵測到新版教材 v${fresh.version}`, { id: 'update-check' });
       } else {
-        toast.success(`目前已是最新版 v${data?.manifest.version || '5.2.1'}`, { id: 'update-check' });
+        toast.success(`目前已是最新版 v${data?.manifest.version || '6.0.0'}`, { id: 'update-check' });
       }
     } catch {
       toast.info('目前為離線模式，連線後自動檢查更新', { id: 'update-check' });
@@ -477,30 +517,30 @@ export default function App() {
 
   const sidebarGroups = [
     {
-      label: '基礎',
+      label: '基礎拼讀與口說',
       items: [
-        { hash: '#/phonics/syllables', label: '發音與音節', icon: Volume2, active: route.view === 'phonics' },
-        { hash: '#/memory/methods', label: '記單字方法', icon: Brain, active: route.view === 'memory' },
-        { hash: '#/grammar/0', label: '常用句型', icon: Puzzle, active: route.view === 'grammar' },
+        { hash: '#/phonics/soundwall', label: '美式自然拼讀 Lab', icon: Volume2, active: route.view === 'phonics' },
+        { hash: '#/memory/methods', label: '字根樹記憶法', icon: Brain, active: route.view === 'memory' },
+        { hash: '#/grammar/0', label: '常用句型與排句', icon: Puzzle, active: route.view === 'grammar' },
         { hash: '#/office/office/0', label: '辦公室與日常英文', icon: Mail, active: route.view === 'office' },
       ],
     },
     {
-      label: '詞庫與練習',
+      label: '詞庫與互動實驗室',
       items: [
         { hash: '#/glossary', label: '300 常用詞表', icon: Search, active: route.view === 'glossary' },
-        { hash: '#/practice/pictures', label: '練習與看圖認字', icon: ImageIcon, active: route.view === 'practice' && route.sub === 'pictures' },
-        { hash: '#/practice/match', label: '詞彙配對', icon: Zap, active: route.view === 'practice' && route.sub === 'match' },
+        { hash: '#/practice/pictures', label: '3D 看圖認字 (5場景)', icon: ImageIcon, active: route.view === 'practice' && route.sub === 'pictures' },
+        { hash: '#/practice/match', label: '詞彙配對挑戰', icon: Zap, active: route.view === 'practice' && route.sub === 'match' },
         { hash: '#/practice/listen', label: '聽音選字', icon: Headphones, active: route.view === 'practice' && route.sub === 'listen' },
-        { hash: '#/practice/cards', label: '72 張閃卡', icon: Layers, active: route.view === 'practice' && route.sub === 'cards' },
+        { hash: '#/practice/cards', label: '72 張 3D 滑動閃卡', icon: Layers, active: route.view === 'practice' && route.sub === 'cards' },
       ],
     },
     {
-      label: '課程與面試',
+      label: '課程與外商面試',
       items: [
         { hash: '#/industry', label: '半導體產業地圖', icon: Layers, active: route.view === 'industry' },
-        { hash: '#/catalog', label: '12 週課程', icon: BookOpen, active: route.view === 'catalog' || route.view === 'week' },
-        { hash: '#/interview/0', label: '面試 32 題', icon: Mic, active: route.view === 'interview' },
+        { hash: '#/catalog', label: '12 週實戰課程', icon: BookOpen, active: route.view === 'catalog' || route.view === 'week' },
+        { hash: '#/interview/0', label: '外商一面 32 題', icon: Mic, active: route.view === 'interview' },
         { hash: '#/sop/0', label: '英文 SOP 6 份', icon: FileCheck2, active: route.view === 'sop' },
       ],
     },
@@ -510,8 +550,8 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <Toaster
         position="top-center"
-        offset={12}
-        mobileOffset={12}
+        offset={showScaffoldBar && !drawerOpen ? 130 : 68}
+        mobileOffset={showScaffoldBar && !drawerOpen ? 130 : 68}
         duration={1800}
         visibleToasts={2}
         theme={pdata.look === 'night' ? 'dark' : 'light'}
@@ -520,7 +560,7 @@ export default function App() {
 
       <div className="flex min-h-dvh w-full bg-[var(--bg)] text-[var(--ink)]">
         {/* Desktop Book TOC Sidebar */}
-        <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[272px] lg:shrink-0 lg:flex-col lg:border-r lg:border-[var(--border)] lg:bg-[var(--surface)]">
+        <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[276px] lg:shrink-0 lg:flex-col lg:border-r lg:border-[var(--border)] lg:bg-[var(--surface)]">
           <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] p-4">
             <div className="flex items-center gap-2.5 min-w-0">
               <span
@@ -558,7 +598,7 @@ export default function App() {
             >
               <span className="inline-flex items-center gap-2">
                 <Home className="size-4" />
-                <span>主頁與書籤</span>
+                <span>學習工作室主頁</span>
               </span>
               <span className="font-mono text-[12px] tabular-nums">{pdata.bookmarks.length}</span>
             </button>
@@ -594,7 +634,7 @@ export default function App() {
           </nav>
 
           <div className="border-t border-[var(--border)] px-4 py-3 font-mono text-[11.5px] text-[var(--ink-3)] tabular-nums">
-            v{data?.manifest.version || '5.2.1'} · 895 段語音
+            FabVoice v{data?.manifest.version || '6.0.0'} · 6 位聲線
           </div>
         </aside>
 
@@ -602,17 +642,24 @@ export default function App() {
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Sticky Native Topbar */}
           <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/92 pt-[env(safe-area-inset-top,0px)] backdrop-blur-md">
-            <div className="mx-auto flex w-full max-w-[680px] flex-col gap-2 px-4 py-2">
+            <div className="mx-auto flex w-full max-w-[740px] flex-col gap-2 px-4 py-2">
               <div className="flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => go('#/home')}
-                  className="flex min-h-[44px] items-center gap-2 min-w-0 cursor-pointer transition-transform duration-100 ease-out active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+                  className="flex min-h-[44px] items-center gap-2.5 min-w-0 cursor-pointer transition-transform duration-100 ease-out active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
                 >
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-ink)]">
+                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-ink)]">
                     <BookOpen className="size-4" />
                   </span>
-                  <span className="truncate text-[15px] font-semibold text-[var(--ink)]">FSE 英文手冊</span>
+                  <div className="flex min-w-0 flex-col text-left">
+                    <span className="truncate text-[14.5px] font-semibold leading-tight text-[var(--ink)]">
+                      FabVoice Studio
+                    </span>
+                    <span className="truncate text-[11px] leading-tight text-[var(--ink-3)]">
+                      FSE 半導體英文手冊
+                    </span>
+                  </div>
                 </button>
 
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -645,7 +692,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Clean Inline Single-Line Update Strip (NEVER floats over header!) */}
+              {/* Inline Single-Line Update Strip */}
               <div
                 id="update-banner"
                 hidden={!updateReady}
@@ -683,18 +730,25 @@ export default function App() {
           </header>
 
           {/* Main Content View */}
-          <main className="mx-auto w-full max-w-[680px] flex-1 px-4 pt-4 pb-[calc(88px+env(safe-area-inset-bottom,0px))] lg:pb-14">
+          <main className="mx-auto w-full max-w-[740px] flex-1 px-4 pt-5 pb-[calc(92px+env(safe-area-inset-bottom,0px))] lg:pb-16">
             {loadErr ? (
-              <div className="rounded-2xl border border-[var(--danger-border)] bg-[var(--danger-soft)] p-4 text-[14px] text-[var(--danger)]">
-                教材載入失敗：{loadErr}
+              <div className="flex flex-col items-start gap-3 rounded-[20px] border border-[var(--danger-border)] bg-[var(--danger-soft)] p-5 text-[14px] text-[var(--danger)]">
+                <div>教材載入失敗：{loadErr}</div>
+                <button
+                  type="button"
+                  onClick={() => void loadCurriculum()}
+                  className="min-h-[44px] rounded-xl bg-[var(--danger)] px-4 text-[13.5px] font-semibold text-[var(--danger-ink)] cursor-pointer"
+                >
+                  重新載入教材
+                </button>
               </div>
             ) : !data ? (
-              <div className="flex flex-col gap-3 py-6" aria-label="載入教材中">
-                <div className="h-8 w-52 rounded-xl bg-[var(--surface-tint)]" />
-                <div className="h-44 w-full rounded-2xl bg-[var(--surface-tint)]" />
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="h-28 rounded-2xl bg-[var(--surface-tint)]" />
-                  <div className="h-28 rounded-2xl bg-[var(--surface-tint)]" />
+              <div className="flex flex-col gap-4 py-6" aria-label="載入教材中">
+                <div className="h-8 w-56 rounded-xl bg-[var(--surface-tint)]" />
+                <div className="h-52 w-full rounded-[20px] bg-[var(--surface-tint)]" />
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="h-32 rounded-[20px] bg-[var(--surface-tint)]" />
+                  <div className="h-32 rounded-[20px] bg-[var(--surface-tint)]" />
                 </div>
               </div>
             ) : (
@@ -702,176 +756,178 @@ export default function App() {
                 key={routeKey}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.14 }}
+                transition={{ duration: motionTokens.duration.fast }}
               >
-                  {route.view === 'home' && (
-                    <HomeView
-                      data={data}
-                      store={store}
-                      profile={profile}
-                      overallPct={overallPct}
-                      onGo={go}
-                      onOpenProfile={() => openDrawerFrom()}
-                      onRemoveBookmark={handleToggleBookmark}
-                    />
-                  )}
-                  {route.view === 'catalog' && <CatalogView data={data} getWeekPct={getWeekPct} onGo={go} />}
-                  {route.view === 'industry' && (
-                    <IndustryView
-                      data={data}
-                      bookmarked={isBookmarked(pdata, 'ch_industry')}
-                      onToggleBookmark={() =>
-                        handleToggleBookmark('ch_industry', '#/industry', '半導體產業地圖', '產業背景')
+                {route.view === 'home' && (
+                  <HomeView
+                    data={data}
+                    store={store}
+                    profile={profile}
+                    overallPct={overallPct}
+                    getPhasePct={getPhasePct}
+                    onGo={go}
+                    onOpenProfile={() => openDrawerFrom()}
+                    onOpenTour={() => setTourOpen(true)}
+                    onRemoveBookmark={handleToggleBookmark}
+                  />
+                )}
+                {route.view === 'catalog' && <CatalogView data={data} getWeekPct={getWeekPct} onGo={go} />}
+                {route.view === 'industry' && (
+                  <IndustryView
+                    data={data}
+                    bookmarked={isBookmarked(pdata, 'ch_industry')}
+                    onToggleBookmark={() =>
+                      handleToggleBookmark('ch_industry', '#/industry', '半導體產業地圖', '產業背景')
+                    }
+                    onGo={go}
+                  />
+                )}
+                {route.view === 'phonics' && (
+                  <PhonicsView
+                    data={data}
+                    initialTab={route.sub}
+                    bookmarked={isBookmarked(pdata, 'ch_phonics')}
+                    onToggleBookmark={() =>
+                      handleToggleBookmark('ch_phonics', '#/phonics/soundwall', '美式自然拼讀 Lab', '基礎')
+                    }
+                    onGo={go}
+                  />
+                )}
+                {route.view === 'memory' && (
+                  <MemoryView
+                    data={data}
+                    initialTab={route.sub}
+                    bookmarked={isBookmarked(pdata, 'ch_memory')}
+                    onToggleBookmark={() =>
+                      handleToggleBookmark('ch_memory', '#/memory/methods', '字根樹記憶法', '基礎')
+                    }
+                    onGo={go}
+                  />
+                )}
+                {route.view === 'grammar' && (
+                  <GrammarView
+                    data={data}
+                    idx={route.idx}
+                    scaffold={pdata.scaffold}
+                    bookmarked={isBookmarked(pdata, `gram_${route.idx}`)}
+                    onToggleBookmark={() => {
+                      const l = data.grammar.lessons[Math.min(route.idx, data.grammar.lessons.length - 1)];
+                      handleToggleBookmark(`gram_${route.idx}`, `#/grammar/${route.idx}`, `常用句型：${l.short}`, '基礎');
+                    }}
+                    onGo={go}
+                  />
+                )}
+                {route.view === 'office' && (
+                  <OfficeView
+                    data={data}
+                    sub={route.sub}
+                    idx={route.idx}
+                    scaffold={pdata.scaffold}
+                    bookmarked={isBookmarked(pdata, `off_${route.sub}`)}
+                    onToggleBookmark={() =>
+                      handleToggleBookmark(`off_${route.sub}`, `#/office/${route.sub}`, '辦公室與日常英文', '基礎')
+                    }
+                    onGo={go}
+                  />
+                )}
+                {route.view === 'practice' && (
+                  <PracticeView
+                    data={data}
+                    sub={route.sub}
+                    profileData={pdata}
+                    onGradeCard={(cardId, rating) => {
+                      const res = gradeFlashcardInStore(store, cardId, rating);
+                      setStore(res.store);
+                      return res.label;
+                    }}
+                    onResetDue={(cardIds) => {
+                      const next = cloneStore(store);
+                      const d = getActiveProfile(next).data;
+                      for (const cid of cardIds) delete d.srs[cid];
+                      saveStore(next);
+                      setStore(next);
+                    }}
+                    onClearMistake={(id) => {
+                      const next = cloneStore(store);
+                      delete getActiveProfile(next).data.mistakes[id];
+                      saveStore(next);
+                      setStore(next);
+                      toast.success('已移出錯題本', { id: 'mistake-clear' });
+                    }}
+                    onGo={go}
+                  />
+                )}
+                {route.view === 'glossary' && <GlossaryView data={data} onGo={go} />}
+                {route.view === 'week' && (
+                  <WeekView
+                    data={data}
+                    week={data.weekMap[route.id] || data.weeks[0]}
+                    sub={route.sub}
+                    idx={route.idx}
+                    scaffold={pdata.scaffold}
+                    profileData={pdata}
+                    bookmarked={isBookmarked(pdata, `wk_${route.id}`)}
+                    onToggleBookmark={() => {
+                      const wk = data.weekMap[route.id] || data.weeks[0];
+                      handleToggleBookmark(`wk_${wk.id}`, `#/week/${wk.id}/vocab/0`, `第 ${wk.week} 週：${wk.title}`, '12 週主線');
+                    }}
+                    onRecordQuiz={(qKey, picked, ok, prompt, rightAnswer, tip) => {
+                      const next = touchActivity(store);
+                      const d = getActiveProfile(next).data;
+                      d.quizDone[qKey] = { picked, ok, at: new Date().toISOString() };
+                      if (!ok) {
+                        const prevM = d.mistakes[qKey];
+                        d.mistakes[qKey] = {
+                          id: qKey,
+                          prompt,
+                          rightAnswer,
+                          tip,
+                          count: (prevM?.count || 0) + 1,
+                          updatedAt: new Date().toISOString(),
+                        };
+                      } else {
+                        delete d.mistakes[qKey];
                       }
-                      onGo={go}
-                    />
-                  )}
-                  {route.view === 'phonics' && (
-                    <PhonicsView
-                      data={data}
-                      initialTab={route.sub}
-                      bookmarked={isBookmarked(pdata, 'ch_phonics')}
-                      onToggleBookmark={() =>
-                        handleToggleBookmark('ch_phonics', '#/phonics/syllables', '發音與音節', '基礎')
-                      }
-                      onGo={go}
-                    />
-                  )}
-                  {route.view === 'memory' && (
-                    <MemoryView
-                      data={data}
-                      initialTab={route.sub}
-                      bookmarked={isBookmarked(pdata, 'ch_memory')}
-                      onToggleBookmark={() =>
-                        handleToggleBookmark('ch_memory', '#/memory/methods', '記單字方法', '基礎')
-                      }
-                      onGo={go}
-                    />
-                  )}
-                  {route.view === 'grammar' && (
-                    <GrammarView
-                      data={data}
-                      idx={route.idx}
-                      scaffold={pdata.scaffold}
-                      bookmarked={isBookmarked(pdata, `gram_${route.idx}`)}
-                      onToggleBookmark={() => {
-                        const l = data.grammar.lessons[Math.min(route.idx, data.grammar.lessons.length - 1)];
-                        handleToggleBookmark(`gram_${route.idx}`, `#/grammar/${route.idx}`, `常用句型：${l.short}`, '基礎');
-                      }}
-                      onGo={go}
-                    />
-                  )}
-                  {route.view === 'office' && (
-                    <OfficeView
-                      data={data}
-                      sub={route.sub}
-                      idx={route.idx}
-                      scaffold={pdata.scaffold}
-                      bookmarked={isBookmarked(pdata, `off_${route.sub}`)}
-                      onToggleBookmark={() =>
-                        handleToggleBookmark(`off_${route.sub}`, `#/office/${route.sub}`, '辦公室與日常英文', '基礎')
-                      }
-                      onGo={go}
-                    />
-                  )}
-                  {route.view === 'practice' && (
-                    <PracticeView
-                      data={data}
-                      sub={route.sub}
-                      profileData={pdata}
-                      onGradeCard={(cardId, rating) => {
-                        const res = gradeFlashcardInStore(store, cardId, rating);
-                        setStore(res.store);
-                        return res.label;
-                      }}
-                      onResetDue={(cardIds) => {
-                        const next = cloneStore(store);
-                        const d = getActiveProfile(next).data;
-                        for (const cid of cardIds) delete d.srs[cid];
-                        saveStore(next);
-                        setStore(next);
-                      }}
-                      onClearMistake={(id) => {
-                        const next = cloneStore(store);
-                        delete getActiveProfile(next).data.mistakes[id];
-                        saveStore(next);
-                        setStore(next);
-                        toast.success('已移出錯題本', { id: 'mistake-clear' });
-                      }}
-                      onGo={go}
-                    />
-                  )}
-                  {route.view === 'glossary' && <GlossaryView data={data} onGo={go} />}
-                  {route.view === 'week' && (
-                    <WeekView
-                      data={data}
-                      week={data.weekMap[route.id] || data.weeks[0]}
-                      sub={route.sub}
-                      idx={route.idx}
-                      scaffold={pdata.scaffold}
-                      profileData={pdata}
-                      bookmarked={isBookmarked(pdata, `wk_${route.id}`)}
-                      onToggleBookmark={() => {
-                        const wk = data.weekMap[route.id] || data.weeks[0];
-                        handleToggleBookmark(`wk_${wk.id}`, `#/week/${wk.id}/vocab/0`, `第 ${wk.week} 週：${wk.title}`, '12 週主線');
-                      }}
-                      onRecordQuiz={(qKey, picked, ok, prompt, rightAnswer, tip) => {
-                        const next = touchActivity(store);
-                        const d = getActiveProfile(next).data;
-                        d.quizDone[qKey] = { picked, ok, at: new Date().toISOString() };
-                        if (!ok) {
-                          const prevM = d.mistakes[qKey];
-                          d.mistakes[qKey] = {
-                            id: qKey,
-                            prompt,
-                            rightAnswer,
-                            tip,
-                            count: (prevM?.count || 0) + 1,
-                            updatedAt: new Date().toISOString(),
-                          };
-                        } else {
-                          delete d.mistakes[qKey];
-                        }
-                        saveStore(next);
-                        setStore(next);
-                      }}
-                      onGo={go}
-                    />
-                  )}
-                  {route.view === 'interview' && (
-                    <InterviewView
-                      data={data}
-                      idx={route.idx}
-                      scaffold={pdata.scaffold}
-                      profileData={pdata}
-                      bookmarked={isBookmarked(pdata, `iv_${route.idx}`)}
-                      onToggleBookmark={() => {
-                        const q = data.interview.questions[Math.min(route.idx, data.interview.questions.length - 1)];
-                        handleToggleBookmark(`iv_${route.idx}`, `#/interview/${route.idx}`, `一面 ${q.id}：${q.questionZh}`, '外商一面');
-                      }}
-                      onSaveSlot={(key, val) => {
-                        const next = cloneStore(store);
-                        getActiveProfile(next).data.customSlots[key] = val;
-                        saveStore(next);
-                        setStore(next);
-                      }}
-                      onGo={go}
-                    />
-                  )}
-                  {route.view === 'sop' && (
-                    <SopView
-                      data={data}
-                      idx={route.idx}
-                      scaffold={pdata.scaffold}
-                      bookmarked={isBookmarked(pdata, `sop_${route.idx}`)}
-                      onToggleBookmark={() => {
-                        const proc = data.sop.procedures[Math.min(route.idx, data.sop.procedures.length - 1)];
-                        handleToggleBookmark(`sop_${route.idx}`, `#/sop/${route.idx}`, `SOP：${proc.shortTitle}`, '英文 SOP');
-                      }}
-                      onGo={go}
-                    />
-                  )}
-                </motion.div>
+                      saveStore(next);
+                      setStore(next);
+                    }}
+                    onGo={go}
+                  />
+                )}
+                {route.view === 'interview' && (
+                  <InterviewView
+                    data={data}
+                    idx={route.idx}
+                    scaffold={pdata.scaffold}
+                    profileData={pdata}
+                    bookmarked={isBookmarked(pdata, `iv_${route.idx}`)}
+                    onToggleBookmark={() => {
+                      const q = data.interview.questions[Math.min(route.idx, data.interview.questions.length - 1)];
+                      handleToggleBookmark(`iv_${route.idx}`, `#/interview/${route.idx}`, `一面 ${q.id}：${q.questionZh}`, '外商一面');
+                    }}
+                    onSaveSlot={(key, val) => {
+                      const next = cloneStore(store);
+                      getActiveProfile(next).data.customSlots[key] = val;
+                      saveStore(next);
+                      setStore(next);
+                    }}
+                    onGo={go}
+                  />
+                )}
+                {route.view === 'sop' && (
+                  <SopView
+                    data={data}
+                    idx={route.idx}
+                    scaffold={pdata.scaffold}
+                    bookmarked={isBookmarked(pdata, `sop_${route.idx}`)}
+                    onToggleBookmark={() => {
+                      const proc = data.sop.procedures[Math.min(route.idx, data.sop.procedures.length - 1)];
+                      handleToggleBookmark(`sop_${route.idx}`, `#/sop/${route.idx}`, `SOP：${proc.shortTitle}`, '英文 SOP');
+                    }}
+                    onGo={go}
+                  />
+                )}
+              </motion.div>
             )}
           </main>
         </div>
@@ -905,7 +961,7 @@ export default function App() {
               {active && (
                 <motion.span
                   layoutId="bottom-nav-pill"
-                  transition={{ type: 'spring', stiffness: 460, damping: 34, mass: 0.7 }}
+                  transition={springs.snappy}
                   className="absolute inset-0 -z-10 rounded-xl bg-[var(--accent-soft)]"
                 />
               )}
@@ -930,6 +986,10 @@ export default function App() {
         version={data?.manifest.version}
         updatedAt={data?.manifest.updatedAt}
         onCheckUpdate={handleCheckUpdate}
+        onReplayTour={() => {
+          setDrawerOpen(false);
+          setTourOpen(true);
+        }}
         onSelectProfile={(id) => {
           const next = cloneStore(store);
           next.activeProfileId = id;
@@ -943,6 +1003,17 @@ export default function App() {
           getActiveProfile(next).data.look = look;
           saveStore(next);
           setStore(next);
+        }}
+      />
+
+      {/* 3-Step Interactive Beginner Coach Spotlight */}
+      <BeginnerCoachTour
+        open={tourOpen}
+        onClose={markTourComplete}
+        onComplete={markTourComplete}
+        onGo={(hash) => {
+          markTourComplete();
+          go(hash);
         }}
       />
     </MotionConfig>

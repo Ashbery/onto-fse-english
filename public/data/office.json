@@ -7,45 +7,264 @@
       "short": "辦公室日常",
       "desc": "早安寒暄、借東西、問進度、請假與交接",
       "items": [
-        { "id": "off01", "tag": "早安打招呼", "en": "Good morning! How is your day going so far?", "syllables": "gud MOR-ning! how iz yor day GO-ing so far?", "zh": "早安！今天到目前為止過得順利嗎？", "tip": "茶水間或進辦公室遇見外籍同事最自然不尷尬的開場。", "audioId": "off_01" },
-        { "id": "off02", "tag": "客氣請教同事", "en": "Excuse me, do you have a quick minute to look at this?", "syllables": "ik-SKYOOZ mee, doo yoo hav a kwik MI-nit too luk at this?", "zh": "不好意思，方便借您一分鐘看一下這個嗎？", "tip": "加上 quick minute，對方壓力小且非常樂意幫忙。", "audioId": "off_02" },
-        { "id": "off03", "tag": "手邊正忙先約時間", "en": "I am in the middle of a task right now. Can I get back to you in twenty minutes?", "syllables": "ai am in the MI-dul uv a task rait now. kan ai get bak too yoo in TWEN-tee MI-nits?", "zh": "我手邊剛好在忙一件事，二十分鐘後回覆您可以嗎？", "tip": "婉拒當下插隊又顯得負責有禮貌。", "audioId": "off_03" },
-        { "id": "off04", "tag": "主動提醒交接", "en": "Before I head out, here is the status handover for the next shift.", "syllables": "bi-FOR ai hed owt, heer iz the STAY-tus HAND-o-ver for the nekst shift.", "zh": "下班離開前，這是我整理給下一班的狀態交接。", "tip": "head out＝離開下班，外商口語超常用。", "audioId": "off_04" },
-        { "id": "off05", "tag": "請假溝通", "en": "I would like to request one day of personal leave next Friday.", "syllables": "ai wud laik too re-KWEST wun day uv PER-su-nul leev nekst FRAI-day.", "zh": "我想申請下週五請一天事假。", "tip": "病假＝sick leave、特休年假＝annual leave。", "audioId": "off_05" },
-        { "id": "off06", "tag": "辦公室借物", "en": "Could I borrow your label printer for a few minutes?", "syllables": "kud ai BO-ro yor LAY-bul PRIN-ter for a fyoo MI-nits?", "zh": "可以借用您的標籤機幾分鐘嗎？", "tip": "替換 charger（充電器）／adapter（轉接頭）全適用。", "audioId": "off_06" },
-        { "id": "off07", "tag": "感謝隊友相助", "en": "Thanks a lot for covering for me today. I really appreciate it.", "syllables": "thanks a lot for KU-ve-ring for mee too-DAY. ai REE-lee a-PREE-shee-ayt it.", "zh": "非常謝謝你今天幫我頂班支援，真的很感激。", "tip": "cover for someone＝幫人代班／支援。", "audioId": "off_07" },
-        { "id": "off08", "tag": "詢問負責窗口", "en": "Who is the right point of contact for spare parts?", "syllables": "hoo iz the rait point uv KON-takt for spair parts?", "zh": "請問備料相關要聯絡哪一位窗口？", "tip": "point of contact（POC）是外商每天必講的「負責窗口」。", "audioId": "off_08" }
-      ]
+        {
+          "id": "off01",
+          "tag": "早安打招呼",
+          "en": "Good morning! How is your day going so far?",
+          "syllables": "Good MORN · ing! How is your day GO · ing so far?",
+          "zh": "早安！今天到目前為止過得順利嗎？",
+          "tip": "茶水間或進辦公室遇見外籍同事最自然不尷尬的開場。",
+          "audioId": "off_01",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "off02",
+          "tag": "客氣請教同事",
+          "en": "Excuse me, do you have a quick minute to look at this?",
+          "syllables": "Ex · CUSE me, do you have a quick MIN · ute to look at this?",
+          "zh": "不好意思，方便借您一分鐘看一下這個嗎？",
+          "tip": "加上 quick minute，對方壓力小且非常樂意幫忙。",
+          "audioId": "off_02",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "off03",
+          "tag": "手邊正忙先約時間",
+          "en": "I am in the middle of a task right now. Can I get back to you in twenty minutes?",
+          "syllables": "I am in the MID · dle of a task right now. Can I get back to you in TWEN · ty MIN · utes?",
+          "zh": "我手邊剛好在忙一件事，二十分鐘後回覆您可以嗎？",
+          "tip": "婉拒當下插隊又顯得負責有禮貌。",
+          "audioId": "off_03",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "off04",
+          "tag": "主動提醒交接",
+          "en": "Before I head out, here is the status handover for the next shift.",
+          "syllables": "Be · FORE I head out, here is the STA · tus HAND · o · ver for the next shift.",
+          "zh": "下班離開前，這是我整理給下一班的狀態交接。",
+          "tip": "head out＝離開下班，外商口語超常用。",
+          "audioId": "off_04",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "off05",
+          "tag": "請假溝通",
+          "en": "I would like to request one day of personal leave next Friday.",
+          "syllables": "I would like to re · QUEST one day of PER · son · al leave next FRI · day.",
+          "zh": "我想申請下週五請一天事假。",
+          "tip": "病假＝sick leave、特休年假＝annual leave。",
+          "audioId": "off_05",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "off06",
+          "tag": "辦公室借物",
+          "en": "Could I borrow your label printer for a few minutes?",
+          "syllables": "Could I BOR · row your LA · bel PRIN · ter for a few MIN · utes?",
+          "zh": "可以借用您的標籤機幾分鐘嗎？",
+          "tip": "替換 charger（充電器）／adapter（轉接頭）全適用。",
+          "audioId": "off_06",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "off07",
+          "tag": "感謝隊友相助",
+          "en": "Thanks a lot for covering for me today. I really appreciate it.",
+          "syllables": "Thanks a lot for COV · er · ing for me to · DAY. I REAL · ly ap · PRE · ci · ate it.",
+          "zh": "非常謝謝你今天幫我頂班支援，真的很感激。",
+          "tip": "cover for someone＝幫人代班／支援。",
+          "audioId": "off_07",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "off08",
+          "tag": "詢問負責窗口",
+          "en": "Who is the right point of contact for spare parts?",
+          "syllables": "Who is the right point of CON · tact for spare parts?",
+          "zh": "請問備料相關要聯絡哪一位窗口？",
+          "tip": "point of contact（POC）是外商每天必講的「負責窗口」。",
+          "audioId": "off_08",
+          "voiceKey": "peer_m_casual"
+        }
+      ],
+      "voiceKey": "peer_m_casual"
     },
     {
       "id": "meeting",
       "short": "線上會議",
       "desc": "Teams / Zoom 開場、分享畫面、沒聽懂與收尾",
       "items": [
-        { "id": "mtg01", "tag": "檢查麥克風", "en": "Hi everyone, sorry, I was on mute. Can you hear me now?", "syllables": "hai EV-ree-wun, SO-ree, ai wuz on myoot. kan yoo heer mee now?", "zh": "大家好，抱歉剛才忘記開麥克風。現在聽得到我嗎？", "tip": "跨國視訊會議一週至少講三次的真實救場句！", "audioId": "mtg_01" },
-        { "id": "mtg02", "tag": "分享螢幕畫面", "en": "Let me share my screen so we can review the log together.", "syllables": "let mee shair mai skreen so wee kan re-VYOO the log too-GE-ther.", "zh": "讓我分享螢幕，大家一起看紀錄檔。", "tip": "接著問一句「Can everyone see my screen?」確認大家看得到。", "audioId": "mtg_02" },
-        { "id": "mtg03", "tag": "禮貌插話補充", "en": "Sorry to jump in, may I add one quick update from the site?", "syllables": "SO-ree too jump in, may ai ad wun kwik UP-dayt from the sait?", "zh": "不好意思插句話，我可以補充一個現場最新進度嗎？", "tip": "jump in 比 interrupt 聽起來更自然友善。", "audioId": "mtg_03" },
-        { "id": "mtg04", "tag": "網路卡頓請重說", "en": "Your audio broke up for a moment. Could you repeat the last sentence?", "syllables": "yor O-dee-o brok up for a MO-ment. kud yoo re-PEET the last SEN-tens?", "zh": "您剛才聲音斷了一下，可以重複最後一句嗎？", "tip": "完全不用不好意思，老外開會也天天說這句。", "audioId": "mtg_04" },
-        { "id": "mtg05", "tag": "確認待辦事項", "en": "Just to recap our action items, I will collect the logs and send them by five.", "syllables": "just too REE-kap owr AK-shun AI-temz, ai wil ku-LEKT the logz and send them bai faiv.", "zh": "確認一下待辦事項：我會蒐集紀錄檔並在五點前寄出。", "tip": "recap（簡短回顧）＋ action items（待辦）是外商最愛的收尾方式。", "audioId": "mtg_05" },
-        { "id": "mtg06", "tag": "請對方打在聊天室", "en": "Could you drop that part number in the chat box, please?", "syllables": "kud yoo drop that part NUM-ber in the chat boks, pleez?", "zh": "可以麻煩把那個料號貼在聊天室嗎？", "tip": "遇到長串英文名詞或料號，請對方打字在 chat box 最保險！", "audioId": "mtg_06" },
-        { "id": "mtg07", "tag": "改約會議時間", "en": "I have a conflict at two. Can we reschedule to three thirty?", "syllables": "ai hav a KON-flikt at too. kan wee ree-SKE-jool too three THER-tee?", "zh": "我兩點有衝堂，我們可以改到三點半嗎？", "tip": "have a conflict＝時間衝堂。", "audioId": "mtg_07" },
-        { "id": "mtg08", "tag": "會議結束道別", "en": "Thanks everyone for joining. I will follow up by email shortly.", "syllables": "thanks EV-ree-wun for JOI-ning. ai wil FO-lo up bai EE-mayl SHORT-lee.", "zh": "謝謝大家參與，我稍後會用電子郵件追蹤後續。", "tip": "follow up by email＝寄出會議追蹤信。", "audioId": "mtg_08" }
-      ]
+        {
+          "id": "mtg01",
+          "tag": "檢查麥克風",
+          "en": "Hi everyone, sorry, I was on mute. Can you hear me now?",
+          "syllables": "Hi EV · ery · one, SOR · ry, I was on mute. Can you hear me now?",
+          "zh": "大家好，抱歉剛才忘記開麥克風。現在聽得到我嗎？",
+          "tip": "跨國視訊會議一週至少講三次的真實救場句！",
+          "audioId": "mtg_01",
+          "voiceKey": "lead_m_uk"
+        },
+        {
+          "id": "mtg02",
+          "tag": "分享螢幕畫面",
+          "en": "Let me share my screen so we can review the log together.",
+          "syllables": "Let me share my screen so we can re · VIEW the log to · GETH · er.",
+          "zh": "讓我分享螢幕，大家一起看紀錄檔。",
+          "tip": "接著問一句「Can everyone see my screen?」確認大家看得到。",
+          "audioId": "mtg_02",
+          "voiceKey": "lead_m_uk"
+        },
+        {
+          "id": "mtg03",
+          "tag": "禮貌插話補充",
+          "en": "Sorry to jump in, may I add one quick update from the site?",
+          "syllables": "SOR · ry to jump in, may I add one quick UP · date from the site?",
+          "zh": "不好意思插句話，我可以補充一個現場最新進度嗎？",
+          "tip": "jump in 比 interrupt 聽起來更自然友善。",
+          "audioId": "mtg_03",
+          "voiceKey": "lead_m_uk"
+        },
+        {
+          "id": "mtg04",
+          "tag": "網路卡頓請重說",
+          "en": "Your audio broke up for a moment. Could you repeat the last sentence?",
+          "syllables": "Your AU · di · o broke up for a MO · ment. Could you re · PEAT the last SEN · tence?",
+          "zh": "您剛才聲音斷了一下，可以重複最後一句嗎？",
+          "tip": "完全不用不好意思，老外開會也天天說這句。",
+          "audioId": "mtg_04",
+          "voiceKey": "lead_m_uk"
+        },
+        {
+          "id": "mtg05",
+          "tag": "確認待辦事項",
+          "en": "Just to recap our action items, I will collect the logs and send them by five.",
+          "syllables": "Just to RE · cap our AC · tion I · tems, I will col · LECT the logs and send them by five.",
+          "zh": "確認一下待辦事項：我會蒐集紀錄檔並在五點前寄出。",
+          "tip": "recap（簡短回顧）＋ action items（待辦）是外商最愛的收尾方式。",
+          "audioId": "mtg_05",
+          "voiceKey": "lead_m_uk"
+        },
+        {
+          "id": "mtg06",
+          "tag": "請對方打在聊天室",
+          "en": "Could you drop that part number in the chat box, please?",
+          "syllables": "Could you drop that part NUM · ber in the chat box, please?",
+          "zh": "可以麻煩把那個料號貼在聊天室嗎？",
+          "tip": "遇到長串英文名詞或料號，請對方打字在 chat box 最保險！",
+          "audioId": "mtg_06",
+          "voiceKey": "lead_m_uk"
+        },
+        {
+          "id": "mtg07",
+          "tag": "改約會議時間",
+          "en": "I have a conflict at two. Can we reschedule to three thirty?",
+          "syllables": "I have a CON · flict at two. Can we re · SCHED · ule to three THIR · ty?",
+          "zh": "我兩點有衝堂，我們可以改到三點半嗎？",
+          "tip": "have a conflict＝時間衝堂。",
+          "audioId": "mtg_07",
+          "voiceKey": "lead_m_uk"
+        },
+        {
+          "id": "mtg08",
+          "tag": "會議結束道別",
+          "en": "Thanks everyone for joining. I will follow up by email shortly.",
+          "syllables": "Thanks EV · ery · one for JOIN · ing. I will FOL · low up by E · mail SHORT · ly.",
+          "zh": "謝謝大家參與，我稍後會用電子郵件追蹤後續。",
+          "tip": "follow up by email＝寄出會議追蹤信。",
+          "audioId": "mtg_08",
+          "voiceKey": "lead_m_uk"
+        }
+      ],
+      "voiceKey": "lead_m_uk"
     },
     {
       "id": "daily",
       "short": "生活與出差",
       "desc": "機場、海關、飯店、點餐、搭車與緊急求助",
       "items": [
-        { "id": "day01", "tag": "機場報到選位", "en": "Hello, I would like to check in for my flight. An aisle seat, please.", "syllables": "he-LO, ai wud laik too chek in for mai flait. an ail seet, pleez.", "zh": "您好，我要辦理登機報到。請給我靠走道的座位。", "tip": "aisle（唸 ail，s 不發音）＝走道位；window seat＝靠窗位。", "audioId": "day_01" },
-        { "id": "day02", "tag": "過海關答目的", "en": "I am visiting for a one-week technical training at our company office.", "syllables": "ai am VI-zi-ting for a wun-week TEK-ni-kul TRAY-ning at owr KUM-pa-nee O-fis.", "zh": "我這次來參加公司辦公室為期一週的技術訓練。", "tip": "簡短清楚交代目的與天數，並備妥電子行程表。", "audioId": "day_02" },
-        { "id": "day03", "tag": "飯店辦理入住", "en": "Hi, I have a reservation under my name. What time is breakfast?", "syllables": "hai, ai hav a re-zer-VAY-shun UN-der mai naym. wut taim iz BREK-fast?", "zh": "嗨，我有預約訂房（以我名字訂的）。請問早餐幾點開始？", "tip": "入住順便問 Wi-Fi password 和 check-out time 最省事。", "audioId": "day_03" },
-        { "id": "day04", "tag": "飯店退房要收據", "en": "I am checking out now. Could I get an itemized receipt for my company?", "syllables": "ai am CHE-king owt now. kud ai get an AI-te-maizd re-SEET for mai KUM-pa-nee?", "zh": "我要辦理退房，請問可以給我一張公司報帳用的明細收據嗎？", "tip": "itemized receipt＝逐項明細收據，外商財務報帳最常要求！", "audioId": "day_04" },
-        { "id": "day05", "tag": "餐廳點餐外帶", "en": "Can I get this combo to go, no ice in the drink, please?", "syllables": "kan ai get this KOM-bo too go, no ais in the drink, pleez?", "zh": "請問這份套餐可以外帶嗎？飲料去冰，謝謝。", "tip": "for here（內用）／to go（外帶）／less ice（少冰）。", "audioId": "day_05" },
-        { "id": "day06", "tag": "搭計程車報地址", "en": "Could you take me to this address, please? How long will it take?", "syllables": "kud yoo tayk mee too this a-DRES, pleez? how long wil it tayk?", "zh": "可以載我去這個地址嗎？大約需要多久？", "tip": "把手機螢幕上的英文地址放大給司機看最零失誤。", "audioId": "day_06" },
-        { "id": "day07", "tag": "問路找方向", "en": "Excuse me, could you tell me how to get to the nearest subway station?", "syllables": "ik-SKYOOZ mee, kud yoo tel mee how too get too the NEER-ist SUB-way STAY-shun?", "zh": "不好意思，請問怎麼走到最近的地鐵站？", "tip": "加上 Excuse me 開頭，路人都很友善。", "audioId": "day_07" },
-        { "id": "day08", "tag": "藥局或急難求助", "en": "I have a slight fever and headache. What medicine do you recommend?", "syllables": "ai hav a slait FEE-ver and HE-dayk. wut ME-di-sin doo yoo re-ku-MEND?", "zh": "我有點發燒和頭痛，請問您推薦哪一種藥？", "tip": "出差在外記住這句，臨時不舒服也能冷靜求醫買藥。", "audioId": "day_08" }
-      ]
+        {
+          "id": "day01",
+          "tag": "機場報到選位",
+          "en": "Hello, I would like to check in for my flight. An aisle seat, please.",
+          "syllables": "Hel · LO, I would like to check in for my flight. An aisle seat, please.",
+          "zh": "您好，我要辦理登機報到。請給我靠走道的座位。",
+          "tip": "aisle（s 是靜音愛心字母，雙母音 ai 唸長音 i，像 eye + l）＝走道位；window seat＝靠窗位。",
+          "audioId": "day_01",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "day02",
+          "tag": "過海關答目的",
+          "en": "I am visiting for a one-week technical training at our company office.",
+          "syllables": "I am VIS · it · ing for a one-week TECH · ni · cal TRAIN · ing at our COM · pa · ny OF · fice.",
+          "zh": "我這次來參加公司辦公室為期一週的技術訓練。",
+          "tip": "簡短清楚交代目的與天數，並備妥電子行程表。",
+          "audioId": "day_02",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "day03",
+          "tag": "飯店辦理入住",
+          "en": "Hi, I have a reservation under my name. What time is breakfast?",
+          "syllables": "Hi, I have a res · er · VA · tion UN · der my name. What time is BREAK · fast?",
+          "zh": "嗨，我有預約訂房（以我名字訂的）。請問早餐幾點開始？",
+          "tip": "入住順便問 Wi-Fi password 和 check-out time 最省事。",
+          "audioId": "day_03",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "day04",
+          "tag": "飯店退房要收據",
+          "en": "I am checking out now. Could I get an itemized receipt for my company?",
+          "syllables": "I am CHECK · ing out now. Could I get an I · tem · ized re · CEIPT for my COM · pa · ny?",
+          "zh": "我要辦理退房，請問可以給我一張公司報帳用的明細收據嗎？",
+          "tip": "itemized receipt＝逐項明細收據，外商財務報帳最常要求！",
+          "audioId": "day_04",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "day05",
+          "tag": "餐廳點餐外帶",
+          "en": "Can I get this combo to go, no ice in the drink, please?",
+          "syllables": "Can I get this COM · bo to go, no ice in the drink, please?",
+          "zh": "請問這份套餐可以外帶嗎？飲料去冰，謝謝。",
+          "tip": "for here（內用）／to go（外帶）／less ice（少冰）。",
+          "audioId": "day_05",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "day06",
+          "tag": "搭計程車報地址",
+          "en": "Could you take me to this address, please? How long will it take?",
+          "syllables": "Could you take me to this ad · DRESS, please? How long will it take?",
+          "zh": "可以載我去這個地址嗎？大約需要多久？",
+          "tip": "把手機螢幕上的英文地址放大給司機看最零失誤。",
+          "audioId": "day_06",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "day07",
+          "tag": "問路找方向",
+          "en": "Excuse me, could you tell me how to get to the nearest subway station?",
+          "syllables": "Ex · CUSE me, could you tell me how to get to the NEAR · est SUB · way STA · tion?",
+          "zh": "不好意思，請問怎麼走到最近的地鐵站？",
+          "tip": "加上 Excuse me 開頭，路人都很友善。",
+          "audioId": "day_07",
+          "voiceKey": "peer_m_casual"
+        },
+        {
+          "id": "day08",
+          "tag": "藥局或急難求助",
+          "en": "I have a slight fever and headache. What medicine do you recommend?",
+          "syllables": "I have a slight FE · ver and HEAD · ache. What MED · i · cine do you rec · om · MEND?",
+          "zh": "我有點發燒和頭痛，請問您推薦哪一種藥？",
+          "tip": "出差在外記住這句，臨時不舒服也能冷靜求醫買藥。",
+          "audioId": "day_08",
+          "voiceKey": "peer_m_casual"
+        }
+      ],
+      "voiceKey": "peer_m_casual"
     }
   ],
   "emails": [

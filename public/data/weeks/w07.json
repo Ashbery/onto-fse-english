@@ -8,18 +8,242 @@
   "oneLine": "拿到整頁英文 Procedure 別怕！認得這 12 個文件高頻字，搭配「四框速讀法」，不用逐字翻譯就能在 30 秒內抓出重點與停手紅線。",
   "diagram": "sop",
   "vocab": [
-    { "id": "v01", "en": "purpose", "syllables": "PER-pus", "mouthTip": "重音在第一音節 PER，後面接輕輕的 pus，別唸成「婆-波斯」。", "zh": "目的、用途（SOP 第一框）", "analogy": "看英文文件第一眼先掃 Purpose，三秒就知道這份程序要幹嘛。", "exampleEn": "The purpose of this procedure is to reinstall the protective cover.", "exampleZh": "這份程序的目的是重新安裝保護蓋。", "gloss": [{ "en": "reinstall", "zh": "重新安裝" }, { "en": "protective cover", "zh": "保護蓋" }], "audioWord": "w07_v01_word", "audioEx": "w07_v01_ex" },
-    { "id": "v02", "en": "pre-condition", "syllables": "pree-kun-DI-shun", "mouthTip": "pre（事前）+ condition（條件），重音在 DI。", "zh": "前置條件、動工前狀態", "analogy": "開工前必須先滿足的條件，例如斷電、氣壓歸零、在維護模式。", "exampleEn": "Check all pre-conditions before opening the chamber.", "exampleZh": "打開腔體前先確認所有前置條件。", "gloss": [{ "en": "chamber", "zh": "腔體" }], "audioWord": "w07_v02_word", "audioEx": "w07_v02_ex" },
-    { "id": "v03", "en": "caution", "syllables": "KO-shun", "mouthTip": "重音在 KO，跟 Warning 一起是英文文件裡的黃紅燈。", "zh": "注意、警語（避免損壞設備）", "analogy": "Warning 通常關乎人身安全，Caution 通常關乎精密設備不要弄壞。", "exampleEn": "Read every warning and caution box before touching the module.", "exampleZh": "碰觸模組前，先讀完每個警告與注意框。", "gloss": [{ "en": "warning", "zh": "警告" }, { "en": "module", "zh": "模組" }], "audioWord": "w07_v03_word", "audioEx": "w07_v03_ex" },
-    { "id": "v04", "en": "fastener", "syllables": "FA-se-ner", "mouthTip": "t 不發音！直接唸「法-瑟-訥」，涵蓋螺絲、螺栓與固定件。", "zh": "緊固件（螺絲、螺栓等統稱）", "analogy": "英文 SOP 很愛用 fastener 統稱所有固定螺絲，別被嚇到。", "exampleEn": "Inspect all fasteners for visible damage before reuse.", "exampleZh": "重複使用前，檢查所有螺絲有無目視損傷。", "gloss": [{ "en": "visible damage", "zh": "目視損傷" }, { "en": "reuse", "zh": "重複使用" }], "audioWord": "w07_v04_word", "audioEx": "w07_v04_ex" },
-    { "id": "v05", "en": "thread", "syllables": "THRED", "mouthTip": "th 舌尖輕吐氣，單音節唸「斯雷德」。", "zh": "螺牙、螺紋", "analogy": "鎖螺絲時如果滑牙或卡死（damaged thread），必須立刻停手不可硬鎖。", "exampleEn": "Stop immediately if a thread is damaged.", "exampleZh": "如果螺牙受損，立刻停手。", "gloss": [{ "en": "immediately", "zh": "立刻" }, { "en": "damaged", "zh": "受損的" }], "audioWord": "w07_v05_word", "audioEx": "w07_v05_ex" },
-    { "id": "v06", "en": "tighten", "syllables": "TAI-tun", "mouthTip": "gh 不發音，重音在 TAI，相反詞是 loosen（轉鬆）。", "zh": "鎖緊、旋緊", "analogy": "SOP 必看順序：對角鎖緊（cross pattern）或依圖面編號鎖緊。", "exampleEn": "Tighten the screws in the drawing sequence.", "exampleZh": "依照圖面順序鎖緊螺絲。", "gloss": [{ "en": "drawing sequence", "zh": "圖面順序" }], "audioWord": "w07_v06_word", "audioEx": "w07_v06_ex" },
-    { "id": "v07", "en": "seated", "syllables": "SEE-tid", "mouthTip": "seat（坐穩）+ ed，形容零件「完全裝妥、服貼定位」。", "zh": "貼合到位、裝穩妥", "analogy": "外殼沒蓋平、電路板金手指沒插到底，就是 not seated properly。", "exampleEn": "Verify that the cover is properly seated.", "exampleZh": "確認保護蓋已經妥善貼合到位。", "gloss": [{ "en": "properly", "zh": "妥善地" }], "audioWord": "w07_v07_word", "audioEx": "w07_v07_ex" },
-    { "id": "v08", "en": "deviation", "syllables": "dee-vee-AY-shun", "mouthTip": "重音在 AY，指「偏離標準規範或圖面」。", "zh": "偏差、異常偏離", "analogy": "實物跟圖面不符、數值跑出公差，不要自己硬改，先回報 deviation。", "exampleEn": "Report any deviation instead of guessing.", "exampleZh": "遇到任何偏差都要回報，不要用猜的。", "gloss": [{ "en": "instead of", "zh": "而不是" }, { "en": "guessing", "zh": "猜測" }], "audioWord": "w07_v08_word", "audioEx": "w07_v08_ex" },
-    { "id": "v09", "en": "release", "syllables": "re-LEES", "mouthTip": "重音在第二音節 LEES，半導體廠每天必講的動詞。", "zh": "放行（交還給產線生產）", "analogy": "維修驗證完全通過後，把機台交回給晶圓廠跑片就叫 release the tool。", "exampleEn": "Do not release the tool until all checks pass.", "exampleZh": "在所有檢查通過前，不要放行機台。", "gloss": [{ "en": "until", "zh": "直到…為止" }], "audioWord": "w07_v09_word", "audioEx": "w07_v09_ex" },
-    { "id": "v10", "en": "bypass", "syllables": "BAI-pas", "mouthTip": "by + pass，重音在 BAI，工程安全大忌字。", "zh": "繞過、短接（安全連鎖）", "analogy": "絕不可為了求快而 bypass 安全門開關（interlock）或驗證步驟。", "exampleEn": "Never bypass a safety interlock during service.", "exampleZh": "維修期間絕不可繞過安全連鎖開關。", "gloss": [{ "en": "interlock", "zh": "安全連鎖開關" }], "audioWord": "w07_v10_word", "audioEx": "w07_v10_ex" },
-    { "id": "v11", "en": "checklist", "syllables": "CHEK-list", "mouthTip": "check + list，發音非常直覺。", "zh": "檢查表、點檢清單", "analogy": "裝機、保養與驗收最後都要逐項打勾簽名的書面紀錄。", "exampleEn": "Complete the checklist after verifying the machine.", "exampleZh": "驗證完機台後，完成點檢清單。", "gloss": [{ "en": "complete", "zh": "完成" }], "audioWord": "w07_v11_word", "audioEx": "w07_v11_ex" },
-    { "id": "v12", "en": "stop condition", "syllables": "stop kun-DI-shun", "mouthTip": "SOP 第四框的核心詞：何時必須立刻停手。", "zh": "停手條件、中止紅線", "analogy": "面試考 SOP 最常追問「什麼時候你會停手？」就是考這個框。", "exampleEn": "Always check the stop conditions before starting work.", "exampleZh": "開工前一定要先看清楚停手條件。", "gloss": [{ "en": "starting work", "zh": "開始作業" }], "audioWord": "w07_v12_word", "audioEx": "w07_v12_ex" }
+    {
+      "id": "v01",
+      "en": "purpose",
+      "syllables": "PUR · pose",
+      "mouthTip": "重音在第一拍 R 控音節 PUR（pur · pose），第二拍非重音輕輕帶過。",
+      "zh": "目的、用途（SOP 第一框）",
+      "analogy": "看英文文件第一眼先掃 Purpose，三秒就知道這份程序要幹嘛。",
+      "exampleEn": "The purpose of this procedure is to reinstall the protective cover.",
+      "exampleZh": "這份程序的目的是重新安裝保護蓋。",
+      "gloss": [
+        {
+          "en": "reinstall",
+          "zh": "重新安裝"
+        },
+        {
+          "en": "protective cover",
+          "zh": "保護蓋"
+        }
+      ],
+      "audioWord": "w07_v01_word",
+      "audioEx": "w07_v01_ex"
+    },
+    {
+      "id": "v02",
+      "en": "pre-condition",
+      "syllables": "pre-con · DI · tion",
+      "mouthTip": "pre（事前）+ condition（條件），重音在 DI。",
+      "zh": "前置條件、動工前狀態",
+      "analogy": "開工前必須先滿足的條件，例如斷電、氣壓歸零、在維護模式。",
+      "exampleEn": "Check all pre-conditions before opening the chamber.",
+      "exampleZh": "打開腔體前先確認所有前置條件。",
+      "gloss": [
+        {
+          "en": "chamber",
+          "zh": "腔體"
+        }
+      ],
+      "audioWord": "w07_v02_word",
+      "audioEx": "w07_v02_ex"
+    },
+    {
+      "id": "v03",
+      "en": "caution",
+      "syllables": "CAU · tion",
+      "mouthTip": "重音在第一拍雙母音音節 CAU（au 合發開闊短 o 音），後接字尾 -tion，與 Warning 同屬黃紅燈警語。",
+      "zh": "注意、警語（避免損壞設備）",
+      "analogy": "Warning 通常關乎人身安全，Caution 通常關乎精密設備不要弄壞。",
+      "exampleEn": "Read every warning and caution box before touching the module.",
+      "exampleZh": "碰觸模組前，先讀完每個警告與注意框。",
+      "gloss": [
+        {
+          "en": "warning",
+          "zh": "警告"
+        },
+        {
+          "en": "module",
+          "zh": "模組"
+        }
+      ],
+      "audioWord": "w07_v03_word",
+      "audioEx": "w07_v03_ex"
+    },
+    {
+      "id": "v04",
+      "en": "fastener",
+      "syllables": "FAS · ten · er",
+      "mouthTip": "中間 t 是靜音愛心字母（跟 listen 一樣）！跳過 t 順順唸 fas · ten · er，涵蓋螺絲、螺栓與固定件。",
+      "zh": "緊固件（螺絲、螺栓等統稱）",
+      "analogy": "英文 SOP 很愛用 fastener 統稱所有固定螺絲，別被嚇到。",
+      "exampleEn": "Inspect all fasteners for visible damage before reuse.",
+      "exampleZh": "重複使用前，檢查所有螺絲有無目視損傷。",
+      "gloss": [
+        {
+          "en": "visible damage",
+          "zh": "目視損傷"
+        },
+        {
+          "en": "reuse",
+          "zh": "重複使用"
+        }
+      ],
+      "audioWord": "w07_v04_word",
+      "audioEx": "w07_v04_ex"
+    },
+    {
+      "id": "v05",
+      "en": "thread",
+      "syllables": "thread",
+      "mouthTip": "開頭 th 舌尖輕伸上下門牙間吹氣再捲舌接 r，ea 在此例外唸短 e（同 head），全字只有 1 拍。",
+      "zh": "螺牙、螺紋",
+      "analogy": "鎖螺絲時如果滑牙或卡死（damaged thread），必須立刻停手不可硬鎖。",
+      "exampleEn": "Stop immediately if a thread is damaged.",
+      "exampleZh": "如果螺牙受損，立刻停手。",
+      "gloss": [
+        {
+          "en": "immediately",
+          "zh": "立刻"
+        },
+        {
+          "en": "damaged",
+          "zh": "受損的"
+        }
+      ],
+      "audioWord": "w07_v05_word",
+      "audioEx": "w07_v05_ex"
+    },
+    {
+      "id": "v06",
+      "en": "tighten",
+      "syllables": "TIGHT · en",
+      "mouthTip": "igh 組合裡 gh 是靜音愛心字母，提示 i 唸長音 I（TIGHT · en），相反詞是 loosen（轉鬆）。",
+      "zh": "鎖緊、旋緊",
+      "analogy": "SOP 必看順序：對角鎖緊（cross pattern）或依圖面編號鎖緊。",
+      "exampleEn": "Tighten the screws in the drawing sequence.",
+      "exampleZh": "依照圖面順序鎖緊螺絲。",
+      "gloss": [
+        {
+          "en": "drawing sequence",
+          "zh": "圖面順序"
+        }
+      ],
+      "audioWord": "w07_v06_word",
+      "audioEx": "w07_v06_ex"
+    },
+    {
+      "id": "v07",
+      "en": "seated",
+      "syllables": "SEAT · ed",
+      "mouthTip": "seat（坐穩）+ ed，形容零件「完全裝妥、服貼定位」。",
+      "zh": "貼合到位、裝穩妥",
+      "analogy": "外殼沒蓋平、電路板金手指沒插到底，就是 not seated properly。",
+      "exampleEn": "Verify that the cover is properly seated.",
+      "exampleZh": "確認保護蓋已經妥善貼合到位。",
+      "gloss": [
+        {
+          "en": "properly",
+          "zh": "妥善地"
+        }
+      ],
+      "audioWord": "w07_v07_word",
+      "audioEx": "w07_v07_ex"
+    },
+    {
+      "id": "v08",
+      "en": "deviation",
+      "syllables": "de · vi · A · tion",
+      "mouthTip": "黃金字尾 -tion 定重音在開音節 A（長 a），指「偏離標準規範或圖面」。",
+      "zh": "偏差、異常偏離",
+      "analogy": "實物跟圖面不符、數值跑出公差，不要自己硬改，先回報 deviation。",
+      "exampleEn": "Report any deviation instead of guessing.",
+      "exampleZh": "遇到任何偏差都要回報，不要用猜的。",
+      "gloss": [
+        {
+          "en": "instead of",
+          "zh": "而不是"
+        },
+        {
+          "en": "guessing",
+          "zh": "猜測"
+        }
+      ],
+      "audioWord": "w07_v08_word",
+      "audioEx": "w07_v08_ex"
+    },
+    {
+      "id": "v09",
+      "en": "release",
+      "syllables": "re · LEASE",
+      "mouthTip": "重音在第二拍雙母音音節 LEASE（ea 合發長 e，字尾 e 靜音），半導體廠每天必講的動詞。",
+      "zh": "放行（交還給產線生產）",
+      "analogy": "維修驗證完全通過後，把機台交回給晶圓廠跑片就叫 release the tool。",
+      "exampleEn": "Do not release the tool until all checks pass.",
+      "exampleZh": "在所有檢查通過前，不要放行機台。",
+      "gloss": [
+        {
+          "en": "until",
+          "zh": "直到…為止"
+        }
+      ],
+      "audioWord": "w07_v09_word",
+      "audioEx": "w07_v09_ex"
+    },
+    {
+      "id": "v10",
+      "en": "bypass",
+      "syllables": "BY · pass",
+      "mouthTip": "by（開音節 y 唸長 i）+ pass，重音在第一拍 BY，工程安全大忌字。",
+      "zh": "繞過、短接（安全連鎖）",
+      "analogy": "絕不可為了求快而 bypass 安全門開關（interlock）或驗證步驟。",
+      "exampleEn": "Never bypass a safety interlock during service.",
+      "exampleZh": "維修期間絕不可繞過安全連鎖開關。",
+      "gloss": [
+        {
+          "en": "interlock",
+          "zh": "安全連鎖開關"
+        }
+      ],
+      "audioWord": "w07_v10_word",
+      "audioEx": "w07_v10_ex"
+    },
+    {
+      "id": "v11",
+      "en": "checklist",
+      "syllables": "CHECK · list",
+      "mouthTip": "check + list，發音非常直覺。",
+      "zh": "檢查表、點檢清單",
+      "analogy": "裝機、保養與驗收最後都要逐項打勾簽名的書面紀錄。",
+      "exampleEn": "Complete the checklist after verifying the machine.",
+      "exampleZh": "驗證完機台後，完成點檢清單。",
+      "gloss": [
+        {
+          "en": "complete",
+          "zh": "完成"
+        }
+      ],
+      "audioWord": "w07_v11_word",
+      "audioEx": "w07_v11_ex"
+    },
+    {
+      "id": "v12",
+      "en": "stop condition",
+      "syllables": "stop con · DI · tion",
+      "mouthTip": "SOP 第四框的核心詞：何時必須立刻停手。",
+      "zh": "停手條件、中止紅線",
+      "analogy": "面試考 SOP 最常追問「什麼時候你會停手？」就是考這個框。",
+      "exampleEn": "Always check the stop conditions before starting work.",
+      "exampleZh": "開工前一定要先看清楚停手條件。",
+      "gloss": [
+        {
+          "en": "starting work",
+          "zh": "開始作業"
+        }
+      ],
+      "audioWord": "w07_v12_word",
+      "audioEx": "w07_v12_ex"
+    }
   ],
   "frames": [
     {
@@ -28,7 +252,11 @@
       "zh": "這份程序說明如何 [動作]，並驗證 [確認目標]。",
       "whyItWorks": "面試官問「What is this procedure about?」時，10 秒摘要第一句直接套用！",
       "examples": [
-        { "en": "This procedure explains how to reinstall a cover and verify it is properly seated.", "zh": "這份程序說明如何重新安裝蓋板並驗證裝妥貼合。", "audioId": "w07_f01_e1" }
+        {
+          "en": "This procedure explains how to reinstall a cover and verify it is properly seated.",
+          "zh": "這份程序說明如何重新安裝蓋板並驗證裝妥貼合。",
+          "audioId": "w07_f01_e1"
+        }
       ]
     },
     {
@@ -37,24 +265,64 @@
       "zh": "如果發生 [異常條件 1]，或 [異常條件 2]，我就會立刻停手。",
       "whyItWorks": "外商安全文化滿分答法：清楚說出停手界線，絕不硬做。",
       "examples": [
-        { "en": "I would stop the job if a thread is damaged, or if the drawing does not match the part.", "zh": "如果螺牙受損，或圖面與實物零件不符，我就會停手。", "audioId": "w07_f02_e1" }
+        {
+          "en": "I would stop the job if a thread is damaged, or if the drawing does not match the part.",
+          "zh": "如果螺牙受損，或圖面與實物零件不符，我就會停手。",
+          "audioId": "w07_f02_e1"
+        }
       ]
     }
   ],
   "spoken": [
-    { "id": "s01", "situation": "摘要英文 SOP 的四步驟口語開場", "en": "Let me summarize the four key points: purpose, safety, steps, and stop conditions.", "syllables": "let mee SU-ma-raiz the for kee points: PER-pus, SAYF-tee, steps, and stop kun-DI-shunz.", "zh": "讓我摘要四個重點：目的、安全、步驟和停手條件。", "tip": "面試現場一講這句，主管馬上知道你受過結構化訓練！", "audioId": "w07_s01" },
-    { "id": "s02", "situation": "現場發現實物跟文件圖面不符", "en": "The installed part does not match the drawing, so I stopped to confirm.", "syllables": "the in-STOLD part duz not mach the DRO-ing, so ai stopt too kun-FERM.", "zh": "現場零件跟圖面不符，所以我先停下來確認。", "tip": "「先停、再報」是外商 FSE 最受信任的紀律。", "audioId": "w07_s02" },
-    { "id": "s03", "situation": "婉拒未經核准的捷徑做法", "en": "I prefer to follow the approved procedure rather than taking a shortcut.", "syllables": "ai pre-FER too FO-lo the a-PROOVD pro-SEE-jer RA-ther than TAY-king a SHORT-kut.", "zh": "我會照核准的標準程序做，而不是走捷徑。", "tip": "shortcut（捷徑）是外商面試常考的高分關鍵字。", "audioId": "w07_s03" }
+    {
+      "id": "s01",
+      "situation": "摘要英文 SOP 的四步驟口語開場",
+      "en": "Let me summarize the four key points: purpose, safety, steps, and stop conditions.",
+      "syllables": "Let me SUM · ma · rize the four key points: PUR · pose, SAFE · ty, steps, and stop con · DI · tions.",
+      "zh": "讓我摘要四個重點：目的、安全、步驟和停手條件。",
+      "tip": "面試現場一講這句，主管馬上知道你受過結構化訓練！",
+      "audioId": "w07_s01"
+    },
+    {
+      "id": "s02",
+      "situation": "現場發現實物跟文件圖面不符",
+      "en": "The installed part does not match the drawing, so I stopped to confirm.",
+      "syllables": "The in · STALLED part does not match the DRAW · ing, so I stopped to con · FIRM.",
+      "zh": "現場零件跟圖面不符，所以我先停下來確認。",
+      "tip": "「先停、再報」是外商 FSE 最受信任的紀律。",
+      "audioId": "w07_s02"
+    },
+    {
+      "id": "s03",
+      "situation": "婉拒未經核准的捷徑做法",
+      "en": "I prefer to follow the approved procedure rather than taking a shortcut.",
+      "syllables": "I pre · FER to FOL · low the ap · PROVED pro · CE · dure RATH · er than TAK · ing a SHORT · cut.",
+      "zh": "我會照核准的標準程序做，而不是走捷徑。",
+      "tip": "shortcut（捷徑）是外商面試常考的高分關鍵字。",
+      "audioId": "w07_s03"
+    }
   ],
   "quickCheck": [
     {
       "id": "q01",
       "prompt": "現場考讀整頁英文 SOP 時，最有效率的零基礎速讀法是？",
       "options": [
-        { "text": "依序掃四框：目的、安全、規格、停手條件", "explain": "滿分！不必每個字都會翻，抓準這 4 框就能精準口頭說明並通過追問。" },
-        { "text": "從標題第一行開始逐字查字典翻譯到最後一行，確保不漏字", "explain": "時間不夠且容易卡在生字，面試看重的是抓安全與規格重點的能力。" },
-        { "text": "優先看零件爆炸圖，安全警語與 Caution 框留到最後才讀", "explain": "安全與警語框正是外商最先考的紅線。" },
-        { "text": "看到不熟悉的扭力或電壓數字，先憑過去現場經驗估算一個", "explain": "絕不可猜測規格數值。" }
+        {
+          "text": "依序掃四框：目的、安全、規格、停手條件",
+          "explain": "滿分！不必每個字都會翻，抓準這 4 框就能精準口頭說明並通過追問。"
+        },
+        {
+          "text": "從標題第一行開始逐字查字典翻譯到最後一行，確保不漏字",
+          "explain": "時間不夠且容易卡在生字，面試看重的是抓安全與規格重點的能力。"
+        },
+        {
+          "text": "優先看零件爆炸圖，安全警語與 Caution 框留到最後才讀",
+          "explain": "安全與警語框正是外商最先考的紅線。"
+        },
+        {
+          "text": "看到不熟悉的扭力或電壓數字，先憑過去現場經驗估算一個",
+          "explain": "絕不可猜測規格數值。"
+        }
       ],
       "correct": 0,
       "topicTag": "SOP 速讀法"
@@ -63,10 +331,22 @@
       "id": "q02",
       "prompt": "SOP 寫「Do not release the tool until calibration passes.」是什麼意思？",
       "options": [
-        { "text": "使用完畢後，把所有的校正手工具收進備品箱內", "explain": "不對，release 在廠內是指把機台放行給客戶生產。" },
-        { "text": "如果產線急著要用，不用做校正也可以直接開機", "explain": "完全相反，until 是「直到…為止」，代表未通過前不可放行。" },
-        { "text": "校正通過之前，絕不要把機台放行交給產線", "explain": "完全正確！release the tool 是半導體廠交機放行的標準說法。" },
-        { "text": "先放行機台跑片生產，等下班交接時再補做校正", "explain": "絕不可未通過驗證就放行。" }
+        {
+          "text": "使用完畢後，把所有的校正手工具收進備品箱內",
+          "explain": "不對，release 在廠內是指把機台放行給客戶生產。"
+        },
+        {
+          "text": "如果產線急著要用，不用做校正也可以直接開機",
+          "explain": "完全相反，until 是「直到…為止」，代表未通過前不可放行。"
+        },
+        {
+          "text": "校正通過之前，絕不要把機台放行交給產線",
+          "explain": "完全正確！release the tool 是半導體廠交機放行的標準說法。"
+        },
+        {
+          "text": "先放行機台跑片生產，等下班交接時再補做校正",
+          "explain": "絕不可未通過驗證就放行。"
+        }
       ],
       "correct": 2,
       "topicTag": "放行紅線"
@@ -75,10 +355,22 @@
       "id": "q03",
       "prompt": "鎖保護蓋螺絲時發現「damaged thread」，應該怎麼處理？",
       "options": [
-        { "text": "把扭力起子調高一階，加更大力道硬鎖進去固定", "explain": "硬鎖會把精密機台螺孔徹底毀掉，造成嚴重工安與損壞。" },
-        { "text": "立刻停手、不硬鎖，記錄並依程序回報", "explain": "完全正確！damaged thread（螺牙受損）是標準停手條件。" },
-        { "text": "如果還有其他三顆正常，少鎖這一顆螺絲沒關係", "explain": "少鎖螺絲可能造成震動或防護罩鬆脫。" },
-        { "text": "自己從工具箱拿尺寸相近的其他規格螺絲替代", "explain": "不可擅自替換未核准料件。" }
+        {
+          "text": "把扭力起子調高一階，加更大力道硬鎖進去固定",
+          "explain": "硬鎖會把精密機台螺孔徹底毀掉，造成嚴重工安與損壞。"
+        },
+        {
+          "text": "立刻停手、不硬鎖，記錄並依程序回報",
+          "explain": "完全正確！damaged thread（螺牙受損）是標準停手條件。"
+        },
+        {
+          "text": "如果還有其他三顆正常，少鎖這一顆螺絲沒關係",
+          "explain": "少鎖螺絲可能造成震動或防護罩鬆脫。"
+        },
+        {
+          "text": "自己從工具箱拿尺寸相近的其他規格螺絲替代",
+          "explain": "不可擅自替換未核准料件。"
+        }
       ],
       "correct": 1,
       "topicTag": "停手條件"
@@ -87,10 +379,22 @@
       "id": "q04",
       "prompt": "英文「fastener」與「seated」在裝配 SOP 中分別指什麼？",
       "options": [
-        { "text": "緊固件（螺絲）；零件妥善貼合到位", "explain": "答對了！記住 fastener 的 t 不發音（FA-se-ner）。" },
-        { "text": "緊急加速按鈕；工程師坐在機台旁操作座椅上", "explain": "在工程文件裡它們是指螺絲緊固件與零件貼合到位。" },
-        { "text": "備品快遞包裹；機台控制軟體已經安裝完成", "explain": "不對，這兩個都是機構裝配高頻詞。" },
-        { "text": "高壓電源線束；主斷路器處於斷電上鎖狀態", "explain": "電源線是 power cable，斷電是 power-off。" }
+        {
+          "text": "緊固件（螺絲）；零件妥善貼合到位",
+          "explain": "答對了！記住 fastener 的 t 是靜音愛心字母（FAS · ten · er）。"
+        },
+        {
+          "text": "緊急加速按鈕；工程師坐在機台旁操作座椅上",
+          "explain": "在工程文件裡它們是指螺絲緊固件與零件貼合到位。"
+        },
+        {
+          "text": "備品快遞包裹；機台控制軟體已經安裝完成",
+          "explain": "不對，這兩個都是機構裝配高頻詞。"
+        },
+        {
+          "text": "高壓電源線束；主斷路器處於斷電上鎖狀態",
+          "explain": "電源線是 power cable，斷電是 power-off。"
+        }
       ],
       "correct": 0,
       "topicTag": "SOP 高頻詞"

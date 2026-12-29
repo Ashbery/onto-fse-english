@@ -1,21 +1,24 @@
+'use client';
+
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Copy, List, Puzzle, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Copy, List, Puzzle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { audioEngine, celebrateWin } from '@/lib/audio';
+import { motionTokens, springs } from '@/lib/motion-tokens';
 import {
   AlertBox,
-  AudioBar,
   Badge,
-  BilingualBlock,
   BookmarkButton,
   Button,
   Card,
   ProgressBar,
   SegmentedTabs,
 } from '@/components/ui/primitives';
-import { GrammarBlueprint } from '@/components/visuals/InteractivePictureLab';
+import { GrammarFlowSvg } from '@/components/visuals/GrammarFlowSvg';
+import { KaraokeTranscript } from '@/components/audio/KaraokeTranscript';
+import { CheckIcon, RotateCcwIcon } from '@/components/icons/AnimatedIcons';
 import type { AllCurriculumData, ScaffoldMode } from '@/lib/types';
 
 function deterministicShuffle(len: number, seed: number): number[] {
@@ -72,7 +75,7 @@ export function GrammarView({
       celebratedRef.current = true;
       celebrateWin();
       audioEngine.play(lesson.builder.audioId, lesson.builder.tokens.join(' '), false);
-      toast.success('答對了', { id: 'grammar-solve' });
+      toast.success('排句成功！立即跟讀 KTV', { id: 'grammar-solve' });
     }
   }, [isSolved, lesson.builder.audioId, lesson.builder.tokens]);
 
@@ -89,7 +92,7 @@ export function GrammarView({
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-2">
         <Button type="button" variant="secondary" size="sm" className="lg:hidden" onClick={() => onGo('#/home')}>
           <ArrowLeft className="size-4" />
@@ -100,17 +103,20 @@ export function GrammarView({
         </div>
       </div>
 
-      <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">常用句型</h1>
+      <div>
+        <h1 className="m-0 text-[24px] font-semibold leading-tight text-[var(--ink)]">常用句型與排句工坊</h1>
+        <p className="mt-1.5 mb-0 text-[14px] text-[var(--ink-2)]">{gr.oneLine}</p>
+      </div>
 
       {/* Horizontal pill ribbon */}
-      <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
+      <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
         {gr.lessons.map((item, i) => (
           <button
             key={item.id}
             type="button"
             onClick={() => onGo(`#/grammar/${i}`)}
             className={cn(
-              'min-h-[44px] shrink-0 rounded-full border px-3.5 text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
+              'min-h-[44px] shrink-0 rounded-full border px-4 text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
               i === safeIdx
                 ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
                 : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-2)]'
@@ -121,11 +127,11 @@ export function GrammarView({
         ))}
       </div>
 
-      {/* Visual Grammar Blueprint */}
-      <GrammarBlueprint diagram={lesson.diagram} />
+      {/* Animated SVG Directional Grammar Flow */}
+      <GrammarFlowSvg diagram={lesson.diagram} />
 
       {/* Core Rule & Taiwan Pitfall */}
-      <Card className="flex flex-col gap-3">
+      <Card className="flex flex-col gap-3.5">
         <h2 className="m-0 text-[18px] font-semibold leading-snug text-[var(--ink)]">
           <span className="mr-1.5 font-mono text-[14px] text-[var(--accent)] tabular-nums">
             {safeIdx + 1}/{gr.lessons.length}
@@ -139,25 +145,33 @@ export function GrammarView({
         </AlertBox>
       </Card>
 
-      {/* 3 Industry Audio Examples */}
-      <Card className="flex flex-col gap-3">
-        <h2 className="m-0 text-[15.5px] font-semibold text-[var(--ink)]">行業與職場實戰例句</h2>
+      {/* 3 Industry KTV Audio Examples */}
+      <Card className="flex flex-col gap-4">
+        <h2 className="m-0 text-[16px] font-semibold text-[var(--ink)]">行業與職場實戰例句（KTV 同步）</h2>
         <div className="divide-y divide-[var(--border)]">
           {lesson.examples.map((ex, ei) => (
-            <div key={ex.audioId} className="py-3 first:pt-0 last:pb-0">
-              <BilingualBlock en={ex.en} zh={ex.zh} scaffold={scaffold} />
-              <AudioBar audioId={ex.audioId} fallbackText={ex.en} showLoop={false} compact label={`聽例句 ${ei + 1}`} />
+            <div key={ex.audioId} className="py-4 first:pt-0 last:pb-0">
+              <KaraokeTranscript
+                audioId={ex.audioId}
+                text={ex.en}
+                zh={ex.zh}
+                scaffold={scaffold}
+                voice="coach_f_us"
+                manifest={data.manifest}
+                compact
+                label={`例句 ${ei + 1}`}
+              />
             </div>
           ))}
         </div>
       </Card>
 
       {/* Interactive Motion Flying-Tile Sentence Lego Builder */}
-      <Card className="flex flex-col gap-3">
+      <Card className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--ink)]">
+          <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[var(--ink)]">
             <Puzzle className="size-4 text-[var(--accent)]" />
-            <span>排排看造句</span>
+            <span>磁吸積木排句練習</span>
           </span>
           <Button
             type="button"
@@ -168,27 +182,27 @@ export function GrammarView({
               setPicked([]);
             }}
           >
-            <RotateCcw className="size-3.5" />
+            <RotateCcwIcon size={15} />
             <span>重排</span>
           </Button>
         </div>
-        <div className="text-[14.5px] font-semibold text-[var(--ink)]">{lesson.builder.zhPrompt}</div>
+        <div className="text-[15px] font-semibold text-[var(--ink)]">{lesson.builder.zhPrompt}</div>
 
-        {/* Target Answer Slot (CSS/Motion x shake without remount) */}
+        {/* Target Answer Slot */}
         <motion.div
           animate={isWrong ? { x: [0, -7, 7, -4, 4, 0] } : { x: 0 }}
-          transition={{ duration: 0.24 }}
+          transition={{ duration: motionTokens.duration.fast }}
           className={cn(
-            'answer-slot flex min-h-[58px] flex-wrap items-center gap-2 rounded-xl p-3 transition-colors duration-200',
+            'answer-slot flex min-h-[62px] flex-wrap items-center gap-2 rounded-[14px] p-3.5 transition-colors duration-200',
             isSolved
               ? 'ok bg-[var(--ok-soft)] ring-2 ring-[var(--ok)]'
               : isWrong
                 ? 'bg-[var(--warm-soft)] ring-2 ring-[var(--warm)]'
-                : 'bg-[var(--surface-tint)]/75'
+                : 'bg-[var(--surface-tint)]/80'
           )}
         >
           {picked.length === 0 ? (
-            <span className="text-[13px] text-[var(--ink-2)]">依序點下方單字排成完整句子</span>
+            <span className="text-[13.5px] text-[var(--ink-2)]">依序點下方積木，拼出正確英文順序</span>
           ) : (
             picked.map((tidx) => (
               <motion.button
@@ -196,9 +210,9 @@ export function GrammarView({
                 layoutId={`gb-${lesson.id}-${tidx}`}
                 type="button"
                 onClick={() => handleUnpickToken(tidx)}
-                transition={{ type: 'spring', stiffness: 460, damping: 32 }}
+                transition={springs.snappy}
                 className={cn(
-                  'min-h-[44px] min-w-[44px] rounded-xl px-3.5 text-[14.5px] font-semibold cursor-pointer transition-transform duration-100 ease-out active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100',
+                  'min-h-[44px] min-w-[44px] rounded-[12px] px-3.5 text-[14.5px] font-semibold cursor-pointer transition-transform duration-100 ease-out active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100',
                   isSolved
                     ? 'bg-[var(--ok)] text-[var(--ok-ink)]'
                     : 'bg-[var(--accent)] text-[var(--accent-ink)]'
@@ -210,7 +224,7 @@ export function GrammarView({
           )}
         </motion.div>
 
-        {/* Word Bank (hidden once solved so empty dashed slots disappear) */}
+        {/* Word Bank */}
         {!isSolved && (
           <div className="flex flex-wrap gap-2">
             {bankOrder.map((tidx) => {
@@ -218,7 +232,7 @@ export function GrammarView({
               return (
                 <div key={`slot-${tidx}`} className="relative min-h-[44px]">
                   {used ? (
-                    <span className="inline-flex min-h-[44px] items-center rounded-xl bg-[var(--surface-tint)]/60 px-3.5 text-[14.5px] text-transparent select-none">
+                    <span className="inline-flex min-h-[44px] items-center rounded-[12px] bg-[var(--surface-tint)]/60 px-3.5 text-[14.5px] text-transparent select-none">
                       {lesson.builder.tokens[tidx]}
                     </span>
                   ) : (
@@ -228,8 +242,8 @@ export function GrammarView({
                       data-gb-pick={lesson.id}
                       data-tidx={tidx}
                       onClick={() => handlePickToken(tidx)}
-                      transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                      className="min-h-[44px] min-w-[44px] rounded-xl bg-[var(--surface-tint)] px-3.5 text-[14.5px] font-semibold text-[var(--ink)] cursor-pointer transition-transform duration-100 ease-out active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+                      transition={springs.snappy}
+                      className="min-h-[44px] min-w-[44px] rounded-[12px] bg-[var(--surface-tint)] px-3.5 text-[14.5px] font-semibold text-[var(--ink)] cursor-pointer transition-transform duration-100 ease-out active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
                     >
                       {lesson.builder.tokens[tidx]}
                     </motion.button>
@@ -241,20 +255,26 @@ export function GrammarView({
         )}
 
         {isSolved && (
-          <AlertBox tone="ok" inline>
-            <strong className="font-semibold text-[var(--ok)]">答對了。</strong>
-            點下方聽完整句子：
-            <AudioBar
+          <div className="rounded-[14px] border border-[var(--ok-border)] bg-[var(--ok-soft)]/50 p-4">
+            <div className="mb-2 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--ok)]">
+              <CheckIcon size={16} active />
+              <span>拼句完全正確！跟著 KTV 唸一遍：</span>
+            </div>
+            <KaraokeTranscript
               audioId={lesson.builder.audioId}
-              fallbackText={lesson.builder.tokens.join(' ')}
-              showLoop={false}
+              text={lesson.builder.tokens.join(' ')}
+              zh={lesson.builder.zhPrompt}
+              voice="coach_f_us"
+              manifest={data.manifest}
               compact
-              label="聽發音"
+              label="聽完整句子"
             />
-          </AlertBox>
+          </div>
         )}
         {isWrong && (
-          <AlertBox tone="warm" inline>順序還差一點點，點上方已選詞塊即可彈回，或按「重排」再試。</AlertBox>
+          <AlertBox tone="warm" inline>
+            順序還差一點點，點上方已選積木即可彈回，或按「重排」再試。
+          </AlertBox>
         )}
       </Card>
 
@@ -323,6 +343,7 @@ export function OfficeView({
   const sec = off.sections.find((s) => s.id === tab) || off.sections[0];
   const safeIdx = Math.max(0, Math.min(idx, sec.items.length - 1));
   const item = sec.items[safeIdx];
+  const voiceKey = tab === 'meeting' ? 'lead_m_uk' : 'peer_m_casual';
 
   const handleCopyEmail = async (id: string, subject: string, body: string) => {
     const full = `Subject: ${subject}\n\n${body}`;
@@ -338,7 +359,7 @@ export function OfficeView({
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-2">
         <Button type="button" variant="secondary" size="sm" className="lg:hidden" onClick={() => onGo('#/home')}>
           <ArrowLeft className="size-4" />
@@ -355,7 +376,10 @@ export function OfficeView({
         </div>
       </div>
 
-      <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">辦公室與日常英文</h1>
+      <div>
+        <h1 className="m-0 text-[24px] font-semibold leading-tight text-[var(--ink)]">辦公室、會議與出差英文</h1>
+        <p className="mt-1.5 mb-0 text-[14px] text-[var(--ink-2)]">{off.oneLine}</p>
+      </div>
 
       <SegmentedTabs
         layoutGroup="office-subtab"
@@ -372,30 +396,56 @@ export function OfficeView({
         ]}
       />
 
+      {/* Contextual Studio Illustration Banner */}
+      <Card className="overflow-hidden p-0">
+        <div className="grid grid-cols-1 sm:grid-cols-[200px_1fr]">
+          <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--surface-tint)] sm:aspect-auto sm:h-full">
+            <img
+              src={tab === 'daily' ? './images/scene_business_travel.webp' : './images/pic_office.webp'}
+              alt={tab === 'daily' ? '海外出差登機證、飯店與報帳場景' : '外商辦公室與視訊會議桌面場景'}
+              className="studio-img size-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col justify-center gap-1 p-4">
+            <Badge variant={tab === 'meeting' ? 'warm' : 'accent'} className="self-start">
+              {tab === 'daily'
+                ? '海外出差與飯店報帳'
+                : tab === 'meeting'
+                  ? 'Oliver · 英式資深技師跨國會議'
+                  : tab === 'emails'
+                    ? '6 套即用英文 Email'
+                    : 'Jake · 美式男同事辦公室日常'}
+            </Badge>
+            <p className="m-0 text-[13.5px] leading-relaxed text-[var(--ink-2)]">
+              {tab === 'emails'
+                ? '外商工程師天天用的 6 套英文信件範本，點一下右上角直接複製套用。'
+                : sec.desc}
+            </p>
+          </div>
+        </div>
+      </Card>
+
       {tab === 'emails' ? (
-        <div className="flex flex-col gap-3">
-          <p className="m-0 text-[13.5px] text-[var(--ink-2)]">
-            6 套外商工程師天天用的英文 Email 範本，點一下右上角即可直接複製套用。
-          </p>
+        <div className="flex flex-col gap-4">
           {off.emails.map((em) => (
-            <Card key={em.id} className="flex flex-col gap-2.5">
+            <Card key={em.id} className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
-                <strong className="text-[15px] text-[var(--ink)]">{em.title}</strong>
+                <strong className="text-[15.5px] text-[var(--ink)]">{em.title}</strong>
                 <Button
                   type="button"
                   variant={copiedId === em.id ? 'ok' : 'secondary'}
                   size="sm"
                   onClick={() => handleCopyEmail(em.id, em.subject, em.body)}
                 >
-                  {copiedId === em.id ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+                  {copiedId === em.id ? <CheckIcon size={15} active /> : <Copy className="size-3.5" />}
                   <span>{copiedId === em.id ? '已複製' : '複製'}</span>
                 </Button>
               </div>
-              <div className="text-[12.5px] font-semibold text-[var(--accent)]">Subject: {em.subject}</div>
-              <pre className="m-0 overflow-x-auto whitespace-pre-wrap rounded-xl bg-[var(--surface-tint)]/75 p-3.5 font-sans text-[13.5px] leading-relaxed text-[var(--ink)]">
+              <div className="text-[13px] font-semibold text-[var(--accent)]">Subject: {em.subject}</div>
+              <pre className="m-0 overflow-x-auto whitespace-pre-wrap rounded-[12px] bg-[var(--surface-tint)]/80 p-4 font-sans text-[13.5px] leading-relaxed text-[var(--ink)]">
                 {em.body}
               </pre>
-              <div className="rounded-xl bg-[var(--surface-tint)] px-3 py-2 text-[13px] text-[var(--ink-2)]">
+              <div className="rounded-[12px] bg-[var(--surface-tint)] px-3.5 py-2.5 text-[13px] text-[var(--ink-2)]">
                 <strong className="font-semibold text-[var(--ink)]">使用秘訣：</strong>
                 {em.zh}
               </div>
@@ -412,7 +462,7 @@ export function OfficeView({
                 setListMode(false);
                 onGo(`#/office/${tab}/${i}`);
               }}
-              className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
+              className="flex min-h-[56px] w-full items-center justify-between gap-3 px-5 py-3.5 text-left cursor-pointer"
             >
               <div className="min-w-0">
                 <div className="text-[12px] font-semibold text-[var(--accent)]">{it.tag}</div>
@@ -424,24 +474,29 @@ export function OfficeView({
           ))}
         </Card>
       ) : (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           <ProgressBar value={((safeIdx + 1) / sec.items.length) * 100} />
-          <Card className="flex flex-col gap-3">
+          <Card className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-2">
               <Badge variant="accent">{item.tag}</Badge>
-              <span className="font-mono text-[12px] text-[var(--ink-3)]">
+              <span className="font-mono text-[12px] text-[var(--ink-3)] tabular-nums">
                 {safeIdx + 1} / {sec.items.length}
               </span>
             </div>
-            <BilingualBlock
-              en={item.en}
+
+            <KaraokeTranscript
+              audioId={item.audioId}
+              text={item.en}
               zh={item.zh}
               syllables={item.syllables}
               cueZh={`${item.tag}：${item.zh}`}
               scaffold={scaffold}
+              voice={voiceKey}
+              manifest={data.manifest}
+              label="KTV 跟讀播放"
             />
-            <AudioBar audioId={item.audioId} fallbackText={item.en} label="女老師帶唸" />
-            <div className="rounded-xl bg-[var(--surface-tint)] px-3.5 py-2.5 text-[13.5px] text-[var(--ink-2)]">
+
+            <div className="rounded-[12px] bg-[var(--surface-tint)] px-4 py-3 text-[13.5px] text-[var(--ink-2)]">
               <strong className="font-semibold text-[var(--ink)]">場景提示：</strong>
               {item.tip}
             </div>

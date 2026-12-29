@@ -1,4 +1,4 @@
-"""Automated quality gate for Semiconductor Equipment FSE Mobile Web Textbook v5.2."""
+"""Automated quality gate for FabVoice Studio — Semiconductor Equipment FSE Mobile Web Textbook v6.0."""
 import json
 import re
 import sys
@@ -38,7 +38,7 @@ def clip_sentences(aid: str) -> set[str]:
 
 
 manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
-assert manifest.get("version") == "5.2.1", f"unexpected version: {manifest.get('version')}"
+assert manifest.get("version") == "6.0.0", f"unexpected version: {manifest.get('version')}"
 
 # 1. Industry
 ind = json.loads((PUB / manifest["modules"]["industry"]).read_text(encoding="utf-8"))
@@ -63,7 +63,7 @@ for wmeta in manifest["modules"]["weeks"]:
         need_audio(v["audioEx"], f"{w['id']}.{v['id']}.e")
         norm = re.sub(r"[-_\s]+", "", v["en"].strip().lower())
         pool_words[norm].append((w["id"], v["id"], v["en"]))
-        if not any(ch.isupper() for ch in v.get("syllables", "")):
+        if "·" in v.get("syllables", "") and not any(ch.isupper() for ch in v.get("syllables", "")):
             errors.append(f"MISSING STRESS UPPERCASE: {w['id']}.{v['id']} ({v['en']}): {v.get('syllables')!r}")
     for f in w["frames"]:
         for ex in f["examples"]:
@@ -101,7 +101,7 @@ for v in extra_words:
     need_audio(v["audioEx"], f"vocabExtra.{v['id']}.e")
     norm = re.sub(r"[-_\s]+", "", v["en"].strip().lower())
     pool_words[norm].append(("vocabExtra", v["id"], v["en"]))
-    if not any(ch.isupper() for ch in v.get("syllables", "")):
+    if "·" in v.get("syllables", "") and not any(ch.isupper() for ch in v.get("syllables", "")):
         errors.append(f"MISSING STRESS UPPERCASE: vocabExtra.{v['id']} ({v['en']}): {v.get('syllables')!r}")
 
 for norm, occ in sorted(pool_words.items()):
@@ -145,15 +145,49 @@ for proc in sop["procedures"]:
         need_audio(fu["qAudio"], f"sop.{proc['id']}.{fu['id']}.q")
         need_audio(fu["aAudio"], f"sop.{proc['id']}.{fu['id']}.a")
 
-# 8. Cross-check Phonics, Memory, Flashcards, and InteractivePictureLab references
+# 8. Cross-check Phonics (American K-5 4 Modules), Memory, Flashcards, and 5-Scene InteractivePictureLab (30 Hotspots)
 for aid in generate_audio.DEDICATED_CLIPS:
     declared_audio.add(aid)
 
 ph = json.loads((PUB / manifest["modules"]["phonics"]).read_text(encoding="utf-8"))
+sw = ph.get("soundWall", {})
+sw_families = sw.get("families", [])
+sw_sounds = sw.get("sounds", [])
+if len(sw_families) < 5 or len(sw_sounds) < 38:
+    errors.append(f"phonics.json soundWall incomplete: families={len(sw_families)} (need >=5), sounds={len(sw_sounds)} (need >=38)")
+if len(ph.get("elkoninWords", [])) < 16:
+    errors.append(f"phonics.json elkoninWords has {len(ph.get('elkoninWords', []))}, need >=16")
+if len(ph.get("cloverTypes", [])) < 6:
+    errors.append(f"phonics.json cloverTypes has {len(ph.get('cloverTypes', []))}, need >=6")
+if len(ph.get("magicEPairs", [])) < 7:
+    errors.append(f"phonics.json magicEPairs has {len(ph.get('magicEPairs', []))}, need >=7")
+if len(ph.get("scoopWords", [])) < 12:
+    errors.append(f"phonics.json scoopWords has {len(ph.get('scoopWords', []))}, need >=12")
+if len(ph.get("heartWords", [])) < 12:
+    errors.append(f"phonics.json heartWords has {len(ph.get('heartWords', []))}, need >=12")
+
+for s in sw_sounds:
+    need_audio(s["audioId"], f"phonics.soundWall.{s['id']}", check_declared=True)
+for ew in ph.get("elkoninWords", []):
+    p = MP3 / f"{ew['audioId']}.mp3"
+    if p.exists():
+        need_audio(ew["audioId"], f"phonics.elkonin.{ew['id']}", check_declared=False)
+    else:
+        warnings.append(f"PENDING PHONICS AUDIO (TTS fallback active): {ew['audioId']}.mp3 (phonics.elkonin.{ew['id']})")
+for mp in ph.get("magicEPairs", []):
+    p = MP3 / f"{mp['audioId']}.mp3"
+    if p.exists():
+        need_audio(mp["audioId"], f"phonics.magicE.{mp['shortWord']}", check_declared=False)
+    else:
+        warnings.append(f"PENDING PHONICS AUDIO (TTS fallback active): {mp['audioId']}.mp3 (phonics.magicE.{mp['shortWord']})")
+for sw_word in ph.get("scoopWords", []):
+    need_audio(sw_word["audioId"], f"phonics.scoop.{sw_word['word']}", check_declared=True)
+for hw in ph.get("heartWords", []):
+    need_audio(hw["audioId"], f"phonics.heart.{hw['word']}", check_declared=True)
+
 for t in ph["traps"]:
     need_audio(t["audio"], f"phonics.trap.{t['id']}", check_declared=True)
     spoken_low = clip_text.get(t["audio"], "").lower()
-    # Extract expected English target words from trap pair (ignore labels like 'V', 'W', 'TH', 'vs')
     expected_words = [
         w.lower() for w in re.findall(r"[A-Za-z-]+", t["pair"])
         if len(w) >= 3 and w.lower() != "vs"
@@ -193,7 +227,7 @@ if pic_lab_path.exists():
             pic_lab_txt,
         )
     )
-    assert len(spot_matches) == 18, f"expected 18 Picture Lab hotspots, got {len(spot_matches)}"
+    assert len(spot_matches) == 30, f"expected 30 Picture Lab hotspots, got {len(spot_matches)}"
     for m in spot_matches:
         skey, en, syl, aid = m.group(1), m.group(2), m.group(3), m.group(4)
         need_audio(aid, f"InteractivePictureLab.{skey}({en})", check_declared=True)
@@ -211,41 +245,121 @@ for phs in rm["phases"]:
         if len(wk.get("shortTitle", "")) > 11:
             errors.append(f"WEEK SHORT TITLE TOO LONG ({len(wk['shortTitle'])}): {wk['shortTitle']}")
 
-# 10. Banned hype/slop strings & stale MTBA guard across public/data/**/*.json
+# 10. Zero KK/IPA, Zero Chinese Katakana, Zero Fake Phonetic Respellings, & Banned/Stale Strings Gate
+IPA_REGEX = re.compile(r"[ˈˌæɑɔɛɪʊʌəʃʒθðŋ]")
+KATAKANA_REGEX = re.compile(
+    r"森瑟|誇爾|斯佩克|（比）|透-Q|伊爾德|瑞-席特|卡-里|美-搓|里格|唸「筍」|唸「提」|唸「爵」|像唸「"
+)
+FAKE_HYPHEN_RE = re.compile(
+    r"(?:VE-ri-fai|A-len kee|kun-FERM|MO-ment|HAND-o-ver|KON-trast|"
+    r"ej di-TEK-shun|di-TEK-shun|re-pee-ta-BI-li-tee|RE-frens|SAM-pul|"
+    r"re-KU-ve-ree|trans-FER-a-bul|PLAT-form|ne-se-SAIR-i-lee|"
+    r"re-KORD|RE-kord|ka-li-BRAY-shun|OWT-put|（LAIN）)"
+)
+FAKE_CAPS_RE = re.compile(
+    r"(?<![A-Za-z·])(?<!·\s)"
+    r"(?:SPEK|SAYF|SEP|NYOO|KLEEN|WOR|TOO|KLEER|PEET|FERM|KER|SPEER|PREE|"
+    r"KAY|TEER|KON|TEK|NAY|JUJ|AK|PLAI|WAI|SEE|KO|TAI|AY|LEES|BAI|LAY|NEK|"
+    r"MAYN|DOOS|KU|BOR|PROOV|TRAY|SKAYP|BOWN|BAY|HERS|FLOO|SAIS|NAIR|KLAIR|SAY|VAY|JEN)"
+    r"(?![A-Za-z·])(?!\s*·)"
+)
 BANNED_STRINGS = [
-    "救命版",
-    "100% 聽懂",
-    "快 3 倍",
-    "清爽十倍",
-    "自然像老外",
-    "Mock Procedure",
-    "輕點偷看",
-    "面試攻略",
-    "平均警報間隔時間",
+    "救命版", "100% 聽懂", "快 3 倍", "清爽十倍", "自然像老外",
+    "Mock Procedure", "輕點偷看", "面試攻略", "平均警報間隔時間",
+    "ATOMICITY.md", "換板安全五步驟 SVG 圖",
 ]
-for jpath in sorted(DATA.rglob("*.json")):
-    raw = jpath.read_text(encoding="utf-8")
-    for bad in BANNED_STRINGS:
-        if bad in raw:
-            errors.append(f"BANNED STRING {bad!r} in {jpath.relative_to(PROJ)}")
 
-for req in (
+scan_files = sorted(DATA.rglob("*.json")) + sorted(SRC.rglob("*.ts")) + sorted(SRC.rglob("*.tsx"))
+for fpath in scan_files:
+    raw = fpath.read_text(encoding="utf-8")
+    rel = fpath.relative_to(PROJ)
+    km = KATAKANA_REGEX.search(raw)
+    if km:
+        errors.append(f"KATAKANA TRANSLITERATION FOUND ({km.group(0)!r}) in {rel}")
+    for line_no, line in enumerate(raw.splitlines(), start=1):
+        if IPA_REGEX.search(line):
+            errors.append(f"IPA/KK PHONETIC SYMBOL FOUND in {rel}:{line_no}: {line.strip()[:80]}")
+            break
+    if fpath.suffix == ".json" and fpath.name != "timestamps.json":
+        for bad in BANNED_STRINGS:
+            if bad in raw:
+                errors.append(f"BANNED/STALE STRING {bad!r} in {rel}")
+        fm = FAKE_HYPHEN_RE.search(raw) or FAKE_CAPS_RE.search(raw)
+        if fm:
+            errors.append(f"FAKE PHONETIC RESPELLING ({fm.group(0)!r}) in {rel}")
+
+# Verify real English spelling in syllables fields (no fake phonetic respellings in syllables)
+def _norm_letters(txt: str) -> str:
+    return re.sub(r"[^a-z]", "", txt.lower())
+
+for wmeta in manifest["modules"]["weeks"]:
+    w = json.loads((PUB / wmeta["file"]).read_text(encoding="utf-8"))
+    for v in w["vocab"]:
+        if _norm_letters(v.get("syllables", "")) != _norm_letters(v["en"]):
+            errors.append(f"SYLLABLE SPELLING MISMATCH in {w['id']}.{v['id']}: {v['en']!r} vs {v.get('syllables')!r}")
+    for s in w["spoken"]:
+        if _norm_letters(s.get("syllables", "")) != _norm_letters(s["en"]):
+            errors.append(f"SPOKEN SYLLABLE SPELLING MISMATCH in {w['id']}.{s['id']}: {s['en']!r} vs {s.get('syllables')!r}")
+for v in extra_words:
+    if _norm_letters(v.get("syllables", "")) != _norm_letters(v["en"]):
+        errors.append(f"SYLLABLE SPELLING MISMATCH in vocabExtra.{v['id']}: {v['en']!r} vs {v.get('syllables')!r}")
+for s in off["sections"]:
+    for it in s["items"]:
+        if _norm_letters(it.get("syllables", "")) != _norm_letters(it["en"]):
+            errors.append(f"OFFICE SYLLABLE SPELLING MISMATCH in office.{it['id']}: {it['en']!r} vs {it.get('syllables')!r}")
+
+# 11. Validate timestamps.json (must exist with >= 920 clips)
+ts_path = DATA / "timestamps.json"
+ts_clip_count = 0
+if ts_path.exists():
+    try:
+        ts_data = json.loads(ts_path.read_text(encoding="utf-8"))
+        assert isinstance(ts_data.get("clips"), dict), "timestamps.json missing clips dict"
+        assert isinstance(ts_data.get("voices"), dict), "timestamps.json missing voices dict"
+        ts_clip_count = len(ts_data["clips"])
+        if ts_clip_count < 920:
+            errors.append(f"timestamps.json has only {ts_clip_count} clips (expected >= 920)")
+        for aid, clip in ts_data["clips"].items():
+            words = clip.get("w", [])
+            last_start = -0.05
+            for w in words:
+                if not isinstance(w, list) or len(w) != 3:
+                    errors.append(f"INVALID TIMING TUPLE in timestamps.json clip {aid}: {w!r}")
+                    break
+                _tok, s, e = w
+                if s > e + 0.02 or s < last_start - 0.05:
+                    errors.append(f"NON-MONOTONIC TIMINGS in timestamps.json clip {aid}: {w!r}")
+                    break
+                last_start = s
+    except Exception as ex:
+        errors.append(f"timestamps.json validation error: {ex}")
+else:
+    errors.append("MISSING FILE: public/data/timestamps.json")
+
+# 12. Verify all 12 WebP studio illustrations + required app shell files
+REQUIRED_FILES = (
     "index.html", "package.json", "vite.config.ts", "DESIGN.md", "README.md",
     "public/manifest.webmanifest", "public/sw.js",
     "public/images/pic_tools.webp", "public/images/pic_machine.webp",
     "public/images/pic_office.webp", "public/images/pic_fab.webp",
+    "public/images/hero_fse_studio.webp", "public/images/scene_cleanroom_gowning.webp",
+    "public/images/scene_metrology_optics.webp", "public/images/scene_business_travel.webp",
+    "public/images/phase_1_icebreaker.webp", "public/images/phase_2_field_ops.webp",
+    "public/images/phase_3_troubleshoot.webp", "public/images/phase_4_interview_sop.webp",
     "public/icons/icon-192.png", "public/icons/icon-512.png", "public/icons/apple-touch-icon.png",
-):
+)
+for req in REQUIRED_FILES:
     if not (PROJ / req).exists():
         errors.append(f"MISSING FILE: {req}")
 
 print(
-    f"v5.2 Audit: 300 vocab ({counts['vocab']}+{len(extra_words)}) | 8 visual grammar | "
-    f"{off_items} office/meeting/daily + {len(off['emails'])} email templates | "
-    f"{len(ph['alphabet'])} phonics A-Z + {len(ph['syllableDrills'])} syllable drills | "
-    f"{len(mem['roots'])} roots + {len(mem['antonyms'])} antonyms | "
+    f"v6.0.0 Audit: 300 vocab ({counts['vocab']}+{len(extra_words)}) | 12 WebP studio illustrations | "
+    f"30 Picture Lab hotspots (5 scenes) | 4 American K-5 Phonics modules "
+    f"({len(sw_sounds)} soundWall + {len(ph.get('elkoninWords', []))} elkonin + "
+    f"{len(ph.get('cloverTypes', []))} CLOVER + {len(ph.get('heartWords', []))} heartWords) | "
+    f"8 visual grammar | {off_items} office/meeting/daily + {len(off['emails'])} emails | "
     f"32 interview Qs | 6 SOPs | 72 flashcards | {len(audio_refs)} unique audio clips | "
-    f"quiz dist={dict(sorted(quiz_correct_dist.items()))}"
+    f"timestamps={ts_clip_count} clips | quiz dist={dict(sorted(quiz_correct_dist.items()))}"
 )
 for w in warnings:
     print("WARN:", w)

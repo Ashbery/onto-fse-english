@@ -2,7 +2,7 @@ import type { BookmarkEntry, FlashcardItem, LastReadEntry, LookId, ProfileData, 
 
 const STORE_KEY = 'fse_handbook_profiles_v2';
 const LEGACY_KEY = 'onto_fse_handbook_v1';
-const PALETTE = ['#0D7377', '#9F4B0B', '#127437', '#2563EB', '#7E22CE', '#99480A'];
+const PALETTE = ['#0B7275', '#A84B0A', '#12733A', '#1D4ED8', '#6D28D9', '#BE123C'];
 
 export function detectDeviceLabel(): string {
   const ua = navigator.userAgent || '';
@@ -26,8 +26,9 @@ function makeDeviceId(): string {
 export function createEmptyProfileData(): ProfileData {
   return {
     look: 'field',
-    speed: 0.85,
+    speed: 0.9,
     scaffold: 'full',
+    tourCompleted: false,
     lastRead: null,
     bookmarks: [],
     visitedChapters: {},
@@ -58,9 +59,12 @@ export function loadStore(): ProfileStore {
       if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
         parsed.deviceLabel = detectDeviceLabel();
         parsed.profiles.forEach((p, idx) => {
-          const rawColor = p.color === '#C26518' ? '#9F4B0B' : p.color;
+          const rawColor = p.color === '#C26518' ? '#A84B0A' : p.color;
           p.color = rawColor || PALETTE[idx % PALETTE.length];
-          p.data = { ...createEmptyProfileData(), ...(p.data || {}) };
+          const merged = { ...createEmptyProfileData(), ...(p.data || {}) };
+          // Normalize legacy 0.85 speed smoothly to 0.9 if desired, or keep valid
+          if (merged.speed === 0.85) merged.speed = 0.9;
+          p.data = merged;
         });
         if (!parsed.profiles.some((p) => p.id === parsed.activeProfileId)) {
           parsed.activeProfileId = parsed.profiles[0].id;
@@ -79,7 +83,7 @@ export function loadStore(): ProfileStore {
     const legacyRaw = localStorage.getItem(LEGACY_KEY);
     if (legacyRaw) {
       const leg = JSON.parse(legacyRaw);
-      pA.data.speed = leg.speed || 0.85;
+      pA.data.speed = leg.speed === 0.85 ? 0.9 : leg.speed || 0.9;
       pA.data.scaffold = leg.scaffold || 'full';
       pA.data.quizDone = leg.quizDone || {};
       pA.data.srs = leg.srs || {};
@@ -122,7 +126,7 @@ export function applyLookToDom(look: LookId): void {
   document.documentElement.setAttribute('data-look', safe);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', safe === 'night' ? '#0B1117' : safe === 'paper' ? '#FAF6EE' : '#F5F7F6');
+    meta.setAttribute('content', safe === 'night' ? '#0A1118' : safe === 'paper' ? '#FAF5EB' : '#F5F7F5');
   }
 }
 

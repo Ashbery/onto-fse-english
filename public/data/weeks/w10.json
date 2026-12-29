@@ -7,18 +7,230 @@
   "estimatedMinutes": 18,
   "oneLine": "面試最怕被問「為什麼想來」「你的缺點是什麼」就卡住！這週用 12 個高分職場敘事詞，把你的工程背景包裝成條理清楚、誠懇可信的英文故事。",
   "vocab": [
-    { "id": "v01", "en": "background", "syllables": "BAK-grownd", "mouthTip": "back + ground，介紹學經歷背景最自然的開頭詞。", "zh": "背景、過往經歷", "analogy": "開頭一句 My background is in equipment engineering... 就能立刻定調。", "exampleEn": "My background is in semiconductor equipment installation and troubleshooting.", "exampleZh": "我的背景是半導體設備裝機與故障排除。", "gloss": [{ "en": "equipment", "zh": "設備" }], "audioWord": "w10_v01_word", "audioEx": "w10_v01_ex" },
-    { "id": "v02", "en": "responsibility", "syllables": "re-spon-si-BI-li-tee", "mouthTip": "雖然字長但規律很好拆，重音在 BI（比）。", "zh": "職責、負責項目", "analogy": "說明自己負責什麼，講 My main responsibilities include... 非常專業。", "exampleEn": "My main responsibilities include installation, commissioning, and customer support.", "exampleZh": "我的主要職責包含裝機、調機與客戶支援。", "gloss": [{ "en": "main", "zh": "主要的" }], "audioWord": "w10_v02_word", "audioEx": "w10_v02_ex" },
-    { "id": "v03", "en": "transferable", "syllables": "trans-FER-a-bul", "mouthTip": "transfer（移轉）+ able，跨機台／跨領域轉職最強加分詞！", "zh": "可移轉的、跨機台通用的（能力）", "analogy": "就算沒碰過對方公司的新機台，你的裝機、排錯與視覺底子都是 transferable skills！", "exampleEn": "My field troubleshooting and vision skills are highly transferable.", "exampleZh": "我的現場排錯與視覺技能具備高度可移轉性。", "gloss": [{ "en": "highly", "zh": "高度地" }], "audioWord": "w10_v03_word", "audioEx": "w10_v03_ex" },
-    { "id": "v04", "en": "specialize", "syllables": "SPE-sha-laiz", "mouthTip": "重音在第一音節 SPE，常用搭配 specialize in（專精於）。", "zh": "專精於、深耕某領域", "analogy": "講出你為什麼想進外商檢測／量測／製程大廠：想在更精密的設備領域深耕。", "exampleEn": "I want to specialize in high-precision semiconductor metrology equipment.", "exampleZh": "我希望專精於高精密半導體量測設備。", "gloss": [{ "en": "high-precision", "zh": "高精密" }], "audioWord": "w10_v04_word", "audioEx": "w10_v04_ex" },
-    { "id": "v05", "en": "strength", "syllables": "STRENGTH", "mouthTip": "單音節，結尾 th 舌尖輕吐氣，複數 strengths。", "zh": "優勢、優點", "analogy": "談優點不要空泛說「我很努力」，要舉具體工程習慣（例如冷靜、一次驗一假設）。", "exampleEn": "My main strength is staying calm and troubleshooting step by step.", "exampleZh": "我最大的優點是保持冷靜並按部就班排錯。", "gloss": [{ "en": "staying calm", "zh": "保持冷靜" }], "audioWord": "w10_v05_word", "audioEx": "w10_v05_ex" },
-    { "id": "v06", "en": "weakness", "syllables": "WEEK-nis", "mouthTip": "weak（弱）+ ness，面試談缺點必搭「正在改善的具體行動」。", "zh": "弱點、待改進處", "analogy": "英文口說流利度是誠實又安全的弱點，重點是立刻補上你每天練技術英文的行動。", "exampleEn": "My current weakness is English fluency, and I practice technical speaking every day.", "exampleZh": "我目前的弱點是英文口說流利度，我每天都在練習技術口說。", "gloss": [{ "en": "current", "zh": "目前的" }, { "en": "fluency", "zh": "流利度" }], "audioWord": "w10_v06_word", "audioEx": "w10_v06_ex" },
-    { "id": "v07", "en": "improve", "syllables": "im-PROOV", "mouthTip": "重音在 PROOV，結尾 v 上牙輕碰下唇。", "zh": "改善、進步", "analogy": "成長心態動詞：不管講良率提升還是語言進步都能用。", "exampleEn": "I continue to improve my English reading and spoken explanations.", "exampleZh": "我持續精進自己的英文閱讀與口頭說明能力。", "gloss": [{ "en": "continue to", "zh": "持續" }], "audioWord": "w10_v07_word", "audioEx": "w10_v07_ex" },
-    { "id": "v08", "en": "disciplined", "syllables": "DI-si-plind", "mouthTip": "重音在第一音節 DI，形容「有紀律、守規範」的工程師。", "zh": "有紀律的、嚴守流程的", "analogy": "在半導體廠內，「聰明但愛抄近路」不如「disciplined 守安全又細心」受歡迎。", "exampleEn": "I am disciplined about safety checks and documentation.", "exampleZh": "我對安全檢查和文件紀錄非常有紀律。", "gloss": [{ "en": "documentation", "zh": "文件紀錄" }], "audioWord": "w10_v08_word", "audioEx": "w10_v08_ex" },
-    { "id": "v09", "en": "independently", "syllables": "in-de-PEN-dent-lee", "mouthTip": "重音在 PEN，指「能獨當一面獨立作業」。", "zh": "獨立地", "analogy": "外商主管很關心你受訓完能不能 independently 進客戶廠區獨自處理裝機與查修。", "exampleEn": "I can work independently at customer sites while keeping the team informed.", "exampleZh": "我能在客戶現場獨立作業，同時讓團隊掌握進度。", "gloss": [{ "en": "keeping informed", "zh": "隨時同步進度" }], "audioWord": "w10_v09_word", "audioEx": "w10_v09_ex" },
-    { "id": "v10", "en": "mentor", "syllables": "MEN-tor", "mouthTip": "重音在 MEN，指帶新人的資深前輩或導師。", "zh": "導師、帶訓前輩", "analogy": "反問主管時問「新人會怎麼由 mentor 帶訓與上手？」顯得既謙虛又務實。", "exampleEn": "How does onboarding and mentor support work for new engineers?", "exampleZh": "請問新進工程師的入職培訓與前輩帶訓是如何安排的？", "gloss": [{ "en": "onboarding", "zh": "入職培訓" }], "audioWord": "w10_v10_word", "audioEx": "w10_v10_ex" },
-    { "id": "v11", "en": "platform", "syllables": "PLAT-form", "mouthTip": "plat + form，外商稱自家設備系列常叫 equipment platform。", "zh": "設備平台、技術舞台", "analogy": "講轉職動機時說「想挑戰更先進的設備平台」，正向又不批評前公司。", "exampleEn": "I want to grow on a more advanced semiconductor equipment platform.", "exampleZh": "我希望在更先進的半導體設備平台上成長。", "gloss": [{ "en": "advanced", "zh": "先進的" }], "audioWord": "w10_v11_word", "audioEx": "w10_v11_ex" },
-    { "id": "v12", "en": "training", "syllables": "TRAY-ning", "mouthTip": "train + ing，重音在 TRAY。", "zh": "培訓、原廠技術訓練", "analogy": "外商設備廠通常有完整原廠培訓（包含海外受訓與認證考試）。", "exampleEn": "I am eager to learn through structured technical training.", "exampleZh": "我很期待透過系統化的技術培訓快速學習。", "gloss": [{ "en": "eager to", "zh": "非常期待" }, { "en": "structured", "zh": "系統化的" }], "audioWord": "w10_v12_word", "audioEx": "w10_v12_ex" }
+    {
+      "id": "v01",
+      "en": "background",
+      "syllables": "BACK · ground",
+      "mouthTip": "back + ground，介紹學經歷背景最自然的開頭詞。",
+      "zh": "背景、過往經歷",
+      "analogy": "開頭一句 My background is in equipment engineering... 就能立刻定調。",
+      "exampleEn": "My background is in semiconductor equipment installation and troubleshooting.",
+      "exampleZh": "我的背景是半導體設備裝機與故障排除。",
+      "gloss": [
+        {
+          "en": "equipment",
+          "zh": "設備"
+        }
+      ],
+      "audioWord": "w10_v01_word",
+      "audioEx": "w10_v01_ex"
+    },
+    {
+      "id": "v02",
+      "en": "responsibility",
+      "syllables": "re · spon · si · BIL · i · ty",
+      "mouthTip": "字尾 -ity 永遠把主重音定在它正前面一拍閉音節 BIL（短 i），切記別把重音放太前面。",
+      "zh": "職責、負責項目",
+      "analogy": "說明自己負責什麼，講 My main responsibilities include... 非常專業。",
+      "exampleEn": "My main responsibilities include installation, commissioning, and customer support.",
+      "exampleZh": "我的主要職責包含裝機、調機與客戶支援。",
+      "gloss": [
+        {
+          "en": "main",
+          "zh": "主要的"
+        }
+      ],
+      "audioWord": "w10_v02_word",
+      "audioEx": "w10_v02_ex"
+    },
+    {
+      "id": "v03",
+      "en": "transferable",
+      "syllables": "trans · FER · a · ble",
+      "mouthTip": "transfer（移轉）+ able，跨機台／跨領域轉職最強加分詞！",
+      "zh": "可移轉的、跨機台通用的（能力）",
+      "analogy": "就算沒碰過對方公司的新機台，你的裝機、排錯與視覺底子都是 transferable skills！",
+      "exampleEn": "My field troubleshooting and vision skills are highly transferable.",
+      "exampleZh": "我的現場排錯與視覺技能具備高度可移轉性。",
+      "gloss": [
+        {
+          "en": "highly",
+          "zh": "高度地"
+        }
+      ],
+      "audioWord": "w10_v03_word",
+      "audioEx": "w10_v03_ex"
+    },
+    {
+      "id": "v04",
+      "en": "specialize",
+      "syllables": "SPE · cial · ize",
+      "mouthTip": "重音在第一音節 SPE，常用搭配 specialize in（專精於）。",
+      "zh": "專精於、深耕某領域",
+      "analogy": "講出你為什麼想進外商檢測／量測／製程大廠：想在更精密的設備領域深耕。",
+      "exampleEn": "I want to specialize in high-precision semiconductor metrology equipment.",
+      "exampleZh": "我希望專精於高精密半導體量測設備。",
+      "gloss": [
+        {
+          "en": "high-precision",
+          "zh": "高精密"
+        }
+      ],
+      "audioWord": "w10_v04_word",
+      "audioEx": "w10_v04_ex"
+    },
+    {
+      "id": "v05",
+      "en": "strength",
+      "syllables": "strength",
+      "mouthTip": "單音節，結尾 th 舌尖輕吐氣，複數 strengths。",
+      "zh": "優勢、優點",
+      "analogy": "談優點不要空泛說「我很努力」，要舉具體工程習慣（例如冷靜、一次驗一假設）。",
+      "exampleEn": "My main strength is staying calm and troubleshooting step by step.",
+      "exampleZh": "我最大的優點是保持冷靜並按部就班排錯。",
+      "gloss": [
+        {
+          "en": "staying calm",
+          "zh": "保持冷靜"
+        }
+      ],
+      "audioWord": "w10_v05_word",
+      "audioEx": "w10_v05_ex"
+    },
+    {
+      "id": "v06",
+      "en": "weakness",
+      "syllables": "WEAK · ness",
+      "mouthTip": "weak（弱）+ ness，面試談缺點必搭「正在改善的具體行動」。",
+      "zh": "弱點、待改進處",
+      "analogy": "英文口說流利度是誠實又安全的弱點，重點是立刻補上你每天練技術英文的行動。",
+      "exampleEn": "My current weakness is English fluency, and I practice technical speaking every day.",
+      "exampleZh": "我目前的弱點是英文口說流利度，我每天都在練習技術口說。",
+      "gloss": [
+        {
+          "en": "current",
+          "zh": "目前的"
+        },
+        {
+          "en": "fluency",
+          "zh": "流利度"
+        }
+      ],
+      "audioWord": "w10_v06_word",
+      "audioEx": "w10_v06_ex"
+    },
+    {
+      "id": "v07",
+      "en": "improve",
+      "syllables": "im · PROVE",
+      "mouthTip": "重音在第二拍 PROVE（o 例外唸長 u，字尾保護 e 靜音），結尾 v 上牙輕碰下唇。",
+      "zh": "改善、進步",
+      "analogy": "成長心態動詞：不管講良率提升還是語言進步都能用。",
+      "exampleEn": "I continue to improve my English reading and spoken explanations.",
+      "exampleZh": "我持續精進自己的英文閱讀與口頭說明能力。",
+      "gloss": [
+        {
+          "en": "continue to",
+          "zh": "持續"
+        }
+      ],
+      "audioWord": "w10_v07_word",
+      "audioEx": "w10_v07_ex"
+    },
+    {
+      "id": "v08",
+      "en": "disciplined",
+      "syllables": "DIS · ci · plined",
+      "mouthTip": "重音在第一拍閉音節 DIS（短 i，c 遇 i 軟化發 s），形容「有紀律、守規範」的工程師。",
+      "zh": "有紀律的、嚴守流程的",
+      "analogy": "在半導體廠內，「聰明但愛抄近路」不如「disciplined 守安全又細心」受歡迎。",
+      "exampleEn": "I am disciplined about safety checks and documentation.",
+      "exampleZh": "我對安全檢查和文件紀錄非常有紀律。",
+      "gloss": [
+        {
+          "en": "documentation",
+          "zh": "文件紀錄"
+        }
+      ],
+      "audioWord": "w10_v08_word",
+      "audioEx": "w10_v08_ex"
+    },
+    {
+      "id": "v09",
+      "en": "independently",
+      "syllables": "in · de · PEN · dent · ly",
+      "mouthTip": "重音在 PEN，指「能獨當一面獨立作業」。",
+      "zh": "獨立地",
+      "analogy": "外商主管很關心你受訓完能不能 independently 進客戶廠區獨自處理裝機與查修。",
+      "exampleEn": "I can work independently at customer sites while keeping the team informed.",
+      "exampleZh": "我能在客戶現場獨立作業，同時讓團隊掌握進度。",
+      "gloss": [
+        {
+          "en": "keeping informed",
+          "zh": "隨時同步進度"
+        }
+      ],
+      "audioWord": "w10_v09_word",
+      "audioEx": "w10_v09_ex"
+    },
+    {
+      "id": "v10",
+      "en": "mentor",
+      "syllables": "MEN · tor",
+      "mouthTip": "重音在 MEN，指帶新人的資深前輩或導師。",
+      "zh": "導師、帶訓前輩",
+      "analogy": "反問主管時問「新人會怎麼由 mentor 帶訓與上手？」顯得既謙虛又務實。",
+      "exampleEn": "How does onboarding and mentor support work for new engineers?",
+      "exampleZh": "請問新進工程師的入職培訓與前輩帶訓是如何安排的？",
+      "gloss": [
+        {
+          "en": "onboarding",
+          "zh": "入職培訓"
+        }
+      ],
+      "audioWord": "w10_v10_word",
+      "audioEx": "w10_v10_ex"
+    },
+    {
+      "id": "v11",
+      "en": "platform",
+      "syllables": "PLAT · form",
+      "mouthTip": "plat + form，外商稱自家設備系列常叫 equipment platform。",
+      "zh": "設備平台、技術舞台",
+      "analogy": "講轉職動機時說「想挑戰更先進的設備平台」，正向又不批評前公司。",
+      "exampleEn": "I want to grow on a more advanced semiconductor equipment platform.",
+      "exampleZh": "我希望在更先進的半導體設備平台上成長。",
+      "gloss": [
+        {
+          "en": "advanced",
+          "zh": "先進的"
+        }
+      ],
+      "audioWord": "w10_v11_word",
+      "audioEx": "w10_v11_ex"
+    },
+    {
+      "id": "v12",
+      "en": "training",
+      "syllables": "TRAIN · ing",
+      "mouthTip": "雙母音 ai 唸長音 a（TRAIN），重音在第一拍，加上字尾 -ing。",
+      "zh": "培訓、原廠技術訓練",
+      "analogy": "外商設備廠通常有完整原廠培訓（包含海外受訓與認證考試）。",
+      "exampleEn": "I am eager to learn through structured technical training.",
+      "exampleZh": "我很期待透過系統化的技術培訓快速學習。",
+      "gloss": [
+        {
+          "en": "eager to",
+          "zh": "非常期待"
+        },
+        {
+          "en": "structured",
+          "zh": "系統化的"
+        }
+      ],
+      "audioWord": "w10_v12_word",
+      "audioEx": "w10_v12_ex"
+    }
   ],
   "frames": [
     {
@@ -27,7 +239,11 @@
       "zh": "我感謝過去的歷練，而現在我希望在 [新目標領域] 繼續成長。",
       "whyItWorks": "被問「為什麼想離開上一份工作」的黃金正向句骨，絕不抱怨前東家！",
       "examples": [
-        { "en": "I appreciate my past experience, and now I want to grow on advanced inspection and metrology platforms.", "zh": "我感謝過去的歷練，現在希望能到先進檢測與量測設備平台上成長。", "audioId": "w10_f01_e1" }
+        {
+          "en": "I appreciate my past experience, and now I want to grow on advanced inspection and metrology platforms.",
+          "zh": "我感謝過去的歷練，現在希望能到先進檢測與量測設備平台上成長。",
+          "audioId": "w10_f01_e1"
+        }
       ]
     },
     {
@@ -36,24 +252,64 @@
       "zh": "我目前正在積極改進的一點是 [弱點]，所以我 [具體行動]。",
       "whyItWorks": "被問弱點時「誠實承認 1 句＋具體改善行動 1 句」，主管最買單。",
       "examples": [
-        { "en": "One area I am actively improving is spoken English speed, so I practice technical explanations aloud every day.", "zh": "我正積極改進的是英文口說流利度，所以我每天都會大聲練習技術英文說明。", "audioId": "w10_f02_e1" }
+        {
+          "en": "One area I am actively improving is spoken English speed, so I practice technical explanations aloud every day.",
+          "zh": "我正積極改進的是英文口說流利度，所以我每天都會大聲練習技術英文說明。",
+          "audioId": "w10_f02_e1"
+        }
       ]
     }
   ],
   "spoken": [
-    { "id": "s01", "situation": "反問主管：新進工程師前 3–6 個月成功標準", "en": "What does success look like in the first three to six months for this role?", "syllables": "wut duz suk-SES luk laik in the ferst three too siks munths for this rol?", "zh": "請問這個職位在前三到六個月，做到什麼程度算表現成功？", "tip": "外商面試最後常問的高分反問句，能展現目標感與執行力。", "audioId": "w10_s01" },
-    { "id": "s02", "situation": "反問主管：團隊主要機台與訓練安排", "en": "Which equipment platforms would I focus on first during onboarding?", "syllables": "wich i-KWIP-ment PLAT-formz wud ai FO-kus on ferst DYOO-ring ON-bor-ding?", "zh": "請問入職培訓期間，我一開始會先專注在哪些設備平台上？", "tip": "既能打聽實際工作內容，又展現積極想上手的態度。", "audioId": "w10_s02" },
-    { "id": "s03", "situation": "面試結束前禮貌致謝收尾", "en": "Thank you for your time today. I really enjoyed learning more about the team.", "syllables": "thank yoo for yor taim too-DAY. ai REE-lee in-JOID LER-ning mor a-BOWT the teem.", "zh": "謝謝您今天的時間，很開心能更了解這個團隊。", "tip": "微笑看著鏡頭講完這句，留下大方專業的最終印象。", "audioId": "w10_s03" }
+    {
+      "id": "s01",
+      "situation": "反問主管：新進工程師前 3–6 個月成功標準",
+      "en": "What does success look like in the first three to six months for this role?",
+      "syllables": "What does suc · CESS look like in the first three to six months for this role?",
+      "zh": "請問這個職位在前三到六個月，做到什麼程度算表現成功？",
+      "tip": "外商面試最後常問的高分反問句，能展現目標感與執行力。",
+      "audioId": "w10_s01"
+    },
+    {
+      "id": "s02",
+      "situation": "反問主管：團隊主要機台與訓練安排",
+      "en": "Which equipment platforms would I focus on first during onboarding?",
+      "syllables": "Which e · QUIP · ment PLAT · forms would I FO · cus on first DUR · ing ON · board · ing?",
+      "zh": "請問入職培訓期間，我一開始會先專注在哪些設備平台上？",
+      "tip": "既能打聽實際工作內容，又展現積極想上手的態度。",
+      "audioId": "w10_s02"
+    },
+    {
+      "id": "s03",
+      "situation": "面試結束前禮貌致謝收尾",
+      "en": "Thank you for your time today. I really enjoyed learning more about the team.",
+      "syllables": "Thank you for your time to · DAY. I REAL · ly en · JOYED LEARN · ing more a · BOUT the team.",
+      "zh": "謝謝您今天的時間，很開心能更了解這個團隊。",
+      "tip": "微笑看著鏡頭講完這句，留下大方專業的最終印象。",
+      "audioId": "w10_s03"
+    }
   ],
   "quickCheck": [
     {
       "id": "q01",
       "prompt": "外商面試官問「Why are you leaving your current job?」，最加分的答法是？",
       "options": [
-        { "text": "坦白說明前公司制度僵化、調薪慢且主管很難溝通", "explain": "批評前東家是外商面試大扣分雷區。" },
-        { "text": "說自己目前沒特別規劃，只是先投履歷看看更多機會", "explain": "會讓主管覺得你沒有求職誠意。" },
-        { "text": "禮貌表示這是個人職涯隱私，不方便在面試詳細透露", "explain": "態度會顯得防衛過強，簡短正向說明即可。" },
-        { "text": "肯定過去現場底子，並想往高階平台發展", "explain": "滿分！永遠向前看（成長動機），不要向後罵（批評前主管或前公司）。" }
+        {
+          "text": "坦白說明前公司制度僵化、調薪慢且主管很難溝通",
+          "explain": "批評前東家是外商面試大扣分雷區。"
+        },
+        {
+          "text": "說自己目前沒特別規劃，只是先投履歷看看更多機會",
+          "explain": "會讓主管覺得你沒有求職誠意。"
+        },
+        {
+          "text": "禮貌表示這是個人職涯隱私，不方便在面試詳細透露",
+          "explain": "態度會顯得防衛過強，簡短正向說明即可。"
+        },
+        {
+          "text": "肯定過去現場底子，並想往高階平台發展",
+          "explain": "滿分！永遠向前看（成長動機），不要向後罵（批評前主管或前公司）。"
+        }
       ],
       "correct": 3,
       "topicTag": "轉職動機"
@@ -62,10 +318,22 @@
       "id": "q02",
       "prompt": "談自己的弱點（weakness）時，哪個組合最誠懇又安全？",
       "options": [
-        { "text": "誠實指出非致命短板，並補充每天練習做法", "explain": "完全正確！外商非常欣賞誠實自我覺察加上行動力。" },
-        { "text": "說「我沒有任何缺點，我對所有細節都太執著標準了」", "explain": "這類話術太假，主管一聽就知道在敷衍。" },
-        { "text": "說「我趕進度時有時會忘記先做安全檢查或太粗心」", "explain": "安全紀律與誠信是 FSE 的核心底線，千萬別拿來當弱點講。" },
-        { "text": "說「我英文能力非常差，完全沒辦法用英文和老外開會」", "explain": "過度貶低自己會直接讓對方失去信心。" }
+        {
+          "text": "誠實指出非致命短板，並補充每天練習做法",
+          "explain": "完全正確！外商非常欣賞誠實自我覺察加上行動力。"
+        },
+        {
+          "text": "說「我沒有任何缺點，我對所有細節都太執著標準了」",
+          "explain": "這類話術太假，主管一聽就知道在敷衍。"
+        },
+        {
+          "text": "說「我趕進度時有時會忘記先做安全檢查或太粗心」",
+          "explain": "安全紀律與誠信是 FSE 的核心底線，千萬別拿來當弱點講。"
+        },
+        {
+          "text": "說「我英文能力非常差，完全沒辦法用英文和老外開會」",
+          "explain": "過度貶低自己會直接讓對方失去信心。"
+        }
       ],
       "correct": 0,
       "topicTag": "優缺點策略"
@@ -74,10 +342,22 @@
       "id": "q03",
       "prompt": "「transferable skills」用來回應「你沒碰過我們家機台」時有什麼威力？",
       "options": [
-        { "text": "表示自己體力很好，可以幫忙團隊搬運裝機的機台重物", "explain": "transferable skills 指可移轉的專業技能，不是搬運力氣。" },
-        { "text": "表示入職幾個月後希望有機會轉調去其他研發或業務部門", "explain": "不是轉調部門，是把過去經驗移轉到新設備平台上。" },
-        { "text": "說明裝機、系統排錯、光學與安全紀律皆可跨機台移轉", "explain": "答對了！外商找有經驗的 FSE 看重的正是這套可快速複製的工程底功。" },
-        { "text": "表示自己過去只操作過單一品牌機台，需要從零開始", "explain": "剛好相反，是強調底層能力能跨品牌快速上手。" }
+        {
+          "text": "表示自己體力很好，可以幫忙團隊搬運裝機的機台重物",
+          "explain": "transferable skills 指可移轉的專業技能，不是搬運力氣。"
+        },
+        {
+          "text": "表示入職幾個月後希望有機會轉調去其他研發或業務部門",
+          "explain": "不是轉調部門，是把過去經驗移轉到新設備平台上。"
+        },
+        {
+          "text": "說明裝機、系統排錯、光學與安全紀律皆可跨機台移轉",
+          "explain": "答對了！外商找有經驗的 FSE 看重的正是這套可快速複製的工程底功。"
+        },
+        {
+          "text": "表示自己過去只操作過單一品牌機台，需要從零開始",
+          "explain": "剛好相反，是強調底層能力能跨品牌快速上手。"
+        }
       ],
       "correct": 2,
       "topicTag": "轉職賣點"
@@ -86,10 +366,22 @@
       "id": "q04",
       "prompt": "面試結尾「Do you have any questions for me?」時，哪句反問最能幫自己加分？",
       "options": [
-        { "text": "No, thank you. Everything you explained is very clear already.", "explain": "什麼都不問會顯得對這份工作興趣不足。" },
-        { "text": "What does success look like in the first three to six months for this role?", "explain": "高分問題！顯示你已經在思考進來後如何快速交出績效。" },
-        { "text": "Could you confirm whether engineers never have to answer calls after work?", "explain": "一面直接問這題太負面，可改問團隊輪班與支援協作模式。" },
-        { "text": "Could you tell me what products your company mainly makes right now?", "explain": "基本背景面試前就該先做功課，不該一面才問。" }
+        {
+          "text": "No, thank you. Everything you explained is very clear already.",
+          "explain": "什麼都不問會顯得對這份工作興趣不足。"
+        },
+        {
+          "text": "What does success look like in the first three to six months for this role?",
+          "explain": "高分問題！顯示你已經在思考進來後如何快速交出績效。"
+        },
+        {
+          "text": "Could you confirm whether engineers never have to answer calls after work?",
+          "explain": "一面直接問這題太負面，可改問團隊輪班與支援協作模式。"
+        },
+        {
+          "text": "Could you tell me what products your company mainly makes right now?",
+          "explain": "基本背景面試前就該先做功課，不該一面才問。"
+        }
       ],
       "correct": 1,
       "topicTag": "反問主管"

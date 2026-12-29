@@ -1,8 +1,10 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, List, Play, RotateCcw, Square, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, List, Play, Square } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
-import { audioEngine, celebrateWin } from '@/lib/audio';
+import { celebrateWin } from '@/lib/audio';
 import {
   AlertBox,
   AudioBar,
@@ -11,13 +13,23 @@ import {
   BookmarkButton,
   Button,
   Card,
-  LiveWaveform,
   ProgressBar,
   SegmentedTabs,
-  useAudioState,
 } from '@/components/ui/primitives';
 import { SopFourBoxBadge } from '@/components/visuals/InteractivePictureLab';
+import { KaraokeTranscript } from '@/components/audio/KaraokeTranscript';
+import { SyllableScoopWord, parseSyllablesToScoops } from '@/components/phonics/SyllableScoopWord';
+import { MasteryRing } from '@/components/motion/MasteryRing';
+import { SlidingNumber } from '@/components/motion/SlidingNumber';
+import { RotateCcwIcon } from '@/components/icons/AnimatedIcons';
 import type { AllCurriculumData, ProfileData, ScaffoldMode, WeekData } from '@/lib/types';
+
+function weekPhaseImage(weekNum: number): string {
+  if (weekNum <= 3) return './images/phase_1_icebreaker.webp';
+  if (weekNum <= 6) return './images/phase_2_field_ops.webp';
+  if (weekNum <= 9) return './images/phase_3_troubleshoot.webp';
+  return './images/phase_4_interview_sop.webp';
+}
 
 export function WeekView({
   data,
@@ -52,7 +64,7 @@ export function WeekView({
   const nextWeek = data.weeks.find((w) => w.week === week.week + 1);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-2">
         <Button type="button" variant="secondary" size="sm" onClick={() => onGo('#/catalog')}>
           <ArrowLeft className="size-4" />
@@ -69,17 +81,28 @@ export function WeekView({
         </div>
       </div>
 
-      <div>
-        <div className="flex items-center gap-2">
-          <Badge variant="accent" className="font-mono tabular-nums">
-            W{String(week.week).padStart(2, '0')}
-          </Badge>
-          <span className="text-[12.5px] text-[var(--ink-2)]">{week.phase}</span>
+      {/* Phase Artwork Mini-Banner */}
+      <Card className="overflow-hidden p-0">
+        <div className="grid grid-cols-1 sm:grid-cols-[180px_1fr]">
+          <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--surface-tint)] sm:aspect-auto sm:h-full">
+            <img
+              src={weekPhaseImage(week.week)}
+              alt={`第 ${week.week} 週主題場景：${week.phase}`}
+              className="studio-img size-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col justify-center gap-1.5 p-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="accent" className="font-mono tabular-nums">
+                W{String(week.week).padStart(2, '0')}
+              </Badge>
+              <span className="text-[12.5px] font-medium text-[var(--ink-2)]">{week.phase}</span>
+            </div>
+            <h1 className="m-0 text-[20px] font-semibold leading-snug text-[var(--ink)]">{week.title}</h1>
+            <p className="m-0 text-[13.5px] leading-relaxed text-[var(--ink-2)]">{week.oneLine}</p>
+          </div>
         </div>
-        <h1 className="mt-1.5 mb-0 text-[21px] font-semibold leading-snug text-[var(--ink)]">{week.title}</h1>
-      </div>
-
-      <AlertBox tone="accent">{week.oneLine}</AlertBox>
+      </Card>
 
       <SegmentedTabs
         layoutGroup="week-subtab"
@@ -107,11 +130,11 @@ export function WeekView({
                   setListMode(false);
                   onGo(`#/week/${week.id}/vocab/${i}`);
                 }}
-                className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left cursor-pointer"
+                className="flex min-h-[56px] w-full items-center justify-between gap-2 px-5 py-3.5 text-left cursor-pointer"
               >
                 <div className="min-w-0">
-                  <div className="text-[15px] font-semibold text-[var(--ink)]">{v.en}</div>
-                  <div className="font-mono text-[12px] text-[var(--accent)]">{v.syllables}</div>
+                  <div className="text-[15.5px] font-semibold text-[var(--ink)]">{v.en}</div>
+                  <div className="font-mono text-[12.5px] text-[var(--accent)]">{v.syllables}</div>
                   <div className="text-[13px] text-[var(--ink-2)]">{v.zh}</div>
                 </div>
                 <Badge variant="default" className="tabular-nums">
@@ -124,40 +147,70 @@ export function WeekView({
           (() => {
             const safeIdx = Math.max(0, Math.min(idx, week.vocab.length - 1));
             const v = week.vocab[safeIdx];
+            const matchingScoop = data.phonics.scoopWords?.find(
+              (sw) => sw.word.toLowerCase() === v.en.toLowerCase()
+            );
+            const scoops = matchingScoop
+              ? matchingScoop.syllables
+              : parseSyllablesToScoops(v.en, v.syllables);
+
             return (
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-4">
                 <ProgressBar value={((safeIdx + 1) / week.vocab.length) * 100} />
-                <Card className="flex flex-col gap-3">
+                <Card className="flex flex-col gap-4">
                   <div className="flex items-center justify-between gap-2">
-                    <Badge variant="accent">核心詞彙</Badge>
-                    <span className="font-mono text-[12px] text-[var(--ink-3)]">
+                    <Badge variant="accent">核心詞彙 · CLOVER 畫弧</Badge>
+                    <span className="font-mono text-[12px] text-[var(--ink-3)] tabular-nums">
                       {safeIdx + 1} / {week.vocab.length}
                     </span>
                   </div>
+
                   <div>
-                    <div className="text-[26px] font-semibold leading-tight text-[var(--ink)]">{v.en}</div>
-                    <div className="mt-1.5 inline-block rounded-md bg-[var(--surface-tint)] px-2.5 py-1 font-mono text-[13px] font-semibold text-[var(--accent)]">
-                      {v.syllables}
-                    </div>
+                    <div className="text-[28px] font-semibold leading-tight text-[var(--ink)]">{v.en}</div>
+                    <div className="mt-1.5 text-[16px] font-semibold text-[var(--ink-2)]">{v.zh}</div>
                   </div>
-                  <div className="text-[16px] font-semibold text-[var(--ink)]">{v.zh}</div>
-                  <AudioBar audioId={v.audioWord} fallbackText={v.en} label="聽發音" />
+
+                  {/* Interactive CLOVER Syllable Scoops */}
+                  <SyllableScoopWord
+                    word={v.en}
+                    syllables={scoops}
+                    audioId={v.audioWord}
+                    hideWordTitle
+                    showLegend={false}
+                  />
+
+                  <AudioBar
+                    audioId={v.audioWord}
+                    voice="coach_f_us"
+                    manifest={data.manifest}
+                    fallbackText={v.en}
+                    label="聽單字發音"
+                  />
+
                   {v.mouthTip && (
-                    <div className="rounded-xl bg-[var(--surface-tint)] px-3.5 py-2.5 text-[13.5px] text-[var(--ink-2)]">
-                      <strong className="font-semibold text-[var(--ink)]">發音口訣：</strong>
+                    <div className="rounded-[12px] bg-[var(--surface-tint)] px-4 py-3 text-[13.5px] text-[var(--ink-2)]">
+                      <strong className="font-semibold text-[var(--ink)]">拼讀口訣：</strong>
                       {v.mouthTip}
                     </div>
                   )}
                   {v.analogy && (
-                    <div className="rounded-xl bg-[var(--surface-tint)] px-3.5 py-2.5 text-[13.5px] text-[var(--ink-2)]">
+                    <div className="rounded-[12px] bg-[var(--surface-tint)] px-4 py-3 text-[13.5px] text-[var(--ink-2)]">
                       <strong className="font-semibold text-[var(--ink)]">現場比喻：</strong>
                       {v.analogy}
                     </div>
                   )}
-                  <div className="border-t border-[var(--border)] pt-3">
-                    <div className="mb-1 text-[12px] font-semibold text-[var(--ink-3)]">實戰例句</div>
-                    <BilingualBlock en={v.exampleEn} zh={v.exampleZh} scaffold={scaffold} />
-                    <AudioBar audioId={v.audioEx} fallbackText={v.exampleEn} compact label="聽完整例句" />
+
+                  <div className="border-t border-[var(--border)] pt-4">
+                    <div className="mb-2 text-[12.5px] font-semibold text-[var(--ink-3)]">實戰例句（KTV 逐字跟讀）</div>
+                    <KaraokeTranscript
+                      audioId={v.audioEx}
+                      text={v.exampleEn}
+                      zh={v.exampleZh}
+                      scaffold={scaffold}
+                      voice="engineer_f_us"
+                      manifest={data.manifest}
+                      label="聽完整例句"
+                    />
                   </div>
                 </Card>
 
@@ -171,7 +224,7 @@ export function WeekView({
                     <ArrowLeft className="size-4" />
                     <span>上一個</span>
                   </Button>
-                  <span className="font-mono text-[13px] font-semibold text-[var(--ink-2)]">
+                  <span className="font-mono text-[13px] font-semibold text-[var(--ink-2)] tabular-nums">
                     {safeIdx + 1} / {week.vocab.length}
                   </span>
                   {safeIdx < week.vocab.length - 1 ? (
@@ -196,27 +249,35 @@ export function WeekView({
           const safeIdx = Math.max(0, Math.min(idx, week.frames.length - 1));
           const f = week.frames[safeIdx];
           return (
-            <div className="flex flex-col gap-3">
-              <Card className="flex flex-col gap-3">
+            <div className="flex flex-col gap-4">
+              <Card className="flex flex-col gap-4">
                 <div className="flex items-center justify-between gap-2">
                   <Badge variant="accent">積木句骨</Badge>
-                  <span className="font-mono text-[12px] text-[var(--ink-3)]">
+                  <span className="font-mono text-[12px] text-[var(--ink-3)] tabular-nums">
                     {safeIdx + 1} / {week.frames.length}
                   </span>
                 </div>
-                <div className="border-t border-[var(--border)] pt-3 font-mono text-[15.5px] font-semibold leading-relaxed text-[var(--accent)]">
+                <div className="border-t border-[var(--border)] pt-3 font-mono text-[16px] font-semibold leading-relaxed text-[var(--accent)]">
                   {f.pattern}
                 </div>
                 <div className="text-[14.5px] font-medium text-[var(--ink-2)]">{f.zh}</div>
-                <div className="rounded-xl bg-[var(--surface-tint)] px-3.5 py-2.5 text-[13.5px] text-[var(--ink-2)]">
+                <div className="rounded-[12px] bg-[var(--surface-tint)] px-4 py-3 text-[13.5px] text-[var(--ink-2)]">
                   <strong className="font-semibold text-[var(--ink)]">為什麼好用：</strong>
                   {f.whyItWorks}
                 </div>
                 <div className="divide-y divide-[var(--border)]">
                   {f.examples.map((ex, ei) => (
-                    <div key={ex.audioId} className="py-3 first:pt-1 last:pb-0">
-                      <BilingualBlock en={ex.en} zh={ex.zh} scaffold={scaffold} />
-                      <AudioBar audioId={ex.audioId} fallbackText={ex.en} compact label={`聽句骨套用 ${ei + 1}`} />
+                    <div key={ex.audioId} className="py-4 first:pt-1 last:pb-0">
+                      <KaraokeTranscript
+                        audioId={ex.audioId}
+                        text={ex.en}
+                        zh={ex.zh}
+                        scaffold={scaffold}
+                        voice="engineer_f_us"
+                        manifest={data.manifest}
+                        compact
+                        label={`套用 ${ei + 1}`}
+                      />
                     </div>
                   ))}
                 </div>
@@ -232,7 +293,7 @@ export function WeekView({
                   <ArrowLeft className="size-4" />
                   <span>上一句骨</span>
                 </Button>
-                <span className="font-mono text-[13px] font-semibold text-[var(--ink-2)]">
+                <span className="font-mono text-[13px] font-semibold text-[var(--ink-2)] tabular-nums">
                   {safeIdx + 1} / {week.frames.length}
                 </span>
                 {safeIdx < week.frames.length - 1 ? (
@@ -256,17 +317,26 @@ export function WeekView({
           const safeIdx = Math.max(0, Math.min(idx, week.spoken.length - 1));
           const s = week.spoken[safeIdx];
           return (
-            <div className="flex flex-col gap-3">
-              <Card className="flex flex-col gap-3">
+            <div className="flex flex-col gap-4">
+              <Card className="flex flex-col gap-4">
                 <div className="flex items-center justify-between gap-2">
                   <Badge variant="warm">{s.situation}</Badge>
-                  <span className="font-mono text-[12px] text-[var(--ink-3)]">
+                  <span className="font-mono text-[12px] text-[var(--ink-3)] tabular-nums">
                     {safeIdx + 1} / {week.spoken.length}
                   </span>
                 </div>
-                <BilingualBlock en={s.en} zh={s.zh} syllables={s.syllables} cueZh={s.situation} scaffold={scaffold} />
-                <AudioBar audioId={s.audioId} fallbackText={s.en} label="女老師帶唸" />
-                <div className="rounded-xl bg-[var(--surface-tint)] px-3.5 py-2.5 text-[13.5px] text-[var(--ink-2)]">
+                <KaraokeTranscript
+                  audioId={s.audioId}
+                  text={s.en}
+                  zh={s.zh}
+                  syllables={s.syllables}
+                  cueZh={s.situation}
+                  scaffold={scaffold}
+                  voice="engineer_f_us"
+                  manifest={data.manifest}
+                  label="KTV 跟讀口語"
+                />
+                <div className="rounded-[12px] bg-[var(--surface-tint)] px-4 py-3 text-[13.5px] text-[var(--ink-2)]">
                   <strong className="font-semibold text-[var(--ink)]">實戰技巧：</strong>
                   {s.tip}
                 </div>
@@ -282,7 +352,7 @@ export function WeekView({
                   <ArrowLeft className="size-4" />
                   <span>上一句</span>
                 </Button>
-                <span className="font-mono text-[13px] font-semibold text-[var(--ink-2)]">
+                <span className="font-mono text-[13px] font-semibold text-[var(--ink-2)] tabular-nums">
                   {safeIdx + 1} / {week.spoken.length}
                 </span>
                 {safeIdx < week.spoken.length - 1 ? (
@@ -302,19 +372,19 @@ export function WeekView({
         })()}
 
       {tab === 'quiz' && (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           {week.quickCheck.map((q, qi) => {
             const qKey = `${week.id}_${q.id}`;
             const prev = profileData.quizDone?.[qKey];
             return (
-              <Card key={q.id} className="flex flex-col gap-2.5">
+              <Card key={q.id} className="flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-2">
                   <Badge variant="accent">
                     第 {qi + 1} 題 · {q.topicTag}
                   </Badge>
                   {prev && <Badge variant={prev.ok ? 'ok' : 'warm'}>{prev.ok ? '已答對' : '已收錯題本'}</Badge>}
                 </div>
-                <div className="text-[15px] font-semibold leading-snug text-[var(--ink)]">{q.prompt}</div>
+                <div className="text-[15.5px] font-semibold leading-snug text-[var(--ink)]">{q.prompt}</div>
                 <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
                   {q.options.map((opt, oi) => {
                     const isCorrect = oi === q.correct;
@@ -406,7 +476,6 @@ export function InterviewView({
   const [listMode, setListMode] = useState(false);
   const [sec, setSec] = useState(0);
   const [running, setRunning] = useState(false);
-  const audioSnap = useAudioState();
 
   useEffect(() => {
     setRunning(false);
@@ -428,10 +497,13 @@ export function InterviewView({
     resolvedEn = resolvedEn.split(`{{${s.key}}}`).join(val);
   }
   const isCustomized = resolvedEn !== defaultEn;
-  const ttsPlaying = audioSnap.activeId === `__tts_${resolvedEn}`;
+
+  const paceRatio = Math.min(100, Math.round((sec / Math.max(1, q.targetSeconds)) * 100));
+  const paceTone: 'accent' | 'warm' | 'danger' =
+    sec > q.targetSeconds ? 'danger' : paceRatio >= 80 ? 'warm' : 'accent';
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-2">
         <Button type="button" variant="secondary" size="sm" className="lg:hidden" onClick={() => onGo('#/home')}>
           <ArrowLeft className="size-4" />
@@ -449,7 +521,25 @@ export function InterviewView({
         </div>
       </div>
 
-      <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">外商一面模擬 32 題</h1>
+      {/* Editorial Studio Header */}
+      <Card className="overflow-hidden p-0">
+        <div className="grid grid-cols-1 sm:grid-cols-[180px_1fr]">
+          <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--surface-tint)] sm:aspect-auto sm:h-full">
+            <img
+              src="./images/phase_4_interview_sop.webp"
+              alt="外商半導體設備面試與 SOP 演練場景"
+              className="studio-img size-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col justify-center gap-1 p-4">
+            <Badge variant="warm" className="self-start">雙聲線 KTV 面試模擬室</Badge>
+            <h1 className="m-0 text-[21px] font-semibold leading-tight text-[var(--ink)]">外商一面模擬 32 題</h1>
+            <p className="m-0 text-[13.5px] text-[var(--ink-2)]">
+              男主管提問（琥珀色 KTV）＋ 3 階示範回答（青色 KTV）＋ 環形口說配速計時。
+            </p>
+          </div>
+        </div>
+      </Card>
 
       {listMode ? (
         <Card className="divide-y divide-[var(--border)] p-0">
@@ -461,7 +551,7 @@ export function InterviewView({
                 setListMode(false);
                 onGo(`#/interview/${i}`);
               }}
-              className="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
+              className="flex min-h-[56px] w-full items-center justify-between gap-3 px-5 py-3.5 text-left cursor-pointer"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
@@ -476,11 +566,11 @@ export function InterviewView({
           ))}
         </Card>
       ) : (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           <ProgressBar value={((safeIdx + 1) / iv.questions.length) * 100} />
 
-          {/* Male Interviewer Question Card */}
-          <Card className="flex flex-col gap-2.5 border-[var(--warm-border)]">
+          {/* Male Interviewer Question Card (Warm Amber KTV Sweep) */}
+          <Card className="flex flex-col gap-3 border-[var(--warm-border)]">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 <Badge variant={q.isTrap ? 'warm' : 'accent'} className="font-mono">
@@ -493,19 +583,19 @@ export function InterviewView({
                 目標 {q.targetSeconds}s
               </span>
             </div>
-            <div className="text-[17px] font-semibold leading-snug text-[var(--ink)]">{q.questionEn}</div>
-            <div className="text-[13.5px] text-[var(--ink-2)]">{q.questionZh}</div>
-            <AudioBar
+
+            <KaraokeTranscript
               audioId={q.questionAudio}
-              voice="interviewer_m"
-              fallbackText={q.questionEn}
-              showLoop={false}
+              text={q.questionEn}
+              zh={q.questionZh}
+              voice="manager_m_us"
+              manifest={data.manifest}
               label="男主管提問"
             />
           </Card>
 
-          {/* 3-Tier Answer Card */}
-          <Card className="flex flex-col gap-3">
+          {/* 3-Tier Answer Card (Teal KTV Sweep) */}
+          <Card className="flex flex-col gap-4">
             <SegmentedTabs
               layoutGroup="interview-tier"
               value={String(tier) as '1' | '2' | '3'}
@@ -517,48 +607,50 @@ export function InterviewView({
               ]}
             />
 
-            <div className="text-[12.5px] font-medium text-[var(--accent)]">{lv.desc}</div>
-            <BilingualBlock en={resolvedEn} zh={lv.zh} cueZh={q.questionZh} scaffold={scaffold} />
+            <div className="text-[13px] font-medium text-[var(--accent)]">{lv.desc}</div>
 
-            {isCustomized ? (
-              <div className="flex flex-col gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Button
-                    type="button"
-                    variant={ttsPlaying ? 'primary' : 'soft'}
-                    onClick={() => (ttsPlaying ? audioEngine.stop() : audioEngine.speakText(resolvedEn))}
-                  >
-                    {ttsPlaying ? <LiveWaveform /> : <Volume2 className="size-4" />}
-                    <span>{ttsPlaying ? '停止播放' : '聽改寫後朗讀'}</span>
-                  </Button>
-                  <span className="text-[12px] text-[var(--ink-2)]">已套用自訂內容（系統語音朗讀）</span>
-                </div>
-                <AudioBar
-                  audioId={lv.audio}
-                  voice="teacher_f"
-                  fallbackText={defaultEn}
-                  compact
-                  label="聽原版示範音檔"
-                />
-              </div>
-            ) : (
-              <AudioBar audioId={lv.audio} voice="teacher_f" fallbackText={resolvedEn} label="聽原版示範音檔" />
+            <KaraokeTranscript
+              audioId={lv.audio}
+              text={resolvedEn}
+              zh={lv.zh}
+              cueZh={q.questionZh}
+              scaffold={scaffold}
+              voice="mentor_f_calm"
+              manifest={data.manifest}
+              customTtsText={isCustomized ? resolvedEn : undefined}
+              label={isCustomized ? '聽改寫後跟讀' : '聽示範回答'}
+            />
+
+            {isCustomized && (
+              <AudioBar
+                audioId={lv.audio}
+                voice="mentor_f_calm"
+                manifest={data.manifest}
+                fallbackText={defaultEn}
+                compact
+                label="聽原版真人音檔"
+              />
             )}
 
-            {/* Live Answer Timer */}
-            <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
-              <div>
-                <div className="text-[11.5px] text-[var(--ink-2)]">模擬口說計時器</div>
-                <div
-                  className={cn(
-                    'font-mono text-[20px] font-semibold tabular-nums',
-                    sec > q.targetSeconds ? 'text-[var(--warm)]' : 'text-[var(--accent)]'
-                  )}
-                >
-                  {sec}s / {q.targetSeconds}s
+            {/* Animated Circular Pace Ring Timer */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+              <div className="flex items-center gap-3.5">
+                <MasteryRing
+                  value={paceRatio}
+                  size={64}
+                  strokeWidth={6}
+                  tone={paceTone}
+                  label={`${sec}s`}
+                />
+                <div>
+                  <div className="text-[12px] font-medium text-[var(--ink-2)]">模擬口說配速計時器</div>
+                  <div className="flex items-baseline gap-1 font-mono text-[20px] font-semibold text-[var(--ink)] tabular-nums">
+                    <SlidingNumber value={sec} />
+                    <span className="text-[13px] text-[var(--ink-3)]">/ {q.targetSeconds}s</span>
+                  </div>
                 </div>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <Button
                   type="button"
                   variant={running ? 'warm' : 'primary'}
@@ -578,16 +670,16 @@ export function InterviewView({
                     setSec(0);
                   }}
                 >
-                  <RotateCcw className="size-3.5" />
+                  <RotateCcwIcon size={16} />
                 </Button>
               </div>
             </div>
 
             {/* Custom Local Slots */}
             {q.customSlots.length > 0 && (
-              <div className="flex flex-col gap-2.5 border-t border-[var(--border)] pt-3">
-                <div className="flex flex-wrap items-center justify-between gap-1 text-[12px] font-semibold text-[var(--ink-2)]">
-                  <span>自訂我的案例內容（僅存本機）</span>
+              <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
+                <div className="text-[12.5px] font-semibold text-[var(--ink-2)]">
+                  自訂我的案例內容（僅存本機）
                 </div>
                 {q.customSlots.map((slot) => {
                   const usedInLevels = q.levels
@@ -595,7 +687,7 @@ export function InterviewView({
                     .map((l) => `Lv.${l.lv}`);
                   const activeHere = usedInLevels.includes(`Lv.${tier}`);
                   return (
-                    <label key={slot.key} className="flex flex-col gap-1 text-[12px] text-[var(--ink-2)]">
+                    <label key={slot.key} className="flex flex-col gap-1.5 text-[12.5px] text-[var(--ink-2)]">
                       <div className="flex flex-wrap items-center justify-between gap-1.5">
                         <span>{slot.label}</span>
                         {usedInLevels.length > 0 && (
@@ -615,7 +707,7 @@ export function InterviewView({
                         value={profileData.customSlots?.[slot.key] ?? ''}
                         placeholder={slot.defaultVal}
                         onChange={(e) => onSaveSlot(slot.key, e.target.value)}
-                        className="min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-[16px] text-[var(--ink)] placeholder:text-[var(--ink-2)]"
+                        className="min-h-[44px] rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-[16px] text-[var(--ink)] placeholder:text-[var(--ink-2)]"
                       />
                     </label>
                   );
@@ -685,7 +777,7 @@ export function SopView({
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-2">
         <Button type="button" variant="secondary" size="sm" onClick={() => onGo('#/interview/0')}>
           <ArrowLeft className="size-4" />
@@ -694,18 +786,33 @@ export function SopView({
         <BookmarkButton active={bookmarked} onClick={onToggleBookmark} />
       </div>
 
-      <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">英文 SOP 6 份</h1>
-      <AlertBox tone="accent">{sop.methodTip}</AlertBox>
+      {/* Editorial Header */}
+      <Card className="overflow-hidden p-0">
+        <div className="grid grid-cols-1 sm:grid-cols-[170px_1fr]">
+          <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--surface-tint)] sm:aspect-auto sm:h-full">
+            <img
+              src="./images/phase_4_interview_sop.webp"
+              alt="標準英文 SOP 與安全程序演練"
+              className="studio-img size-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col justify-center gap-1 p-4">
+            <Badge variant="accent" className="self-start">四格速讀法 × 雙聲線抽考</Badge>
+            <h1 className="m-0 text-[21px] font-semibold leading-tight text-[var(--ink)]">英文 SOP 6 份</h1>
+            <p className="m-0 text-[13.5px] text-[var(--ink-2)]">{sop.methodTip}</p>
+          </div>
+        </div>
+      </Card>
 
       {/* Procedure Selector Ribbon */}
-      <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
+      <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
         {sop.procedures.map((p, i) => (
           <button
             key={p.id}
             type="button"
             onClick={() => onGo(`#/sop/${i}`)}
             className={cn(
-              'min-h-[44px] shrink-0 rounded-full border px-3.5 text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
+              'min-h-[44px] shrink-0 rounded-full border px-4 text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
               i === safeIdx
                 ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
                 : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-2)]'
@@ -717,15 +824,15 @@ export function SopView({
       </div>
 
       <Card className="overflow-hidden p-0">
-        <div className="border-b border-[var(--border)] p-4">
+        <div className="border-b border-[var(--border)] p-5">
           <div className="font-mono text-[12.5px] font-semibold text-[var(--accent)]">{proc.title}</div>
-          <h2 className="mt-1 mb-0 text-[17px] font-semibold text-[var(--ink)]">{proc.titleZh}</h2>
+          <h2 className="mt-1 mb-0 text-[18px] font-semibold text-[var(--ink)]">{proc.titleZh}</h2>
         </div>
 
         <div className="divide-y divide-[var(--border)]">
           {proc.boxes.map((b) => (
-            <div key={b.boxNo} className="p-4">
-              <div className={cn('mb-1.5 flex items-center gap-2 text-[13.5px] font-semibold', boxHeadTone[b.kind].label)}>
+            <div key={b.boxNo} className="p-5">
+              <div className={cn('mb-2 flex items-center gap-2 text-[14px] font-semibold', boxHeadTone[b.kind].label)}>
                 <span aria-hidden="true" className={cn('size-2 shrink-0 rounded-full', boxHeadTone[b.kind].dot)} />
                 <SopFourBoxBadge kind={b.kind} />
                 <span className="tabular-nums">
@@ -738,23 +845,38 @@ export function SopView({
         </div>
       </Card>
 
-      {/* Follow-up Dual-Voice Drill */}
-      <div className="flex flex-col gap-3">
-        <h2 className="m-0 flex items-center gap-1.5 text-[16px] font-semibold text-[var(--ink)]">
+      {/* Follow-up Dual-Voice KTV Drill */}
+      <div className="flex flex-col gap-4">
+        <h2 className="m-0 flex items-center gap-1.5 text-[16.5px] font-semibold text-[var(--ink)]">
           <CheckCircle2 className="size-4 text-[var(--accent)]" />
-          <span>主管現場抽考追問（雙聲線）</span>
+          <span>資深技師現場抽考追問（英式提問 × KTV 跟讀）</span>
         </h2>
         {proc.followUps.map((fu) => (
-          <Card key={fu.id} className="flex flex-col gap-2.5">
+          <Card key={fu.id} className="flex flex-col gap-4">
             <Badge variant="warm" className="self-start font-mono">
               {fu.id} 抽考
             </Badge>
-            <div className="text-[15.5px] font-semibold text-[var(--ink)]">{fu.qEn}</div>
-            <div className="text-[13px] text-[var(--ink-2)]">{fu.qZh}</div>
-            <AudioBar audioId={fu.qAudio} voice="interviewer_m" fallbackText={fu.qEn} showLoop={false} compact label="男主管抽問" />
-            <div className="border-t border-[var(--border)] pt-2.5">
-              <BilingualBlock en={fu.aEn} zh={fu.aZh} cueZh={fu.qZh} scaffold={scaffold} />
-              <AudioBar audioId={fu.aAudio} voice="teacher_f" fallbackText={fu.aEn} compact label="女老師答覆示範" />
+            <KaraokeTranscript
+              audioId={fu.qAudio}
+              text={fu.qEn}
+              zh={fu.qZh}
+              voice="lead_m_uk"
+              manifest={data.manifest}
+              compact
+              label="資深技師抽問"
+            />
+            <div className="border-t border-[var(--border)] pt-4">
+              <KaraokeTranscript
+                audioId={fu.aAudio}
+                text={fu.aEn}
+                zh={fu.aZh}
+                cueZh={fu.qZh}
+                scaffold={scaffold}
+                voice="mentor_f_calm"
+                manifest={data.manifest}
+                compact
+                label="答覆示範"
+              />
             </div>
           </Card>
         ))}

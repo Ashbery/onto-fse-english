@@ -298,7 +298,7 @@
         { "lv": 3, "name": "Lv.3 主管一面完整版", "desc": "外商無塵室滿分 SOP 細節。", "en": "First, I verify the approved procedure, board part number, and firmware compatibility. Second, I place the tool in a safe state, apply LOTO, and confirm zero residual voltage. Third, I use grounded ESD protection and handle the board by its edges only. Fourth, I document and label all connectors, swap the board, and verify every cable is locked. Finally, I restore power safely, run self-tests and calibration checks, and log the replacement.", "zh": "第一核對核准程序、板卡料號與韌體相容性；第二讓機台進入安全狀態、落實 LOTO 並確認無殘餘電壓；第三做好 ESD 接地且只拿板緣；第四記錄標記線頭後換板並確認全數扣緊；最後安全送電跑自檢與校正，並登錄更換紀錄。", "audio": "int_q20_lv3" }
       ],
       "gloss": [{ "en": "residual voltage", "zh": "殘餘電壓" }, { "en": "board edges", "zh": "電路板邊緣" }, { "en": "self-test", "zh": "開機自檢" }],
-      "tip": "對照本頁上方的「換板安全五步驟 SVG 圖」記憶，漏掉 LOTO 或 ESD 都會被追問喔！"
+      "tip": "對照英文 SOP 的斷電上鎖（LOTO）與防靜電（ESD）五步驟檢核記憶，漏掉 LOTO 或 ESD 都會被追問喔！"
     },
     {
       "id": "Q21", "category": "cat3", "badge": "安全衝突壓力題", "isTrap": true, "targetSeconds": 35,

@@ -1,10 +1,10 @@
+'use client';
+
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  ChevronDown,
   RefreshCw,
-  RotateCw,
   Search,
   Trash2,
   Zap,
@@ -14,6 +14,7 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { audioEngine, celebrateWin } from '@/lib/audio';
 import { getDueCards } from '@/lib/profiles';
+import { motionTokens } from '@/lib/motion-tokens';
 import {
   AlertBox,
   AudioBar,
@@ -23,7 +24,15 @@ import {
   PlayIconButton,
   SegmentedTabs,
 } from '@/components/ui/primitives';
-import { InteractivePictureLab, PICTURE_SCENES } from '@/components/visuals/InteractivePictureLab';
+import {
+  InteractivePictureLab,
+  PICTURE_SCENES,
+  type PictureSceneKey,
+} from '@/components/visuals/InteractivePictureLab';
+import { SwipeFlashcardDeck } from '@/components/practice/SwipeFlashcardDeck';
+import { Disclosure } from '@/components/motion/Disclosure';
+import { KaraokeTranscript } from '@/components/audio/KaraokeTranscript';
+import { SyllableScoopWord, parseSyllablesToScoops } from '@/components/phonics/SyllableScoopWord';
 import type { AllCurriculumData, ProfileData, UnifiedWord } from '@/lib/types';
 
 function shuffleArr<T>(arr: T[]): T[] {
@@ -117,8 +126,8 @@ export function PracticeView({
     | 'listen'
     | 'cards';
 
-  // Picture Lab State
-  const [picScene, setPicScene] = useState<'tools' | 'machine' | 'office'>('tools');
+  // 5-Scene Picture Lab State
+  const [picScene, setPicScene] = useState<PictureSceneKey>('tools');
   const [picSpot, setPicSpot] = useState<string>(PICTURE_SCENES.tools.defaultKey);
 
   // Match Pairs Game State
@@ -134,10 +143,9 @@ export function PracticeView({
   // Blind Listen State
   const [listenState, setListenState] = useState(() => buildListenRound(data.all300, 0));
 
-  // Flashcard 3D Flip State
+  // Flashcard Filter State
   const [fcWeek, setFcWeek] = useState('all');
   const [fcLayer, setFcLayer] = useState<'all' | 'L1' | 'L2' | 'L3'>('all');
-  const [fcFlipped, setFcFlipped] = useState(false);
 
   const handleMatchPick = (tile: MatchTile) => {
     if (matchState.matchedIds.includes(tile.pairId) || matchState.wrongPair.length > 0) return;
@@ -194,7 +202,7 @@ export function PracticeView({
   const mistakes = Object.values(profileData.mistakes || {});
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-2">
         <Button type="button" variant="secondary" size="sm" className="lg:hidden" onClick={() => onGo('#/home')}>
           <ArrowLeft className="size-4" />
@@ -206,7 +214,12 @@ export function PracticeView({
         </Button>
       </div>
 
-      <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">練習與看圖認字</h1>
+      <div>
+        <h1 className="m-0 text-[24px] font-semibold leading-tight text-[var(--ink)]">互動練習與 3D 實驗室</h1>
+        <p className="mt-1.5 mb-0 text-[14px] text-[var(--ink-2)]">
+          5 大無塵室與光學實景圖（30 互動熱點）、配對、盲聽與左右滑動 3D 閃卡。
+        </p>
+      </div>
 
       <SegmentedTabs
         layoutGroup="practice-main-tab"
@@ -221,7 +234,7 @@ export function PracticeView({
       />
 
       {tab === 'pictures' && (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           <SegmentedTabs
             layoutGroup="pic-scene-tab"
             value={picScene}
@@ -232,6 +245,8 @@ export function PracticeView({
             items={[
               { id: 'tools', label: '工具安全' },
               { id: 'machine', label: '機台構造' },
+              { id: 'cleanroom', label: '無塵穿衣' },
+              { id: 'optics', label: '光學量測' },
               { id: 'office', label: '辦公室桌' },
             ]}
           />
@@ -240,8 +255,8 @@ export function PracticeView({
       )}
 
       {tab === 'match' && (
-        <div className="flex flex-col gap-3">
-          <div className="grid grid-cols-4 gap-1.5">
+        <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-4 gap-2">
             {(
               [
                 ['all', '全 300 詞'],
@@ -255,7 +270,7 @@ export function PracticeView({
                 type="button"
                 onClick={() => setMatchState(buildMatchRound(data.all300, k))}
                 className={cn(
-                  'min-h-[44px] rounded-xl border text-[12.5px] font-semibold whitespace-nowrap cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
+                  'min-h-[44px] rounded-[12px] border text-[12.5px] font-semibold whitespace-nowrap cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
                   matchState.cat === k
                     ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
                     : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)]'
@@ -266,7 +281,7 @@ export function PracticeView({
             ))}
           </div>
 
-          <Card className="flex flex-col gap-3">
+          <Card className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-2">
               <Badge variant="accent" className="font-mono tabular-nums">
                 已配對 {matchState.matchedIds.length} / 6
@@ -300,7 +315,7 @@ export function PracticeView({
                 </Button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 gap-3">
                 {matchState.tiles.map((t) => {
                   const matched = matchState.matchedIds.includes(t.pairId);
                   const selected = matchState.selectedId === t.tid;
@@ -318,9 +333,9 @@ export function PracticeView({
                             ? { scale: 0.94, opacity: 0.28 }
                             : { scale: 1, opacity: 1, x: 0 }
                       }
-                      transition={{ duration: wrong ? 0.24 : 0.18 }}
+                      transition={{ duration: motionTokens.duration.fast }}
                       className={cn(
-                        'match-tile flex min-h-[58px] min-w-0 items-center justify-center rounded-xl px-3 py-2 text-center text-[14px] font-semibold leading-snug break-words cursor-pointer transition-colors duration-100 active:scale-[0.97] motion-reduce:active:scale-100',
+                        'match-tile flex min-h-[58px] min-w-0 items-center justify-center rounded-[12px] px-3 py-2 text-center text-[14px] font-semibold leading-snug break-words cursor-pointer transition-colors duration-100 active:scale-[0.97] motion-reduce:active:scale-100',
                         matched
                           ? 'bg-[var(--ok-soft)] text-[var(--ok)] pointer-events-none'
                           : wrong
@@ -341,16 +356,18 @@ export function PracticeView({
       )}
 
       {tab === 'listen' && (
-        <Card className="flex flex-col gap-3">
+        <Card className="flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
             <Badge variant="accent">盲聽 4 選 1</Badge>
             <Badge variant="ok" className="font-mono tabular-nums">
               連對 {listenState.streak} 題
             </Badge>
           </div>
-          <p className="m-0 text-[14px] text-[var(--ink-2)]">先聽女老師唸出英文，再選出正確意思：</p>
+          <p className="m-0 text-[14px] text-[var(--ink-2)]">先聽真人唸出英文，再選出正確意思：</p>
           <AudioBar
             audioId={listenState.cur.audioWord}
+            voice="coach_f_us"
+            manifest={data.manifest}
             fallbackText={listenState.cur.en}
             showLoop={false}
             label="聽發音"
@@ -423,15 +440,12 @@ export function PracticeView({
       )}
 
       {tab === 'cards' && (
-        <div className="flex flex-col gap-3.5">
+        <div className="flex flex-col gap-4">
           <select
             value={fcWeek}
-            onChange={(e) => {
-              setFcWeek(e.target.value);
-              setFcFlipped(false);
-            }}
+            onChange={(e) => setFcWeek(e.target.value)}
             aria-label="依週次篩選閃卡"
-            className="min-h-[46px] w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-[16px] font-medium text-[var(--ink)]"
+            className="min-h-[46px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-[16px] font-medium text-[var(--ink)]"
           >
             <option value="all">全部 12 週（72 張）</option>
             {data.weeks.map((wk) => (
@@ -441,7 +455,7 @@ export function PracticeView({
             ))}
           </select>
 
-          <div className="grid grid-cols-4 gap-1.5">
+          <div className="grid grid-cols-4 gap-2">
             {(
               [
                 ['all', `全部(${byWeek.length})`],
@@ -453,12 +467,9 @@ export function PracticeView({
               <button
                 key={k}
                 type="button"
-                onClick={() => {
-                  setFcLayer(k);
-                  setFcFlipped(false);
-                }}
+                onClick={() => setFcLayer(k)}
                 className={cn(
-                  'min-h-[44px] rounded-xl border text-[12px] font-semibold cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
+                  'min-h-[44px] rounded-[12px] border text-[12px] font-semibold cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
                   fcLayer === k
                     ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
                     : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)]'
@@ -469,100 +480,19 @@ export function PracticeView({
             ))}
           </div>
 
-          {/* TRUE 3D Perspective-Flip Flashcard using shared CSS Grid cell (no clipping on 360px) */}
           {curCard ? (
-            <div style={{ perspective: '1100px' }}>
-              <motion.div
-                animate={{ rotateY: fcFlipped ? 180 : 0 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                style={{ transformStyle: 'preserve-3d' }}
-                className="grid"
-              >
-                {/* Front Face */}
-                <Card
-                  style={{ backfaceVisibility: 'hidden' }}
-                  className={cn(
-                    'col-start-1 row-start-1 flex min-h-[240px] flex-col justify-between gap-3 p-5',
-                    fcFlipped && 'pointer-events-none'
-                  )}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <Badge variant={curCard.layer === 'L3' ? 'warm' : 'accent'}>
-                        W{curCard.week} · {curCard.layerName}
-                      </Badge>
-                      <Badge variant="default" className="font-mono tabular-nums">
-                        待刷 {dueCards.length}
-                      </Badge>
-                    </div>
-                    <div className="mt-4 text-[21px] font-semibold leading-snug text-[var(--ink)]">
-                      {curCard.front}
-                    </div>
-                    <div className="mt-1.5 text-[13.5px] text-[var(--ink-2)]">{curCard.frontHint}</div>
-                    {curCard.audio && (
-                      <AudioBar audioId={curCard.audio} fallbackText={curCard.front} showLoop={false} compact label="聽發音" />
-                    )}
-                  </div>
-                  <Button type="button" variant="primary" size="lg" onClick={() => setFcFlipped(true)}>
-                    <RotateCw className="size-4" />
-                    <span>看答案</span>
-                  </Button>
-                </Card>
-
-                {/* Back Face */}
-                <Card
-                  style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-                  className={cn(
-                    'col-start-1 row-start-1 flex min-h-[240px] flex-col justify-between gap-4 border-[var(--accent-border)] p-5',
-                    !fcFlipped && 'pointer-events-none'
-                  )}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <Badge variant="ok">解答與記憶點</Badge>
-                      <button
-                        type="button"
-                        onClick={() => setFcFlipped(false)}
-                        className="min-h-[44px] px-2 text-[12.5px] font-semibold text-[var(--accent)] cursor-pointer"
-                      >
-                        翻回題目
-                      </button>
-                    </div>
-                    <div className="mt-2 text-[16.5px] font-semibold leading-snug text-[var(--ink)]">{curCard.back}</div>
-                    <div className="mt-2 text-[13px] leading-relaxed text-[var(--ink-2)]">{curCard.note}</div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {(
-                      [
-                        [1, '再練（10分）', 'bg-[var(--danger-soft)] text-[var(--danger)]'],
-                        [2, '有點卡（半天）', 'bg-[var(--warm-soft)] text-[var(--warm)]'],
-                        [3, '記住（1–3天）', 'bg-[var(--accent-soft)] text-[var(--accent)]'],
-                        [4, '秒答（3–7天）', 'bg-[var(--ok-soft)] text-[var(--ok)]'],
-                      ] as const
-                    ).map(([rating, lbl, tone]) => (
-                      <button
-                        key={rating}
-                        type="button"
-                        onClick={() => {
-                          const msg = onGradeCard(curCard.id, rating);
-                          setFcFlipped(false);
-                          toast.success(`已排程：${msg}`, { id: 'flashcard-grade' });
-                        }}
-                        className={cn(
-                          'min-h-[44px] rounded-xl px-2 text-[13px] font-semibold cursor-pointer transition-transform duration-100 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100',
-                          tone
-                        )}
-                      >
-                        {lbl}
-                      </button>
-                    ))}
-                  </div>
-                </Card>
-              </motion.div>
-            </div>
+            <SwipeFlashcardDeck
+              key={curCard.id}
+              card={curCard}
+              dueCount={dueCards.length}
+              onGrade={(rating) => {
+                const msg = onGradeCard(curCard.id, rating);
+                toast.success(`已排程：${msg}`, { id: 'flashcard-grade' });
+              }}
+            />
           ) : (
             <Card className="flex flex-col gap-3">
-              <AlertBox tone="ok">這組到期閃卡已全數清零！</AlertBox>
+              <AlertBox tone="ok">這組到期閃卡已全數清零！太棒了。</AlertBox>
               <Button
                 type="button"
                 variant="secondary"
@@ -577,7 +507,7 @@ export function PracticeView({
           )}
 
           {/* Mistake Notebook */}
-          <h2 className="mt-2 mb-0 text-[15.5px] font-semibold text-[var(--ink)] tabular-nums">
+          <h2 className="mt-2 mb-0 text-[16px] font-semibold text-[var(--ink)] tabular-nums">
             自動錯題本（{mistakes.length} 題）
           </h2>
           {mistakes.length > 0 ? (
@@ -599,8 +529,8 @@ export function PracticeView({
               </Card>
             ))
           ) : (
-            <div className="rounded-xl bg-[var(--surface-tint)] px-3.5 py-3 text-[13.5px] text-[var(--ink-2)]">
-              目前沒有錯題！各週小測答錯會自動收集在這裡。
+            <div className="rounded-[14px] bg-[var(--surface-tint)] px-4 py-3.5 text-[13.5px] text-[var(--ink-2)]">
+              目前沒有錯題！各週小測答錯會自動收集在這裡方便反覆複習。
             </div>
           )}
         </div>
@@ -639,7 +569,7 @@ export function GlossaryView({
   const shown = filtered.slice(0, visibleLimit);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-2">
         <Button type="button" variant="secondary" size="sm" className="lg:hidden" onClick={() => onGo('#/home')}>
           <ArrowLeft className="size-4" />
@@ -652,13 +582,13 @@ export function GlossaryView({
       </div>
 
       <div>
-        <h1 className="m-0 text-[22px] font-semibold text-[var(--ink)]">300 常用詞表</h1>
-        <p className="mt-1 mb-0 text-[13.5px] text-[var(--ink-2)]">
-          涵蓋製程、光學機電、辦公室、會議郵件與出差，點字展開例句與記憶法。
+        <h1 className="m-0 text-[24px] font-semibold leading-tight text-[var(--ink)]">300 常用詞表</h1>
+        <p className="mt-1.5 mb-0 text-[14px] text-[var(--ink-2)]">
+          涵蓋製程、光學機電、辦公室、會議郵件與出差，點字平滑展開 CLOVER 音節與 KTV 例句。
         </p>
       </div>
 
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex flex-col gap-2.5 sm:flex-row">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[var(--ink-3)]" />
           <input
@@ -671,7 +601,7 @@ export function GlossaryView({
               setVisibleLimit(GLOSSARY_PAGE_SIZE);
             }}
             placeholder="搜英文、中文或音節（如 wafer、agenda）"
-            className="min-h-[46px] w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] pr-3 pl-10 text-[16px] text-[var(--ink)] placeholder:text-[var(--ink-2)]"
+            className="min-h-[46px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface)] pr-3 pl-10 text-[16px] text-[var(--ink)] placeholder:text-[var(--ink-2)]"
           />
         </div>
         <select
@@ -681,7 +611,7 @@ export function GlossaryView({
             setVisibleLimit(GLOSSARY_PAGE_SIZE);
           }}
           aria-label="詞庫分類篩選"
-          className="min-h-[46px] w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-[16px] font-medium text-[var(--ink)] sm:w-48"
+          className="min-h-[46px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3 text-[16px] font-medium text-[var(--ink)] sm:w-52"
         >
           <option value="all">全部 300 詞</option>
           <option value="week">12 週核心 (144)</option>
@@ -694,44 +624,78 @@ export function GlossaryView({
         </select>
       </div>
 
-      <div id="glossary-results" className="flex flex-col gap-2.5">
+      <div id="glossary-results" className="flex flex-col gap-3">
         <div className="text-[13px] text-[var(--ink-2)] tabular-nums">
           顯示 <strong className="font-mono text-[var(--ink)]">{shown.length}</strong> /{' '}
-          <strong className="font-mono text-[var(--ink)]">{filtered.length}</strong> 詞 · 點音鈕聽發音，點字看例句
+          <strong className="font-mono text-[var(--ink)]">{filtered.length}</strong> 詞 · 點音鈕聽發音，點字展開 KTV 例句
         </div>
         {shown.length === 0 ? (
-          <Card className="text-[14px] text-[var(--ink-2)]">
-            找不到「{query}」，試試搜英文片段（如 wafer、agenda、torque）或中文。
+          <Card className="flex flex-col items-start gap-3 text-[14px] text-[var(--ink-2)]">
+            <div>找不到「{query}」，試試搜英文片段（如 wafer、agenda、torque）或清除篩選條件。</div>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                setQuery('');
+                setCat('all');
+              }}
+            >
+              顯示全部 300 詞
+            </Button>
           </Card>
         ) : (
           <>
             <Card className="divide-y divide-[var(--border)] p-0">
               {shown.map((v) => (
-                <details key={`${v.catGroup}_${v.id}`} className="group px-3.5 py-3">
-                  <summary className="flex min-h-[44px] list-none items-center gap-3 cursor-pointer [&::-webkit-details-marker]:hidden">
-                    <PlayIconButton audioId={v.audioWord} fallbackText={v.en} ariaLabel={`播放 ${v.en}`} />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <strong className="truncate text-[15.5px] font-semibold text-[var(--ink)]">{v.en}</strong>
-                        <span className="shrink-0 rounded-md bg-[var(--surface-tint)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-2)]">
-                          {v.badgeLabel}
-                        </span>
+                <div key={`${v.catGroup}_${v.id}`} className="px-4 py-1.5">
+                  <div className="flex items-start gap-3">
+                    <div className="mt-1.5 shrink-0">
+                      <PlayIconButton audioId={v.audioWord} fallbackText={v.en} ariaLabel={`播放 ${v.en}`} />
+                    </div>
+                    <Disclosure
+                      className="min-w-0 flex-1"
+                      triggerClassName="py-2"
+                      contentClassName="pb-3 pt-1"
+                      trigger={
+                        <div className="min-w-0 flex-1 text-left">
+                          <div className="flex items-center gap-1.5">
+                            <strong className="truncate text-[15.5px] font-semibold text-[var(--ink)]">{v.en}</strong>
+                            <span className="shrink-0 rounded-md bg-[var(--surface-tint)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-2)]">
+                              {v.badgeLabel}
+                            </span>
+                          </div>
+                          <div className="font-mono text-[12.5px] font-semibold text-[var(--accent)]">{v.syllables}</div>
+                          <div className="text-[13.5px] text-[var(--ink-2)]">{v.zh}</div>
+                        </div>
+                      }
+                    >
+                      <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-3">
+                        <SyllableScoopWord
+                          word={v.en}
+                          syllables={parseSyllablesToScoops(v.en, v.syllables)}
+                          audioId={v.audioWord}
+                          compact
+                        />
+                        {v.memoryTip && (
+                          <div className="rounded-[12px] bg-[var(--surface-tint)] px-3.5 py-2.5 text-[13px] text-[var(--ink-2)]">
+                            <strong className="font-semibold text-[var(--ink)]">記憶法：</strong>
+                            {v.memoryTip}
+                          </div>
+                        )}
+                        <KaraokeTranscript
+                          audioId={v.audioEx}
+                          text={v.exampleEn}
+                          zh={v.exampleZh}
+                          voice="engineer_f_us"
+                          manifest={data.manifest}
+                          compact
+                          label="聽例句"
+                        />
                       </div>
-                      <div className="font-mono text-[12.5px] font-semibold text-[var(--accent)]">{v.syllables}</div>
-                      <div className="text-[13.5px] text-[var(--ink-2)]">{v.zh}</div>
-                    </div>
-                    <ChevronDown className="size-4 shrink-0 text-[var(--ink-3)] transition-transform duration-150 motion-reduce:transition-none group-open:rotate-180" />
-                  </summary>
-                  <div className="mt-2.5 flex flex-col gap-2 pl-[56px]">
-                    <div className="rounded-xl bg-[var(--surface-tint)] px-3 py-2 text-[13px] text-[var(--ink-2)]">
-                      <strong className="font-semibold text-[var(--ink)]">記憶法：</strong>
-                      {v.memoryTip}
-                    </div>
-                    <div className="text-[13.5px] font-medium text-[var(--ink)]">{v.exampleEn}</div>
-                    <div className="text-[12.5px] text-[var(--ink-2)]">{v.exampleZh}</div>
-                    <AudioBar audioId={v.audioEx} fallbackText={v.exampleEn} showLoop={false} compact label="聽發音" />
+                    </Disclosure>
                   </div>
-                </details>
+                </div>
               ))}
             </Card>
             {shown.length < filtered.length && (
